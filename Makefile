@@ -1,0 +1,42 @@
+# agriculture — Makefile
+# Тонкая обёртка над idea-to-spec-framework: гейты требований и рендер диаграмм.
+
+SHELL := /bin/bash
+.DEFAULT_GOAL := help
+
+FRAMEWORK ?= $(HOME)/Repositories/frameworks/idea-to-spec-framework
+RUN ?= agri-001
+SPEC_OUT ?= $(CURDIR)/specs
+
+.PHONY: help spec-check spec-run spec-dor spec-policy spec-gate spec-analytics spec-render spec-scaffold clean-png
+
+help: ## показать список целей
+	@printf "\n agriculture — команды\n\n"
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
+	@printf "\nПеременные: FRAMEWORK=$(FRAMEWORK) RUN=$(RUN) SPEC_OUT=$(SPEC_OUT)\n\n"
+
+spec-check: spec-run spec-dor spec-policy spec-gate ## все гейты требований
+
+spec-run: ## согласованность прогона
+	@$(MAKE) -C $(FRAMEWORK) check-run RUN=$(RUN) OUT_ROOT=$(SPEC_OUT)
+
+spec-dor: ## полнота набора диаграмм
+	@$(MAKE) -C $(FRAMEWORK) check-dor RUN=$(RUN) OUT_ROOT=$(SPEC_OUT) PROFILE=base
+
+spec-policy: ## PII и секреты в артефактах
+	@$(MAKE) -C $(FRAMEWORK) check-policy RUN=$(RUN) OUT_ROOT=$(SPEC_OUT)
+
+spec-gate: ## вердикты гейтов по чеклистам
+	@$(MAKE) -C $(FRAMEWORK) check-gate FILE=$(SPEC_OUT)/$(RUN)/validation-report.md
+
+spec-analytics: ## метрики прогона
+	@$(MAKE) -C $(FRAMEWORK) analytics RUN=$(RUN) OUT_ROOT=$(SPEC_OUT)
+
+spec-render: ## диаграммы .mmd -> .png
+	@$(MAKE) -C $(FRAMEWORK) render RUN=$(RUN) OUT_ROOT=$(SPEC_OUT)
+
+spec-scaffold: ## пересоздать каркас (существующие файлы не перезаписываются)
+	@$(MAKE) -C $(FRAMEWORK) scaffold RUN=$(RUN) OUT_ROOT=$(SPEC_OUT)
+
+clean-png: ## удалить отрендеренные PNG
+	@rm -f $(SPEC_OUT)/$(RUN)/diagrams/*.png && echo "clean-png: PNG удалены"

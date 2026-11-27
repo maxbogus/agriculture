@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Окружение и секреты
+.env
+.env.*
+!.env.example
+
+# Данные
+data/raw/
+data/mock/*.tmp
+*.kaggle*
+
+# ОС и редакторы
+.DS_Store
+.idea/
+.vscode/
+
+# Отрендеренные диаграммы (воспроизводятся make spec-render)
+specs/**/diagrams/*.png
