@@ -8,7 +8,7 @@ FRAMEWORK ?= $(HOME)/Repositories/frameworks/idea-to-spec-framework
 RUN ?= agri-001
 SPEC_OUT ?= $(CURDIR)/specs
 
-.PHONY: help spec-check spec-run spec-dor spec-policy spec-gate spec-analytics spec-render spec-scaffold clean-png
+.PHONY: help spec-check spec-run spec-dor spec-policy spec-gate spec-analytics spec-render spec-scaffold clean-png slides slides-check slides-pdf
 
 help: ## показать список целей
 	@printf "\n agriculture — команды\n\n"
@@ -37,6 +37,15 @@ spec-render: ## диаграммы .mmd -> .png
 
 spec-scaffold: ## пересоздать каркас (существующие файлы не перезаписываются)
 	@$(MAKE) -C $(FRAMEWORK) scaffold RUN=$(RUN) OUT_ROOT=$(SPEC_OUT)
+
+slides: ## дека CP1: открыть reveal.js (slides/index.html)
+	@echo "Открыть в браузере: $(CURDIR)/slides/index.html"
+
+slides-check: ## проверить деку (кол-во слайдов)
+	@python3 scripts/build_slides.py --check
+
+slides-pdf: ## собрать PDF деки -> docs/checkpoints/cp1/slides.pdf
+	@python3 scripts/build_slides.py
 
 clean-png: ## удалить отрендеренные PNG
 	@rm -f $(SPEC_OUT)/$(RUN)/diagrams/*.png && echo "clean-png: PNG удалены"

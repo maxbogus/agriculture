@@ -11,7 +11,7 @@
 
 | Папка | Чекпоинт | Что внутри |
 |---|---|---|
-| `cp1/` | 1 · Проблема и обоснование ИИ | `README.md` (сборка), `problem.md`, `numbers.md`, `hypotheses.md`, `metrics.md`, `qa.md` |
+| `cp1/` | 1 · Проблема и обоснование ИИ | `README.md` (раздатка, воронка×метод), `problem.md`, `numbers.md`, `hypotheses.md`, `ai-justification.md`, `metrics.md`, `qa.md`, `slides.pdf` (дека reveal.js → `../../slides/`) |
 | `cp2/` | 2 · Доработка задания 1 | `feedback.md` + правки `cp1/*` |
 | `cp3/` | 3 · Архитектура, данные и риски | `ladder.md`, `data-audit.md`, `data-flow.md`, `quality-gate.md`, `risks.md` |
 | `cp4/` | 4 · Доработка задания 2 | `feedback.md` + правки `cp3/*` |
