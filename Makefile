@@ -8,7 +8,7 @@ FRAMEWORK ?= $(HOME)/Repositories/frameworks/idea-to-spec-framework
 RUN ?= agri-001
 SPEC_OUT ?= $(CURDIR)/specs
 
-.PHONY: help spec-check spec-run spec-dor spec-policy spec-gate spec-analytics spec-render spec-scaffold clean-png slides slides-check slides-pdf
+.PHONY: help spec-check spec-run spec-dor spec-policy spec-gate spec-analytics spec-render spec-scaffold clean-png slides slides-check slides-pdf findings-check
 
 help: ## показать список целей
 	@printf "\n agriculture — команды\n\n"
@@ -46,6 +46,14 @@ slides-check: ## проверить деку (кол-во слайдов)
 
 slides-pdf: ## собрать PDF деки -> docs/checkpoints/cp1/slides.pdf
 	@python3 scripts/build_slides.py
+
+findings-check: ## находки «противоречия»: эталон проходит, отклонённый прогон — нет
+	@python3 scripts/check_findings.py docs/research/findings/accepted-2026-12-07.json
+	@if python3 scripts/check_findings.py docs/research/findings/rejected-2026-12-07.json >/dev/null 2>&1; then \
+		echo "FAIL: отклонённый прогон прошёл проверку — регрессия"; exit 1; \
+	else \
+		echo "OK: отклонённый прогон отбракован, как ожидалось"; \
+	fi
 
 clean-png: ## удалить отрендеренные PNG
 	@rm -f $(SPEC_OUT)/$(RUN)/diagrams/*.png && echo "clean-png: PNG удалены"
