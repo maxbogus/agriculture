@@ -25,3 +25,7 @@ data/mock/*.tmp
 specs/**/diagrams/*.png
 # Внешние PDF-источники (не коммитим: крупные и сторонние)
 docs/*.pdf
+# Крупные внешние PDF в docs/raw (~100 МБ): шаблон docs/*.pdf их не ловит.
+# Методичка трека (Памятка) и датасет кейса коммитятся — это источники требований.
+docs/raw/SELEKTSIYA-*.pdf
+docs/raw/someStuff.pdf
