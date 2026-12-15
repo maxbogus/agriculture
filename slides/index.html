@@ -1,14 +1,11 @@
 <!doctype html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" data-theme="light">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 		<meta name="robots" content="noindex" />
-		<title>Пластилин · Проблема и обоснование ИИ — Чекпоинт 1</title>
-		<meta
-			name="description"
-			content="Чекпоинт 1: проблема, масштаб в цифрах, воронка решений и обоснование ИИ для кейса геномной селекции «Пластилин»."
-		/>
+		<title>Пластилин · Чекпоинт 2 — доработка задания 1</title>
+		<meta name="description" content="Чекпоинт 2: количественные гипотезы, ценность ИИ, журнал решений, IDEF0 + C4 и пайплайн данных для кейса геномной селекции «Пластилин»." />
 		<link rel="stylesheet" href="./vendor/reset.css" />
 		<link rel="stylesheet" href="./vendor/reveal.css" />
 		<link rel="stylesheet" href="./theme.css" />
@@ -17,369 +14,274 @@
 		<div class="reveal">
 			<div class="slides">
 				<!-- 1. Титул -->
-				<section class="cover">
-					<div class="folio">01 / 13</div>
-					<p class="kicker">Трек 2 · Кейс «Пластилин» · Чекпоинт 1</p>
-					<h1>Проблема и обоснование ИИ</h1>
-					<p class="lead">
-						Инструмент подсказывает селекционеру, с каких культур и признаков начать
-						работу, — и объясняет почему. Считает детерминированный движок, модель
-						отвечает только за текст.
-					</p>
-					<div style="margin-top: 12px">
-						<span class="chip">геномная селекция</span>
-						<span class="chip plain">агробиотех</span>
-						<span class="chip plain">синтетический датасет кейса</span>
-					</div>
-					<div style="margin-top: 16px">
-						<span class="sticker">каждое число трассируется к источнику</span>
-					</div>
-					<div class="team">
-						<div class="label" style="color: var(--mint)">Команда</div>
-						<div class="member">
-							<b class="accent">Богуславский Максим</b> — капитан · МГИМО МИД России
-						</div>
-						<div class="member">состав уточняется</div>
-					</div>
-				</section>
+				<section class="cover with-hero">
+  <div class="folio" style="right: 37%">01 / 13</div>
+  <div class="hero-col">
+    <p class="kicker">Трек 2 · Кейс «Пластилин» · Чекпоинт 2</p>
+    <h1>Доработка задания 1<br />и структура ответа</h1>
+    <p class="lead">
+      Что было → вопросы ментора → архитектура → данные. Цифры — из
+      датасета кейса, а не из иллюстративной модели.
+    </p>
+    <div style="margin-top: 12px">
+      <span class="chip">Цвета России 2027</span>
+      <span class="chip plain">IDEF0 + C4</span>
+      <span class="chip plain">гипотезы с порогами</span>
+    </div>
+    <div class="team">
+      <div class="label" style="color: var(--mint)">Команда</div>
+      <div class="member"><b class="accent">Богуславский Максим</b> — капитан · продукт и границы модуля</div>
+      <div class="member">Ларионов Егор — регуляторный контур и данные</div>
+      <div class="member">Колесников Андрей — глоссарий и программы</div>
+      <div class="member">Петров Константин — конкурентный анализ</div>
+      <div class="member">Мищенко Евгения — экономика: цены, площади, веса</div>
+    </div>
+  </div>
+  <div class="hero-panel"></div>
+</section>
 
-				<!-- 2. Проблема: кто, когда, что мешает -->
+				<!-- 2. Что было -->
 				<section>
 					<div class="folio">02 / 13</div>
 					<div class="rule"></div>
-					<h2>Выбирают направление по опыту — а цена ошибки 3–9 лет</h2>
-					<div class="split">
+					<h2>Что было: проблема и масштаб в цифрах кейса</h2>
+					<div class="stats four" style="margin-top: 10px">
+						<div class="stat"><div class="value">30</div><div class="label">признаков: 5 культур × 6</div></div>
+						<div class="stat"><div class="value">150</div><div class="label">пар «признак × регион»; 26 — с минусом</div></div>
+						<div class="stat"><div class="value danger">15/30</div><div class="label">достижимы у «АгроГен-Поволжье»</div></div>
+						<div class="stat"><div class="value danger">0/30</div><div class="label">у «Сибирь-Агро» (min 130 делянок)</div></div>
+					</div>
+					<div class="split" style="margin-top: 14px">
 						<div class="card">
-							<div class="tag accent">КТО И КОГДА</div>
-							<p>
-								<b>P-1 селекционер</b> и <b>P-2 руководитель селекции</b> на старте
-								нового цикла — до заказа генотипирования и до решения комитета.
-							</p>
-							<p class="small muted">
-								Геномная оценка — в платформе, экономика — в таблицах, прогресс — вручную.
-							</p>
+							<div class="tag accent">ПРОБЛЕМА</div>
+							<p>Руководитель выбирает направления по опыту до заказа. В план попадают работы с сомнительной пользой или не влезающие вместе в бюджет и площадь; основания выбора трудно восстановить.</p>
 						</div>
-						<div class="card peach">
-							<div class="tag risk">ЧТО МЕШАЕТ</div>
-							<p>
-								Нет общего языка сравнения; коррелированные признаки финансируются
-								дважды; прошлогоднее обоснование не воспроизвести.
-							</p>
+						<div class="card mint">
+							<div class="tag accent">ЭТАЛОН ЭКОНОМИКИ</div>
+							<p>ΔG = 0.197 т/га·год; годовой эффект ≈ 264.8 млн ₽; цикл 3–9 лет. 18 признаков меняют знак между регионами.</p>
 						</div>
 					</div>
 				</section>
 
-				<!-- 3. Масштаб в цифрах -->
+				<!-- 3. Вопросы ментора -->
 				<section>
 					<div class="folio">03 / 13</div>
 					<div class="rule"></div>
-					<h2>Масштаб проблемы — в цифрах из данных кейса</h2>
-					<div class="stats four" style="margin-top: 14px">
-						<div class="stat">
-							<div class="value">30</div>
-							<div class="label">признаков: 5 культур × 6</div>
-						</div>
-						<div class="stat">
-							<div class="value">150</div>
-							<div class="label">пар «признак × регион»</div>
-						</div>
-						<div class="stat">
-							<div class="value peach">26</div>
-							<div class="label">пар с отрицат. эффектом; 18 меняют знак</div>
-						</div>
-						<div class="stat">
-							<div class="value lime">2 / 5</div>
-							<div class="label">заказов в портфеле — спорные</div>
-						</div>
-					</div>
-					<p class="small muted" style="margin-top: 14px">
-						Источник: листы 01, 02, 04 датасета кейса. h² 0.25–0.95; цикл 3–9 лет.
-						Синтетические данные.
-					</p>
+					<h2>Три вопроса ментора → ответы → на чём основались</h2>
+					<table class="tight" style="margin-top: 10px">
+						<thead><tr><th>Вопрос</th><th>Ответ</th><th>Основание</th></tr></thead>
+						<tbody>
+							<tr><td>Цифры и критерии подтверждения</td><td>H-A: baseline → target → порог → замер; + H-D, H-E; kill-критерии</td><td>+10% ROI — Grove 2000; 6 сессий → p=0.031; правило трёх (Hanley 1983)</td></tr>
+							<tr><td>Почему ИИ, а не шаблоны</td><td>34 задачи: формула 10 / ML 6 / LLM 7 / человек 11; ядро детерминировано; аблация 2×2</td><td>Kambhampati 2024 (LLM-Modulo), Miller 2019, Reiter &amp; Dale 2000</td></tr>
+							<tr><td>Связь проблемы и решения; «не страшно»</td><td>Журнал решений (PROV, hash-chain, replay); 8 механизмов доверия</td><td>21 CFR Part 11 + ALCOA+, Crosby-Wallach 2009, Dietvorst 2018</td></tr>
+						</tbody>
+					</table>
+					<p class="small muted" style="margin-top: 10px">Детали: docs/checkpoints/cp2/feedback.md · hypotheses-v2.md · ai-justification-v2.md</p>
 				</section>
 
-				<!-- 4. Достижимость -->
+				<!-- 4. H-A с цифрами -->
 				<section>
 					<div class="folio">04 / 13</div>
 					<div class="rule"></div>
-					<h2>Достижимость: у среднего клиента 15 из 30, у малого — 0</h2>
-					<table class="tight">
-						<thead>
-							<tr>
-								<th>Клиент</th>
-								<th>Свободный бюджет</th>
-								<th>Свободно делянок</th>
-								<th>Горизонт</th>
-								<th>Прошло ограничения</th>
-							</tr>
-						</thead>
+					<h2>H-A: гипотеза с цифрами, порогами и kill-критерием</h2>
+					<table class="tight" style="margin-top: 8px">
+						<thead><tr><th>Метрика</th><th>Baseline (кейс)</th><th>Порог</th><th>Замер</th></tr></thead>
 						<tbody>
-							<tr>
-								<td>АгроГен-Поволжье</td>
-								<td>12 млн ₽</td>
-								<td>380</td>
-								<td>10 лет</td>
-								<td><b class="ok">15 / 30</b></td>
-							</tr>
-							<tr>
-								<td>Сибирь-Агро</td>
-								<td>4 млн ₽</td>
-								<td>120</td>
-								<td>6 лет</td>
-								<td><b class="dim">0 / 30</b></td>
-							</tr>
+							<tr><td>M-1 Время до шортлиста</td><td>дни/недели</td><td>≤ 30 мин</td><td>хронометраж 3 прогонов</td></tr>
+							<tr><td>M-2 Спорных заказов без флага</td><td>2 из 5 = 40%</td><td>0</td><td>сверка с листом 02</td></tr>
+							<tr><td>M-3 Трассировка чисел</td><td>0%</td><td>100%</td><td>numeric lock</td></tr>
+							<tr><td>M-4 Исполнимость топ-3</td><td>не измеряется</td><td>≥ 80% (≥15 рек.)</td><td>разбор с P-1</td></tr>
+							<tr><td>M-5 Ценность портфеля</td><td>база центра</td><td>+≥10%</td><td>пересчёт на датасете</td></tr>
 						</tbody>
 					</table>
-					<div style="margin-top: 16px">
-						<span class="sticker"
-							>0/30 при 120 делянках: минимум каталога — 130. Модуль честно покажет
-							дефицит, а не невыполнимую рекомендацию.</span
-						>
+					<div class="split" style="margin-top: 12px">
+						<div class="card mint">
+							<div class="tag accent">ОСНОВАНИЕ ПОРОГА</div>
+							<p>+10% — калибровка по Grove 2000 (механический выбор ~на 10% точнее клинического). 6 парных сессий → точный знаковый тест p=0.031.</p>
+						</div>
+						<div class="card danger">
+							<div class="tag risk">KILL-КРИТЕРИЙ</div>
+							<p>Прирост ценности &lt; 5% И сокращение времени &lt; 30% → гипотеза не подтверждена, продукт сводится к калькулятору вместимости без ИИ.</p>
+						</div>
 					</div>
 				</section>
 
-				<!-- 5. Воронка × метод × оператор -->
+				<!-- 5. Зачем ИИ -->
 				<section>
 					<div class="folio">05 / 13</div>
 					<div class="rule"></div>
-					<h2>Воронка: где детерминизм, где ИИ, где оператор</h2>
-					<table class="tight">
-						<thead>
-							<tr>
-								<th>#</th>
-								<th>Этап</th>
-								<th>Метод</th>
-								<th>Почему</th>
-								<th>Оператор / fallback</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr><td>0</td><td>Интейк цели</td><td class="warn">LLM усл.</td><td>текст неровный</td><td>fallback: форма</td></tr>
-							<tr><td>1</td><td>Валидация ограничений</td><td class="ok">детерм.</td><td>числа</td><td>оператор при конфликте</td></tr>
-							<tr><td>2</td><td>Кандидаты</td><td class="ok">детерм.</td><td>join 30×5</td><td>—</td></tr>
-							<tr><td>3</td><td>Достижимость</td><td class="ok">детерм.</td><td>15/30 vs 0/30</td><td>—</td></tr>
-							<tr><td>4</td><td>Спрос и риск</td><td class="ok">детерм.</td><td>инверсии по регионам</td><td>ML отклонён</td></tr>
-							<tr><td>5</td><td>Скоринг ΔG × экономика</td><td class="ok">детерм.</td><td>уравнение селекционера</td><td><b>оператор: веса</b></td></tr>
-							<tr><td>6</td><td>Портфель</td><td class="ok">детерм.</td><td>N мал</td><td>оператор: ties</td></tr>
-							<tr><td>7</td><td>Агрегаты наружу</td><td class="ok">детерм.</td><td>срок + уверенность</td><td>—</td></tr>
-							<tr><td>8</td><td>Объяснение</td><td class="warn">LLM текст</td><td>доверие</td><td>fallback: шаблон</td></tr>
-							<tr><td>9</td><td>Утверждение</td><td style="color: var(--mint)">человек</td><td>деньги</td><td><b>оператор</b></td></tr>
-							<tr><td>10</td><td>Журнал</td><td class="ok">детерм.</td><td>воспроизводимость</td><td>—</td></tr>
-						</tbody>
-					</table>
+					<h2>Зачем ИИ, а не шаблоны: четыре исполнителя</h2>
+					<div class="stats four" style="margin-top: 8px">
+						<div class="stat"><div class="value">10</div><div class="label">формула</div></div>
+						<div class="stat"><div class="value plain">6</div><div class="label">классический ML</div></div>
+						<div class="stat"><div class="value peach">7</div><div class="label">LLM</div></div>
+						<div class="stat"><div class="value">11</div><div class="label">человек</div></div>
+					</div>
+					<p class="lead small" style="margin-top: 10px"><b class="accent">Формула гарантирует. ML оценивает. LLM объясняет. Человек отвечает.</b></p>
+					<div class="split" style="margin-top: 8px">
+						<div class="card">
+							<div class="tag accent">ГДЕ ИИ СИЛЬНЕЕ ШАБЛОНА</div>
+							<p>Вход неструктурирован (F1 ≥ 0.85) · холодный старт без истории · диалог «что если» (≥ 90% вопросов) · memos с трассировкой.</p>
+						</div>
+						<div class="card danger">
+							<div class="tag risk">KILL H-E</div>
+							<p>Аблация {шаблон vs LLM+RAG} × {отчёт vs диалог}. Дельта &lt; 10% по метрикам → оставляем шаблоны, убираем LLM.</p>
+						</div>
+					</div>
 				</section>
 
-				<!-- 6. ИИ нужен / не нужен -->
+				<!-- 6. Журнал решений -->
 				<section>
 					<div class="folio">06 / 13</div>
 					<div class="rule"></div>
-					<h2>ИИ оправдан только там, где превращает числа в объяснение</h2>
-					<div class="bento two">
+					<h2>Журнал решений и «почему человеку не страшно»</h2>
+					<div class="split" style="margin-top: 8px">
 						<div class="card mint">
-							<div class="tag accent">ИИ — ЭТАП 8</div>
-							<h3>Текст объяснения</h3>
-							<p>
-								Модель пересказывает готовый факт-лист; числа проверяются numeric lock,
-								при расхождении — шаблон.
-							</p>
+							<div class="tag accent">ЗАПИСЬ РЕШЕНИЯ</div>
+							<p>PROV-граф + hash-chain + replay: снимок данных и версия, версия модели, альтернативы и причина отказа, вклады критериев, кто утвердил и что изменил руками.</p>
 						</div>
-						<div class="card peach">
-							<div class="tag risk">ДЕТЕРМИНИЗМ</div>
-							<h3>Где ИИ не нужен</h3>
-							<p>
-								ΔG, NPV/ROI, фильтры достижимости, портфель, журнал — воспроизводимо
-								(NFR-2).
-							</p>
+						<div class="card">
+							<div class="tag accent">ВОСЕМЬ МЕХАНИЗМОВ ДОВЕРИЯ</div>
+							<p>ИИ не подписывает · границы полномочий · ссылки на данные · кнопка «без ИИ» · данные не уходят наружу · экспорт при уходе · паспорт прозрачности · локальный контур (ФЗ-243).</p>
 						</div>
 					</div>
-					<p class="small muted" style="margin-top: 14px">
-						Необходимость ИИ в кейсе — социальная и языковая (доверие, объяснение), не
-						вычислительная.
-					</p>
+					<p class="small muted" style="margin-top: 10px">Метрика: восстановление оснований через 6 мес. ≤ 10 мин (было 2–3 дня) · 100% replay · ≥ 95% полноты записи.</p>
 				</section>
 
-				<!-- 7. Три гипотезы -->
+				<!-- 7. Мировой опыт -->
 				<section>
 					<div class="folio">07 / 13</div>
 					<div class="rule"></div>
-					<h2>Три гипотезы — выбрана детерминированная</h2>
-					<table class="tight">
-						<thead>
-							<tr><th>Гипотеза</th><th>Суть</th><th>Вердикт</th></tr>
-						</thead>
-						<tbody>
-							<tr>
-								<td><b>H-A</b></td>
-								<td>Движок ΔG × экономика + портфель; LLM только текст</td>
-								<td><b class="ok">выбрана</b> (ADR-2/3/5)</td>
-							</tr>
-							<tr>
-								<td>H-B</td>
-								<td>ML-ранжировщик на истории испытаний</td>
-								<td class="dim">отклонена: нет меток, холодный старт</td>
-							</tr>
-							<tr>
-								<td>H-C</td>
-								<td>Экспертные веса / чек-лист + LLM</td>
-								<td class="dim">отклонена: нет разложения, не масштабируется</td>
-							</tr>
-						</tbody>
-					</table>
-					<p class="small muted" style="margin-top: 14px">
-						Критерии: объяснимость · работа без истории · воспроизводимость через год ·
-						стоимость.
-					</p>
+					<h2>Мировой опыт → что берём в РФ</h2>
+					<div class="bento three" style="margin-top: 8px">
+						<div class="card"><div class="tag accent">США</div><h3>Предиктивный слой</h3><p>BrAPI / DeltaBreed, Inari, Avalo; урок Benson Hill — «платформа вместо продукта».</p></div>
+						<div class="card"><div class="tag accent">КИТАЙ</div><h3>Платформа + агент</h3><p>CAAS + Huawei Cloud: цикл 3–6 мес → 1–3 нед, −90% времени (заявлено).</p></div>
+						<div class="card"><div class="tag accent">ЕС</div><h3>Регулирование и данные</h3><p>NGT, AI Act; Computomics layer-on-top без замены BMS.</p></div>
+					</div>
+					<p class="small muted" style="margin-top: 6px">Индия — DPI (AgriStack) и догоняющая аналитика (NoMaze × Namdhari).</p>
+					<div class="split" style="margin-top: 8px">
+						<div class="card mint"><div class="tag accent">БЕРЁМ</div><p>Надстройка над учётом · BrAPI · цифровой двойник · агентная оркестрация · gate данных · суверенный контур (ФЗ-243).</p></div>
+						<div class="card danger"><div class="tag risk">НЕ БЕРЁМ</div><p>Генное редактирование · венчурный масштаб $60–144 млн · комплаенс ЕС · сетевые эффекты.</p></div>
+					</div>
 				</section>
 
-				<!-- 8. Почему H-A -->
+				<!-- 8. IDEF0 -->
 				<section>
 					<div class="folio">08 / 13</div>
 					<div class="rule"></div>
-					<h2>Почему H-A держится перед комиссией</h2>
-					<div class="bento three">
-						<div class="card">
-							<div class="tag accent">ОБЪЯСНИМОСТЬ</div>
-							<p>Каждое число → фактор → источник.</p>
-						</div>
-						<div class="card">
-							<div class="tag accent">ХОЛОДНЫЙ СТАРТ</div>
-							<p>Работает для клиента без истории (Сибирь-Агро).</p>
-						</div>
-						<div class="card">
-							<div class="tag accent">ВОСПРОИЗВОДИМОСТЬ</div>
-							<p>Одинаковый вход → идентичный результат (NFR-2).</p>
-						</div>
-					</div>
+					<h2>Бизнес-архитектура: IDEF0 (A0 → A1–A6)</h2>
+					<p class="small muted" style="margin: 0 0 6px">A0 «Сформировать обоснованный план цикла». Управление — цели, лимиты, нормативы, регламент подписи.</p>
+					<table class="tight">
+						<thead><tr><th>Блок</th><th>Вход</th><th>Выход</th><th>Механизм</th></tr></thead>
+						<tbody>
+							<tr><td>A1 Приём и нормализация</td><td>текст агронома, цели</td><td>формальные цели и ограничения</td><td>LLM → человек</td></tr>
+							<tr><td>A2 Подготовка и валидация данных</td><td>данные центра, оценки платформы</td><td>проверенный набор, флаг готовности</td><td>формула</td></tr>
+							<tr><td>A3 Оценка направлений</td><td>проверенный набор</td><td>p, v, затраты, сроки, интервалы</td><td>ML при истории / человек; NPV — формула</td></tr>
+							<tr><td>A4 Подбор портфеля</td><td>p·v, затраты, лимиты</td><td>исполнимый план + отклонённые</td><td>формула (целочисл. оптимизатор)</td></tr>
+							<tr><td>A5 Объяснение и диалог</td><td>рассчитанный план</td><td>«почему не X», memo</td><td>LLM поверх фактов</td></tr>
+							<tr><td>A6 Утверждение и журнал</td><td>план, объяснения</td><td>подписанный план, запись, replay</td><td>человек; формула фиксирует</td></tr>
+						</tbody>
+					</table>
+					<p class="small" style="margin-top: 8px"><b class="accent">A4 — формула, A6 — человек, ИИ — в A1 и A5.</b></p>
 				</section>
 
-				<!-- 9. Отличие от «Подбора региона» + система -->
+				<!-- 9. C4 -->
 				<section>
 					<div class="folio">09 / 13</div>
 					<div class="rule"></div>
-					<h2>Не дублируем вкладку «Подбор региона»</h2>
-					<div class="split">
-						<div class="card mint">
-							<div class="tag accent">НАШ МОДУЛЬ</div>
-							<h3>Выбирает</h3>
-							<p>
-								Культуру, признак и регион — и обосновывает приоритет портфеля.
-							</p>
-						</div>
-						<div class="card">
-							<div class="tag">«ПОДБОР РЕГИОНА»</div>
-							<h3>Сравнивает</h3>
-							<p>
-								Уже выбранные сорта по уже выбранному признаку в заданном регионе.
-							</p>
-						</div>
+					<h2>Системная архитектура: C4 (L1 → L2)</h2>
+					<p class="small muted" style="margin: 0 0 4px"><b>L1 — контекст:</b> руководитель · агроном · модуль · платформа «Пластилин» · реестры · журнал решений.</p>
+					<p class="small muted" style="margin: 0 0 6px"><b>L2 — контейнеры:</b></p>
+					<div class="pipe">
+						<div class="step hot"><b>Веб-интерфейс</b><span>план, диалог, приёмка</span></div>
+						<div class="arr">→</div>
+						<div class="step hot"><b>LLM-оркестратор + RAG</b><span>заявка, диалог, memo</span></div>
+						<div class="arr">→</div>
+						<div class="step"><b>Верификатор</b><span>схема, ссылки, пересчёт</span></div>
+						<div class="arr">→</div>
+						<div class="step"><b>Ядро</b><span>NPV, score, оптимизатор</span></div>
 					</div>
-					<p class="small muted" style="margin-top: 14px">
-						Система по открытым данным: Planta Superior, «Геномная селекция», реестр ПО
-						№31342 (15.12.2025), SaaS + on-prem.
-					</p>
+					<div class="pipe" style="margin-top: 8px">
+						<div class="step"><b>ML-сервис</b><span>под gate данных</span></div>
+						<div class="arr">·</div>
+						<div class="step"><b>Сырые входы + снимки</b><span>неизменяемо, версионно</span></div>
+						<div class="arr">·</div>
+						<div class="step"><b>Рабочий слой</b><span>наборы + lineage</span></div>
+						<div class="arr">·</div>
+						<div class="step warn"><b>Журнал решений</b><span>event-log, hash-chain, replay</span></div>
+					</div>
+					<p class="small muted" style="margin-top: 8px">Граница: LLM не пишет в ядро и не меняет числа — только вызывает расчёт через верификатор.</p>
 				</section>
 
-				<!-- 10. Показатели эффекта -->
+				<!-- 10. Данные и пайплайн -->
 				<section>
 					<div class="folio">10 / 13</div>
 					<div class="rule"></div>
-					<h2>Показатели эффекта: что должно измениться</h2>
-					<table class="tight">
-						<thead>
-							<tr><th>Метрика</th><th>Baseline</th><th>Target / порог</th></tr>
-						</thead>
-						<tbody>
-							<tr>
-								<td>M-1 время планирования (100 программ)</td>
-								<td>дни / недели</td>
-								<td><b class="ok">≤ 30 мин</b></td>
-							</tr>
-							<tr>
-								<td>M-2 спорные заказы в портфеле</td>
-								<td>2 из 5</td>
-								<td><b class="ok">0 без флага</b></td>
-							</tr>
-							<tr>
-								<td>M-3 трассировка чисел</td>
-								<td>0 %</td>
-								<td><b class="ok">100 %</b></td>
-							</tr>
-							<tr>
-								<td>M-4 исполнимость топ-3</td>
-								<td>не измеряется</td>
-								<td><b class="ok">≥ 80 %</b></td>
-							</tr>
-						</tbody>
-					</table>
-					<p class="small muted" style="margin-top: 14px">
-						Согласовано со SM-1…SM-3 (business-requirements.md).
-					</p>
+					<h2>Данные: сбор → хранение → выдача</h2>
+					<div class="pipe" style="margin-top: 8px">
+						<div class="step"><b>Сбор</b><span>заявка, лимиты, оценки, справочники</span></div>
+						<div class="arr">→</div>
+						<div class="step"><b>Сырьё + снимки</b><span>неизменяемо, commit</span></div>
+						<div class="arr">→</div>
+						<div class="step"><b>Валидация / gate</b><span>декларативные constraints</span></div>
+						<div class="arr">→</div>
+						<div class="step hot"><b>Ядро</b><span>NPV, score, портфель</span></div>
+						<div class="arr">→</div>
+						<div class="step"><b>Выдача</b><span>план, memo, отклонённые</span></div>
+					</div>
+					<div class="bento three" style="margin-top: 10px">
+						<div class="card mint"><div class="tag accent">СОБИРАЕМ</div><p>Заявка, ограничения, оценки платформы, история (H-B), экспертные оценки, справочники.</p></div>
+						<div class="card"><div class="tag accent">ХРАНИМ</div><p>Три слоя: сырьё+снимки · валидированный рабочий слой с lineage · журнал (PROV, hash-chain, replay).</p></div>
+						<div class="card peach"><div class="tag accent">ВЫДАЁМ НАРУЖУ</div><p>План · отклонённые с причинами · memo с трассировкой · запись журнала · diff циклов · пакет переносимости.</p></div>
+					</div>
 				</section>
 
-				<!-- 11. Варианты кейсодателя -->
+				<!-- 11. Гипотезы B/C/D/E -->
 				<section>
 					<div class="folio">11 / 13</div>
 					<div class="rule"></div>
-					<h2>Варианты кейсодателя: что решаем, что не трогаем</h2>
-					<div class="bento three">
-						<div class="card mint">
-							<div class="tag accent">V1 · ОСНОВНОЙ</div>
-							<h3>Портфель заказов</h3>
-							<p>Датасет кейса: приоритизация культура × признак × регион.</p>
-						</div>
-						<div class="card">
-							<div class="tag accent">V2</div>
-							<h3>Холодный старт</h3>
-							<p>«С чего начать» — подмножество интейка V1.</p>
-						</div>
-						<div class="card peach">
-							<div class="tag risk">V3 · НЕ ДУБЛИРУЕМ</div>
-							<h3>Районирование</h3>
-							<p>Вкладка «Подбор региона» — смежная задача.</p>
-						</div>
-					</div>
+					<h2>Гипотезы: отложенные и новые (с условиями)</h2>
+					<table class="tight" style="margin-top: 8px">
+						<thead><tr><th>Гипотеза</th><th>Статус</th><th>Порог</th><th>Kill / разморозка</th></tr></thead>
+						<tbody>
+							<tr><td>H-B Прогноз по истории</td><td>отложена</td><td>ρ ≥ 0.5 на отложенном сезоне</td><td>≥ 3 сезона и ≥ 40 программ</td></tr>
+							<tr><td>H-C Экспертные критерии</td><td>отложена</td><td>Krippendorff α ≥ 0.67</td><td>декомпозиция вклада ±1%</td></tr>
+							<tr><td>H-D Журнал решений</td><td>новая</td><td>≤ 10 мин; 100% replay</td><td>≥ 95% полноты записи</td></tr>
+							<tr><td>H-E Ценность ИИ</td><td>новая</td><td>−≥ 40% времени; ≥ 90% покрытия</td><td>дельта &lt; 10% → убрать LLM</td></tr>
+						</tbody>
+					</table>
+					<p class="small muted" style="margin-top: 8px">Научная опора: Meuwissen 2001, García-Ruiz 2016 (PNAS), Krippendorff, Hanley 1983.</p>
 				</section>
 
-				<!-- 12. Первые шаги + оператор -->
+				<!-- 12. План проверки и kill -->
 				<section>
 					<div class="folio">12 / 13</div>
 					<div class="rule"></div>
-					<h2>Первые шаги за час и место оператора</h2>
-					<div class="split wide-left">
-						<div class="card">
-							<div class="tag accent">ЧТО СДЕЛАТЬ ЗА ЧАС</div>
-							<p class="small">
-								0–10 мин — постановка и 3 противоречия · 10–25 — достижимость и
-								цифры · 25–40 — воронка × метод · 40–50 — гипотезы и метрики · 50–60 —
-								10 вопросов кейсодателю.
-							</p>
-						</div>
-						<div class="card mint">
-							<div class="tag accent">ГДЕ ЧЕЛОВЕК</div>
-							<p class="small">
-								Этап 5 — оператор утверждает веса · этап 6 — ties / стратегия · этап 9 —
-								финальный выбор. Отклонение рекомендации — не ошибка, а сигнал.
-							</p>
-						</div>
+					<h2>План проверки на двух центрах и kill-критерии</h2>
+					<div class="stats four" style="margin-top: 8px">
+						<div class="stat"><div class="value">6</div><div class="label">парных сессий (6/6 → p=0.031)</div></div>
+						<div class="stat"><div class="value plain">10</div><div class="label">сценариев с дефицитом</div></div>
+						<div class="stat"><div class="value peach">300</div><div class="label">проверок (≤1% по правилу трёх)</div></div>
+						<div class="stat"><div class="value">50</div><div class="label">записей replay</div></div>
+					</div>
+					<div class="split" style="margin-top: 10px">
+						<div class="card"><div class="tag accent">ДВА ЦЕНТРА КЕЙСА</div><p>«АгроГен-Поволжье» — 12 млн ₽ / 380 делянок → 15/30 достижимы. «Сибирь-Агро» — 4 млн ₽ / 120 делянок → 0/30: модуль обязан честно показать дефицит.</p></div>
+						<div class="card danger"><div class="tag risk">KILL-КРИТЕРИИ</div><p>H-A: ценность &lt; 5% и время &lt; 30% → калькулятор без ИИ. H-E: дельта &lt; 10% → шаблоны вместо LLM.</p></div>
 					</div>
 				</section>
 
-				<!-- 13. Закрытие -->
-				<section class="cover">
-					<div class="folio">13 / 13</div>
-					<p class="kicker">Чекпоинт 1 · итог</p>
-					<h1>ИИ — только текст.<br />Считает движок.<br />Решает человек.</h1>
-					<p class="lead">
-						Инструмент отвечает на вопрос кейса: с каких культур и признаков начать — и
-						почему именно так.
-					</p>
-					<div style="margin-top: 16px">
-						<span class="sticker lime">каждое число — со ссылкой на источник</span>
-					</div>
-					<p class="small muted" style="margin-top: 18px">
-						Материалы: docs/checkpoints/cp1 · раздатка README.md · PDF slides.pdf
-					</p>
-				</section>
+				<!-- 13. Итог -->
+				<section class="cover with-hero">
+  <div class="folio" style="right: 37%">13 / 13</div>
+  <div class="hero-col">
+    <p class="kicker">Чекпоинт 2 · итог</p>
+    <h1>Формула гарантирует.<br />ML оценивает.<br />LLM объясняет.<br />Человек отвечает.</h1>
+    <p class="lead">ИИ делает основания решения проверяемыми и переносимыми на следующий цикл.</p>
+    <div style="margin-top: 12px"><span class="sticker lime">каждое число — вызовом расчёта</span></div>
+    <p class="small muted" style="margin-top: 14px">Материалы: docs/checkpoints/cp2 · раздатка README.md · slides.pdf</p>
+  </div>
+  <div class="hero-panel"></div>
+</section>
 
 			</div>
 		</div>
@@ -387,19 +289,19 @@
 		<script src="./vendor/reveal.js"></script>
 		<script>
 			Reveal.initialize({
-				hash: true,
-				slideNumber: false,
-				transition: 'fade',
-				transitionSpeed: 'fast',
-				controls: true,
-				progress: true,
-				center: false,
-				width: 1280,
-				height: 720,
-				margin: 0.06,
-				viewDistance: 2,
-				scrollActivationWidth: null,
-			});
+hash: true,
+slideNumber: false,
+transition: 'fade',
+transitionSpeed: 'fast',
+controls: true,
+progress: true,
+center: false,
+width: 1280,
+height: 720,
+margin: 0.06,
+viewDistance: 2,
+scrollActivationWidth: null,
+});
 		</script>
 	</body>
 </html>

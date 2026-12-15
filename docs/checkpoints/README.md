@@ -12,7 +12,7 @@
 | Папка | Чекпоинт | Что внутри |
 |---|---|---|
 | `cp1/` | 1 · Проблема и обоснование ИИ | `README.md` (раздатка, воронка×метод), `problem.md`, `numbers.md`, `hypotheses.md`, `ai-justification.md`, `metrics.md`, `qa.md`, `slides.pdf` (дека reveal.js → `../../slides/`) |
-| `cp2/` | 2 · Доработка задания 1 | `feedback.md` + правки `cp1/*` |
+| `cp2/` | 2 · Доработка задания 1 | `README.md`, `feedback.md`, `hypotheses-v2.md`, `ai-justification-v2.md`, `decision-journal.md`, `architecture.md`, `world-analysis.md`, `slides.pdf` (→ `../../slides/`) |
 | `cp3/` | 3 · Архитектура, данные и риски | `ladder.md`, `data-audit.md`, `data-flow.md`, `quality-gate.md`, `risks.md` |
 | `cp4/` | 4 · Доработка задания 2 | `feedback.md` + правки `cp3/*` |
 | `cp5/` | 5 · Прототип | `prototype.md`, `screens/` (два экрана + экран ошибки) |
@@ -31,3 +31,7 @@
    время — вопросы комиссии.
 4. Замечания ментора фиксируются в задаче доработки (`CP2-1`, `CP4-1`,
    `CP6-1`, `CP8-1`), а не в переписке.
+5. Чекпоинты проходят **последовательно**: следующий не открывается, пока
+   предыдущий не собран и не разобран. Код прототипа не начинается до CP5;
+   отклонение от порядка — только решением ментора, записанным в TaskHub
+   (`add_note`, `kind=decision`).

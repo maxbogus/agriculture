@@ -26,6 +26,11 @@
 | G-1 | BR-10 | NFR-2 | AC-19 | tests/test_determinism.py | T-10 |  | draft |
 | G-1 | BR-1 | NFR-1 | AC-14 | tests/bench_scoring.py | T-3 |  | draft |
 | G-3 | BR-5 | NFR-8 | AC-13 | tests/test_reference_values.py | T-7 |  | draft |
+| G-1 | BR-11 | FR-13 | AC-26 | engine/eligibility.py | T-15 |  | draft |
+| G-2 | BR-11 | FR-13 | AC-27 | engine/eligibility.py, app/cards.py | T-15 |  | draft |
+| G-1 | BR-12 | FR-14 | AC-28 | engine/scoring.py | T-16 |  | draft |
+| G-2 | BR-12 | NFR-11 | AC-29 | data/reference, tests/test_cold_start.py | T-16 |  | draft |
+| G-2 | BR-2 | FR-8 | AC-25 | llm/guardrails.py | T-8 |  | draft |
 
 ## Проверка полноты
 

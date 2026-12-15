@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Сборка деки CP1: reveal.js (офлайн) + экспорт PDF.
+"""Сборка деки CP2: reveal.js (офлайн) + экспорт PDF.
 
 Кит вендорен из донора `hackathons/product_factory/slides` (reveal.js 6.0.2,
 локальные шрифты, тема), поэтому `node_modules` не нужен: дека открывается
@@ -11,7 +11,7 @@ reveal.js печатается пустым.
 
 Запуск:
     python3 scripts/build_slides.py --check   # проверить деку (без PDF)
-    python3 scripts/build_slides.py           # собрать docs/checkpoints/cp1/slides.pdf
+    python3 scripts/build_slides.py           # собрать docs/checkpoints/cp2/slides.pdf
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HTML_PATH = ROOT / "slides" / "index.html"
-PDF_PATH = ROOT / "docs" / "checkpoints" / "cp1" / "slides.pdf"
+PDF_PATH = ROOT / "docs" / "checkpoints" / "cp2" / "slides.pdf"
 
 SLIDE_WIDTH_PX = 1280
 SLIDE_HEIGHT_PX = 720
@@ -126,7 +126,7 @@ def export_pdf() -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     """Точка входа CLI."""
-    parser = argparse.ArgumentParser(description="Дека CP1: reveal.js + PDF")
+    parser = argparse.ArgumentParser(description="Дека CP2: reveal.js + PDF")
     parser.add_argument("--check", action="store_true", help="только проверить деку")
     args = parser.parse_args(argv)
     if args.check:

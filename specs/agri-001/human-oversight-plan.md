@@ -11,6 +11,7 @@
 | System analysis | use cases, FR, NFR, критерии приёмки | System Analyst | `use-cases.md`, `functional-requirements.md`, `nonfunctional-requirements.md` |
 | Architecture | выбор ядра расчёта и границ LLM | System Analyst и Architect | `spec.md §9`, ADR-1–ADR-5 |
 | Spec-gate | полнота спецификации и трассируемость | System Analyst и Architect | `validation-report.md`, `traceability-matrix.md` |
+| Экономика модуля | экономические веса, цены и допущения | Мищенко Евгения готовит, P-2 утверждает | `docs/ECONOMICS.md`, блок допущений в отчёте |
 | Каждый расчёт (в работе модуля) | состав шортлиста и портфеля | P-1 готовит, P-2 утверждает | журнал запусков: идентификатор запроса, входной хэш, версия движка и промпта, длительность, llm_used, число отклонений numeric lock |
 | Пилот | исполнимость рекомендаций | P-1 по каждой рекомендации | протокол разбора: рекомендация, оценка «исполнимо / нет», причина (`SM-1`) |
 

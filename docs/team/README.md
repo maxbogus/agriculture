@@ -15,11 +15,12 @@
 | Папка | Владелец | Артефакт | Статус |
 |---|---|---|---|
 | `00-case-intake/` | PM / вся команда | вопросы кейсодателям + ответы со встречи | todo |
-| `01-maks-plastilin-product-path/` | Максим | карта модулей, CJM, разрывы | artifact ready, gaps todo |
-| `02-andrey-glossary-programs/` | Андрей | глоссарий (готов) + программы (todo) | in_progress |
-| `03-konstantin-competitors/` | Константин | матрица 5–7 игроков | todo |
-| `04-egor-regulatory/` | Егор | регуляторный контур, 3 блока | todo |
-| `05-synthesis/` | владелец синтеза (TBD) | единый документ | todo |
+| `01-maks-plastilin-product-path/` | Богуславский Максим | карта модулей, CJM, разрывы | artifact ready, gaps todo |
+| `02-andrey-glossary-programs/` | Колесников Андрей | глоссарий (готов) + программы (todo) | in_progress |
+| `03-konstantin-competitors/` | Петров Константин | матрица 5–7 игроков | todo |
+| `04-egor-regulatory/` | Ларионов Егор | регуляторный контур, 3 блока | todo |
+| `05-synthesis/` | Богуславский Максим (капитан), TBD | единый документ | todo |
+| `06-evgenia-economics/` | Мищенко Евгения | ответы на Q-5: цены, площади, ставка, горизонт | todo |
 
 ## Шаблон отчёта (обязателен для каждого трека)
 

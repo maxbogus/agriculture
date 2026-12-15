@@ -20,13 +20,13 @@
 | Требования | готовы: прогон `specs/agri-001`, все гейты зелёные |
 | Архитектура | выбрана: вариант B (ADR-6), см. `docs/ARCHITECTURE-OPTIONS.md` |
 | Контракт данных | предложен: `docs/DATA_CONTRACT.md`, ждёт подтверждения заказчика |
-| Реализация | не начата: задачи `T-1…T-14` в `specs/agri-001/traceability-matrix.md` |
+| Реализация | не начата: план `T-1…T-14` собран в `specs/agri-001/plan.json` (5 WBS, оценки, зависимости, DoD) |
 
 ## Структура
 
 ```
 specs/                 требования (артефакты SDD-фреймворка)
-  agri-001/            прогон: brief, personas, jtbd, BR/FR/NFR, spec, ADR, риски
+  agri-001/            прогон: brief, personas, jtbd, BR/FR/NFR, spec, ADR, риски, plan.json
   README.md            навигация и как перепроверить гейты
 docs/                  документы решений
   ARCHITECTURE-OPTIONS.md   сравнение 5 вариантов, критерии K-1…K-8
@@ -58,9 +58,11 @@ make spec-analytics  # метрики прогона
 ## Ключевые файлы
 
 - `specs/agri-001/spec.md` — §9 слои и §10 ADR-1…ADR-8. **Единственный источник ADR.**
-- `specs/agri-001/functional-requirements.md` — 12 требований с BDD и негативными
+- `specs/agri-001/functional-requirements.md` — 14 требований с BDD и негативными
   сценариями; из них `AC-5` (0.197 т/га·год) и `AC-7` (265 млн ₽) — эталоны тестов.
-- `specs/agri-001/open-questions.md` — реестр вопросов: 3 открытых, 6 допущений.
+- `specs/agri-001/open-questions.md` — реестр вопросов: 5 открытых, 7 допущений.
+- `specs/agri-001/plan.json` — план работ: 14 задач в 5 WBS, оценки, зависимости,
+  DoD; проверяется `make spec-check` (без него `check-run` падает).
 - `docs/DATA_CONTRACT.md` — контракт входа; менять только вместе с `traits.yaml`.
 - `docs/ECONOMICS.md` — формулы и дефолты; любое изменение дефолта требует
   обновления `AC-8`.
