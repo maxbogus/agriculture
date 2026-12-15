@@ -15,30 +15,24 @@
 			<div class="slides">
 				<!-- 1. Титул -->
 				<section class="cover with-hero">
-  <div class="folio" style="right: 37%">01 / 13</div>
-  <div class="hero-col">
-    <p class="kicker">Трек 2 · Кейс «Пластилин» · Чекпоинт 2</p>
-    <h1>Доработка задания 1<br />и структура ответа</h1>
-    <p class="lead">
-      Что было → вопросы ментора → архитектура → данные. Цифры — из
-      датасета кейса, а не из иллюстративной модели.
-    </p>
-    <div style="margin-top: 12px">
-      <span class="chip">Цвета России 2027</span>
-      <span class="chip plain">IDEF0 + C4</span>
-      <span class="chip plain">гипотезы с порогами</span>
-    </div>
-    <div class="team">
-      <div class="label" style="color: var(--mint)">Команда</div>
-      <div class="member"><b class="accent">Богуславский Максим</b> — капитан · продукт и границы модуля</div>
-      <div class="member">Ларионов Егор — регуляторный контур и данные</div>
-      <div class="member">Колесников Андрей — глоссарий и программы</div>
-      <div class="member">Петров Константин — конкурентный анализ</div>
-      <div class="member">Мищенко Евгения — экономика: цены, площади, веса</div>
-    </div>
-  </div>
-  <div class="hero-panel"></div>
-</section>
+					<div class="folio" style="right: 37%">01 / 13</div>
+					<div class="hero-col">
+						<p class="kicker">Трек 2 · Кейс «Пластилин» · Чекпоинт 2</p>
+						<h1>Чекпоинт 2</h1>
+						<p class="lead">
+						Что было → вопросы ментора → архитектура → данные.
+						</p>
+						<div class="team">
+						<div class="label" style="color: var(--mint)">Команда</div>
+						<div class="member"><b class="accent">Богуславский Максим</b> — капитан</div>
+						<div class="member">Ларионов Егор</div>
+						<div class="member">Колесников Андрей</div>
+						<div class="member">Петров Константин</div>
+						<div class="member">Мищенко Евгения</div>
+						</div>
+					</div>
+					<div class="hero-panel"></div>
+				</section>
 
 				<!-- 2. Что было -->
 				<section>
@@ -190,25 +184,15 @@
 					<div class="folio">09 / 13</div>
 					<div class="rule"></div>
 					<h2>Системная архитектура: C4 (L1 → L2)</h2>
-					<p class="small muted" style="margin: 0 0 4px"><b>L1 — контекст:</b> руководитель · агроном · модуль · платформа «Пластилин» · реестры · журнал решений.</p>
-					<p class="small muted" style="margin: 0 0 6px"><b>L2 — контейнеры:</b></p>
-					<div class="pipe">
-						<div class="step hot"><b>Веб-интерфейс</b><span>план, диалог, приёмка</span></div>
-						<div class="arr">→</div>
-						<div class="step hot"><b>LLM-оркестратор + RAG</b><span>заявка, диалог, memo</span></div>
-						<div class="arr">→</div>
-						<div class="step"><b>Верификатор</b><span>схема, ссылки, пересчёт</span></div>
-						<div class="arr">→</div>
-						<div class="step"><b>Ядро</b><span>NPV, score, оптимизатор</span></div>
-					</div>
-					<div class="pipe" style="margin-top: 8px">
-						<div class="step"><b>ML-сервис</b><span>под gate данных</span></div>
-						<div class="arr">·</div>
-						<div class="step"><b>Сырые входы + снимки</b><span>неизменяемо, версионно</span></div>
-						<div class="arr">·</div>
-						<div class="step"><b>Рабочий слой</b><span>наборы + lineage</span></div>
-						<div class="arr">·</div>
-						<div class="step warn"><b>Журнал решений</b><span>event-log, hash-chain, replay</span></div>
+					<div class="diagram-row">
+						<div class="cell">
+							<img class="diagram" src="./assets/c4-l1.png" alt="C4 L1 — контекст" />
+							<span class="diagram-cap">L1 — контекст</span>
+						</div>
+						<div class="cell">
+							<img class="diagram" src="./assets/c4-l2.png" alt="C4 L2 — контейнеры" />
+							<span class="diagram-cap">L2 — контейнеры</span>
+						</div>
 					</div>
 					<p class="small muted" style="margin-top: 8px">Граница: LLM не пишет в ядро и не меняет числа — только вызывает расчёт через верификатор.</p>
 				</section>
@@ -218,17 +202,7 @@
 					<div class="folio">10 / 13</div>
 					<div class="rule"></div>
 					<h2>Данные: сбор → хранение → выдача</h2>
-					<div class="pipe" style="margin-top: 8px">
-						<div class="step"><b>Сбор</b><span>заявка, лимиты, оценки, справочники</span></div>
-						<div class="arr">→</div>
-						<div class="step"><b>Сырьё + снимки</b><span>неизменяемо, commit</span></div>
-						<div class="arr">→</div>
-						<div class="step"><b>Валидация / gate</b><span>декларативные constraints</span></div>
-						<div class="arr">→</div>
-						<div class="step hot"><b>Ядро</b><span>NPV, score, портфель</span></div>
-						<div class="arr">→</div>
-						<div class="step"><b>Выдача</b><span>план, memo, отклонённые</span></div>
-					</div>
+					<img class="diagram" src="./assets/pipeline.png" alt="Пайплайн данных" style="max-height:30vh" />
 					<div class="bento three" style="margin-top: 10px">
 						<div class="card mint"><div class="tag accent">СОБИРАЕМ</div><p>Заявка, ограничения, оценки платформы, история (H-B), экспертные оценки, справочники.</p></div>
 						<div class="card"><div class="tag accent">ХРАНИМ</div><p>Три слоя: сырьё+снимки · валидированный рабочий слой с lineage · журнал (PROV, hash-chain, replay).</p></div>

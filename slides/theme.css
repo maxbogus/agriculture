@@ -34,19 +34,20 @@
 	--glass: rgba(255, 255, 255, 0.55);
 	--stroke: rgba(0, 95, 83, 0.18);
 	--radius: 20px;
+	--bg-gradient:
+		radial-gradient(900px 460px at 6% -10%, rgba(0, 95, 83, 0.10), transparent 62%),
+		radial-gradient(760px 440px at 102% 110%, rgba(223, 142, 76, 0.10), transparent 62%),
+		linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
 	--sans: "Golos Text", ui-sans-serif, system-ui, sans-serif;
 	--display: "Unbounded", "Golos Text", sans-serif;
 	--mono: "JetBrains Mono", ui-monospace, "DejaVu Sans Mono", monospace;
 }
 
-.reveal { font-family: var(--sans); font-size: 30px; color: var(--ink); background: var(--bg); }
+.reveal { font-family: var(--sans); font-size: 30px; color: var(--ink); background: var(--bg-gradient); }
 .reveal .slides { text-align: left; }
 .reveal .slides section {
 	height: 100%;
-	background:
-		radial-gradient(900px 460px at 6% -10%, rgba(0, 95, 83, 0.10), transparent 62%),
-		radial-gradient(760px 440px at 102% 110%, rgba(223, 142, 76, 0.10), transparent 62%),
-		linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+	background: transparent;
 }
 @media screen {
 	.reveal .slides section.present {
@@ -194,13 +195,53 @@
 
 @media print {
 	html, body { background: var(--bg) !important; margin: 0 !important; }
-	html.reveal-print .reveal, html.reveal-print .reveal .slides,
-	html.reveal-print .reveal .slides .pdf-page, html.reveal-print .reveal .slides section {
-		background-color: var(--bg) !important;
+	html.reveal-print .reveal, html.reveal-print .reveal .slides {
+		background: var(--bg) !important;
+	}
+	html.reveal-print .reveal .slides .pdf-page,
+	html.reveal-print .reveal .slides section {
+		background: var(--bg-gradient) !important;
 	}
 	.reveal .controls, .reveal .progress, .reveal .slide-number { display: none !important; }
-	.reveal, .reveal .slides section, .reveal .card, .reveal .stat, .reveal .glass,
+	.reveal, .reveal .slides .pdf-page, .reveal .slides section, .reveal .card, .reveal .stat, .reveal .glass,
 	.reveal .term, .reveal .pipe .step, .reveal .hero-panel {
 		-webkit-print-color-adjust: exact; print-color-adjust: exact;
 	}
+}
+
+/* Диаграммы (mermaid PNG). */
+.reveal img.diagram {
+  display: block;
+  margin: 8px auto;
+  max-width: 100%;
+  max-height: 40vh;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 6px;
+}
+.reveal .diagram-row {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+  margin-top: 4px;
+}
+.reveal .diagram-row .cell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+.reveal .diagram-row img.diagram {
+  max-height: 46vh;
+  max-width: 100%;
+  width: auto;
+  margin: 0;
+}
+.reveal .diagram-cap {
+  font-family: var(--mono);
+  font-size: 0.42em;
+  color: var(--muted);
+  margin-top: 4px;
 }

@@ -1,0 +1,16 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "DejaVu Sans, Noto Sans, Arial, sans-serif",
+    "fontSize": "16px",
+    "primaryColor": "#FFFFFF",
+    "primaryTextColor": "#0A2B27",
+    "primaryBorderColor": "#005F53",
+    "lineColor": "#5E848C",
+    "secondaryColor": "#DF8E4C",
+    "tertiaryColor": "#D5E3EB",
+    "edgeLabelBackground": "#FFFFFF",
+    "clusterBkg": "#E8F1F5",
+    "clusterBorder": "#005F53"
+  }
+}
