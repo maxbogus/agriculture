@@ -311,3 +311,32 @@ button.active {
   font-size: 13px;
   color: var(--ink);
 }
+
+.panel h4 {
+  margin: 14px 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.economics {
+  font-size: 12px;
+}
+
+.defects {
+  font-size: 13px;
+  padding-left: 18px;
+}
+
+.defects li {
+  margin: 6px 0;
+}
+
+.dependency {
+  font-size: 13px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.dependency:first-of-type {
+  border-top: none;
+}

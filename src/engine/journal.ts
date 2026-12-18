@@ -13,6 +13,8 @@ export interface PositionRecord {
   effect: number | null;
   interpretation: string;
   sourceRows: string[];
+  /** Для отложенного: условие возврата в цифрах; иначе null. */
+  returnCondition: string | null;
 }
 
 export interface ObjectionRecord {
@@ -84,6 +86,10 @@ export function buildDecision(params: BuildDecisionParams): DecisionRecord {
     effect: evaluation.effect,
     interpretation: evaluation.interpretation,
     sourceRows: [`02:${evaluation.traitId}:${evaluation.regionCode}`],
+    returnCondition:
+      evaluation.status === 'defer'
+        ? `вернётся при высвобождении ${evaluation.capacity.deficit} делянок`
+        : null,
   }));
 
   const snapshot = snapshotToken();
@@ -105,6 +111,67 @@ export function buildDecision(params: BuildDecisionParams): DecisionRecord {
     objections: [],
     snapshot,
   };
+}
+
+function section(title: string, lines: string[]): string[] {
+  return [`## ${title}`, '', ...(lines.length > 0 ? lines : ['- —']), ''];
+}
+
+/** Экспорт протокола одним Markdown-документом (reqs.md §7). */
+export function decisionToMarkdown(record: DecisionRecord): string {
+  const included = record.positions.filter((p) => p.status === 'включён');
+  const deferred = record.positions.filter((p) => p.status === 'отложен');
+  const rejected = record.positions.filter((p) => p.status === 'отклонён');
+
+  const lines: string[] = [];
+  lines.push(`# Протокол планирования — ${record.profileName}`, '');
+  lines.push(`- Дата: ${record.createdAt}`);
+  lines.push(`- Снапшот данных: ${record.snapshot}`);
+  lines.push(`- Свободно делянок: ${record.input.freePlots}`);
+  lines.push(`- Свободный бюджет: ${record.input.freeBudgetMln} млн ₽`);
+  lines.push(`- Горизонт: ${record.input.planningHorizonYears} лет`);
+  lines.push(`- Регионы: ${record.input.regions.join(', ')}`, '');
+  const cap = record.declaredCapacity;
+  lines.push(
+    `## Заявленный портфель`,
+    '',
+    `- Нужно делянок: ${cap.required}, свободно: ${cap.free}, ${
+      cap.fits ? 'влезает' : `дефицит ${cap.deficit}`
+    }`,
+    '',
+  );
+
+  lines.push(
+    ...section(
+      'Включено',
+      included.map((p) => `- ${p.traitId} × ${p.regionCode} — ${p.reason}`),
+    ),
+  );
+  lines.push(
+    ...section(
+      'Отложено (условие возврата)',
+      deferred.map(
+        (p) =>
+          `- ${p.traitId} × ${p.regionCode} — ${p.reason}${p.returnCondition ? `; ${p.returnCondition}` : ''}`,
+      ),
+    ),
+  );
+  lines.push(
+    ...section(
+      'Отклонено',
+      rejected.map(
+        (p) =>
+          `- ${p.traitId} × ${p.regionCode} — ${p.reason} (эффект ${p.effect ?? '—'}, ${p.interpretation})`,
+      ),
+    ),
+  );
+  lines.push(
+    ...section(
+      'Возражения',
+      record.objections.map((o) => `- [${o.type}] «${o.text}» → ${o.override ?? '—'} (${o.author})`),
+    ),
+  );
+  return lines.join('\n');
 }
 
 /** Добавить возражение в журнал (возвращает новую запись, append-only). */

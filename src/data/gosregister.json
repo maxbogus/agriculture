@@ -2,7 +2,7 @@
   {
     "culture": "Пшеница озимая",
     "variety": "Стан-16",
-    "admissionYear": "2024",
+    "admissionYear": 2024,
     "admittedRegions": "ПВЛ, ЮГ, ЗСБ",
     "applicant": "АгроГен-Поволжье",
     "keyTrait": "Устойчивость к бурой ржавчине"
@@ -10,7 +10,7 @@
   {
     "culture": "Пшеница озимая",
     "variety": "Таврида-50",
-    "admissionYear": "2017",
+    "admissionYear": 2017,
     "admittedRegions": "ЗСБ, УРЛ",
     "applicant": "Импорт (замещение)",
     "keyTrait": "Устойчивость к бурой ржавчине"
@@ -18,7 +18,7 @@
   {
     "culture": "Пшеница озимая",
     "variety": "Юбилейная-89",
-    "admissionYear": "2016",
+    "admissionYear": 2016,
     "admittedRegions": "ЮГ, ЦЧР",
     "applicant": "АгроГен-Поволжье",
     "keyTrait": "Зимостойкость"
@@ -26,7 +26,7 @@
   {
     "culture": "Пшеница озимая",
     "variety": "Безостая-100-70",
-    "admissionYear": "2020",
+    "admissionYear": 2020,
     "admittedRegions": "УРЛ, ЗСБ",
     "applicant": "АгроСелект",
     "keyTrait": "Скороспелость"
@@ -34,7 +34,7 @@
   {
     "culture": "Пшеница озимая",
     "variety": "Стан-58",
-    "admissionYear": "2021",
+    "admissionYear": 2021,
     "admittedRegions": "ПВЛ",
     "applicant": "СемАльянс",
     "keyTrait": "Зимостойкость"
@@ -42,7 +42,7 @@
   {
     "culture": "Подсолнечник",
     "variety": "Синева-13",
-    "admissionYear": "2017",
+    "admissionYear": 2017,
     "admittedRegions": "ЦЧР, УРЛ",
     "applicant": "Импорт (замещение)",
     "keyTrait": "Короткостебельность"
@@ -50,7 +50,7 @@
   {
     "culture": "Подсолнечник",
     "variety": "Синева-50",
-    "admissionYear": "2022",
+    "admissionYear": 2022,
     "admittedRegions": "ЗСБ, ЮГ",
     "applicant": "АгроГен-Поволжье",
     "keyTrait": "Устойчивость к засухе"
@@ -58,7 +58,7 @@
   {
     "culture": "Подсолнечник",
     "variety": "Таврида-27",
-    "admissionYear": "2018",
+    "admissionYear": 2018,
     "admittedRegions": "ЦЧР, ЮГ, ЗСБ",
     "applicant": "Импорт (замещение)",
     "keyTrait": "Устойчивость к гербицидам (Clearfield-тип)"
@@ -66,7 +66,7 @@
   {
     "culture": "Подсолнечник",
     "variety": "Комбат-75",
-    "admissionYear": "2022",
+    "admissionYear": 2022,
     "admittedRegions": "ЦЧР, ЮГ",
     "applicant": "НИИ СХ",
     "keyTrait": "Устойчивость к гербицидам (Clearfield-тип)"
@@ -74,7 +74,7 @@
   {
     "culture": "Кукуруза",
     "variety": "Синева-34",
-    "admissionYear": "2022",
+    "admissionYear": 2022,
     "admittedRegions": "ЮГ",
     "applicant": "СемАльянс",
     "keyTrait": "ФАО-группа/скороспелость"
@@ -82,7 +82,7 @@
   {
     "culture": "Кукуруза",
     "variety": "Гром-31",
-    "admissionYear": "2019",
+    "admissionYear": 2019,
     "admittedRegions": "ПВЛ",
     "applicant": "АгроГен-Поволжье",
     "keyTrait": "Устойчивость к стеблевому мотыльку"
@@ -90,7 +90,7 @@
   {
     "culture": "Кукуруза",
     "variety": "Победа-99",
-    "admissionYear": "2019",
+    "admissionYear": 2019,
     "admittedRegions": "ЦЧР, ЗСБ, ЮГ",
     "applicant": "НИИ СХ",
     "keyTrait": "Влагоотдача зерна"
@@ -98,7 +98,7 @@
   {
     "culture": "Кукуруза",
     "variety": "Юбилейная-14",
-    "admissionYear": "2019",
+    "admissionYear": 2019,
     "admittedRegions": "ЗСБ, УРЛ",
     "applicant": "СемАльянс",
     "keyTrait": "Урожайность зерна"
@@ -106,7 +106,7 @@
   {
     "culture": "Соя",
     "variety": "Синева-93",
-    "admissionYear": "2020",
+    "admissionYear": 2020,
     "admittedRegions": "ЦЧР",
     "applicant": "АгроГен-Поволжье",
     "keyTrait": "Скороспелость (группа спелости)"
@@ -114,7 +114,7 @@
   {
     "culture": "Соя",
     "variety": "Гром-72",
-    "admissionYear": "2024",
+    "admissionYear": 2024,
     "admittedRegions": "ЗСБ, ПВЛ, УРЛ",
     "applicant": "Импорт (замещение)",
     "keyTrait": "Нейтральность к фотопериоду"
@@ -122,7 +122,7 @@
   {
     "culture": "Соя",
     "variety": "Таврида-84",
-    "admissionYear": "2020",
+    "admissionYear": 2020,
     "admittedRegions": "ЦЧР, ПВЛ, ЗСБ",
     "applicant": "СемАльянс",
     "keyTrait": "Содержание белка"
@@ -130,7 +130,7 @@
   {
     "culture": "Соя",
     "variety": "Скипетр-15",
-    "admissionYear": "2018",
+    "admissionYear": 2018,
     "admittedRegions": "ЮГ, ЦЧР, УРЛ",
     "applicant": "АгроГен-Поволжье",
     "keyTrait": "Скороспелость (группа спелости)"
@@ -138,7 +138,7 @@
   {
     "culture": "Сахарная свёкла",
     "variety": "Победа-76",
-    "admissionYear": "2019",
+    "admissionYear": 2019,
     "admittedRegions": "ЦЧР",
     "applicant": "СемАльянс",
     "keyTrait": "Урожайность корнеплодов"
@@ -146,7 +146,7 @@
   {
     "culture": "Сахарная свёкла",
     "variety": "Таврида-77",
-    "admissionYear": "2021",
+    "admissionYear": 2021,
     "admittedRegions": "ЗСБ, УРЛ",
     "applicant": "СемАльянс",
     "keyTrait": "Сахаристость"
@@ -154,7 +154,7 @@
   {
     "culture": "Сахарная свёкла",
     "variety": "Синева-91",
-    "admissionYear": "2021",
+    "admissionYear": 2021,
     "admittedRegions": "УРЛ",
     "applicant": "СемАльянс",
     "keyTrait": "Устойчивость к церкоспорозу"
@@ -162,7 +162,7 @@
   {
     "culture": "Сахарная свёкла",
     "variety": "Гром-30",
-    "admissionYear": "2023",
+    "admissionYear": 2023,
     "admittedRegions": "ЗСБ, ЮГ, ЦЧР",
     "applicant": "АгроГен-Поволжье",
     "keyTrait": "Сахаристость"

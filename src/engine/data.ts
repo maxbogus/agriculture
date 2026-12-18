@@ -8,6 +8,7 @@ import phytosanitaryJson from '@/data/phytosanitary.json';
 import portfolioJson from '@/data/portfolio.json';
 import profilesJson from '@/data/profiles.json';
 import regionsJson from '@/data/regions.json';
+import sownYieldJson from '@/data/sown_yield.json';
 import type {
   CatalogTrait,
   ClientProfile,
@@ -18,6 +19,7 @@ import type {
   PhytoRow,
   PortfolioOrder,
   RegionClimate,
+  SownYieldRow,
 } from './types';
 
 export const CATALOG = catalogJson as unknown as CatalogTrait[];
@@ -29,3 +31,4 @@ export const MARKET = marketJson as unknown as MarketRow[];
 export const PHYTOSANITARY = phytosanitaryJson as unknown as PhytoRow[];
 export const GOSREGISTER = gosregisterJson as unknown as GosregisterRow[];
 export const IMPORTS = importsJson as unknown as ImportRow[];
+export const SOWN_YIELD = sownYieldJson as unknown as SownYieldRow[];

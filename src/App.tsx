@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { capacityCheck } from '@/engine/core';
-import { appendObjection, buildDecision } from '@/engine/journal';
+import { collectDataDefects } from '@/engine/dataDefects';
+import { transparentDependencies } from '@/engine/dependencies';
+import { economicsReport } from '@/engine/economics';
+import { appendObjection, buildDecision, decisionToMarkdown } from '@/engine/journal';
 import type { DecisionRecord } from '@/engine/journal';
 import type { DirectionEvaluation } from '@/engine/ranking';
 import { discoverDirections, getProfile, prioritizePortfolio } from '@/engine/scenarios';
@@ -9,7 +12,10 @@ import type { MlAvailability } from '@/ml/client';
 import { classifyObjection } from '@/ml/rules';
 import { listDecisions, saveDecision } from '@/storage/journalStore';
 import { AssistantPanel } from '@/ui/AssistantPanel';
+import { DataDefectsPanel } from '@/ui/DataDefectsPanel';
+import { DependenciesPanel } from '@/ui/DependenciesPanel';
 import { DiscoverView } from '@/ui/DiscoverView';
+import { EconomicsPanel } from '@/ui/EconomicsPanel';
 import { JournalPanel } from '@/ui/JournalPanel';
 import { PortfolioView } from '@/ui/PortfolioView';
 
@@ -27,6 +33,12 @@ export default function App() {
   const profile = useMemo(() => getProfile(profileKey), [profileKey]);
   const portfolioResult = useMemo(() => prioritizePortfolio(profile), [profile]);
   const discoverResult = useMemo(() => discoverDirections(profile), [profile]);
+  const economics = useMemo(
+    () => economicsReport(portfolioResult, discoverResult),
+    [portfolioResult, discoverResult],
+  );
+  const dependencies = useMemo(() => transparentDependencies(), []);
+  const defects = useMemo(() => collectDataDefects(), []);
 
   useEffect(() => {
     let cancelled = false;
@@ -103,6 +115,18 @@ export default function App() {
     URL.revokeObjectURL(url);
   }, [decisions, activeId]);
 
+  const handleExportMarkdown = useCallback(() => {
+    const active = decisions.find((decision) => decision.id === activeId) ?? null;
+    if (!active) return;
+    const blob = new Blob([decisionToMarkdown(active)], { type: 'text/markdown' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `protocol-${active.id}.md`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }, [decisions, activeId]);
+
   return (
     <div className="app">
       <header className="app__head">
@@ -156,6 +180,9 @@ export default function App() {
         <DiscoverView result={discoverResult} />
       )}
 
+      <EconomicsPanel report={economics} />
+      <DependenciesPanel dependencies={dependencies} />
+
       <AssistantPanel />
 
       <JournalPanel
@@ -166,7 +193,10 @@ export default function App() {
         onAddObjection={(text) => void handleAddObjection(text)}
         onSelect={setActiveId}
         onExport={handleExport}
+        onExportMarkdown={handleExportMarkdown}
       />
+
+      <DataDefectsPanel defects={defects} />
     </div>
   );
 }

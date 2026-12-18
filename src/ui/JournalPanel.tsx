@@ -9,6 +9,7 @@ interface JournalPanelProps {
   onAddObjection: (text: string) => void;
   onSelect: (id: string) => void;
   onExport: () => void;
+  onExportMarkdown: () => void;
 }
 
 /** Журнал решений: сохранение, возражения, экспорт протокола со снапшотом. */
@@ -20,6 +21,7 @@ export function JournalPanel({
   onAddObjection,
   onSelect,
   onExport,
+  onExportMarkdown,
 }: JournalPanelProps) {
   const [objection, setObjection] = useState('');
 
@@ -31,7 +33,10 @@ export function JournalPanel({
           Сохранить решение
         </button>
         <button type="button" onClick={onExport} disabled={!activeDecision}>
-          Экспорт протокола
+          Экспорт JSON
+        </button>
+        <button type="button" onClick={onExportMarkdown} disabled={!activeDecision}>
+          Экспорт Markdown
         </button>
       </div>
 
@@ -63,6 +68,7 @@ export function JournalPanel({
                 <th>Статус</th>
                 <th>Эффект</th>
                 <th>Причина</th>
+                <th>Условие возврата</th>
               </tr>
             </thead>
             <tbody>
@@ -74,6 +80,7 @@ export function JournalPanel({
                   <td>{position.status}</td>
                   <td>{position.effect === null ? '—' : position.effect.toFixed(2)}</td>
                   <td>{position.reason}</td>
+                  <td>{position.returnCondition ?? '—'}</td>
                 </tr>
               ))}
             </tbody>

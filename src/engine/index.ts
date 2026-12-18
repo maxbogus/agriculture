@@ -6,3 +6,6 @@ export * from './core';
 export * from './ranking';
 export * from './scenarios';
 export * from './journal';
+export * from './economics';
+export * from './dataDefects';
+export * from './dependencies';

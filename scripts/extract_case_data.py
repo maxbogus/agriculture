@@ -251,7 +251,8 @@ def _generic(ws, mapping: dict[str, str]) -> list[dict[str, Any]]:
         item = {}
         for src, dst in mapping.items():
             raw = row.get(src)
-            item[dst] = _num(raw) if isinstance(raw, (int, float)) else _s(raw)
+            number = _num(raw)
+            item[dst] = number if number is not None else _s(raw)
         if any(v not in ("", None) for v in item.values()):
             out.append(item)
     return out

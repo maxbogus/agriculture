@@ -126,3 +126,13 @@ export interface ImportRow {
   activeTenders: number;
   note: string;
 }
+
+/** Внешние посевы/урожайность (лист 08). Пустой yieldChHa = пропуск. */
+export interface SownYieldRow {
+  culture: string;
+  regionName: string;
+  regionCode: string;
+  year: number;
+  sownAreaKha: number | null;
+  yieldChHa: number | null;
+}
