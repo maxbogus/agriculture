@@ -1,31 +1,30 @@
-# Python
+# Node / сборка
+node_modules/
+dist/
+dist-ssr/
+*.local
+coverage/
+.vitest/
+.yarn/install-state.gz
+
+# Python (одноразовые скрипты)
 __pycache__/
 *.py[cod]
 .venv/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
 
-# Окружение и секреты
+# Секреты и окружение
 .env
 .env.*
 !.env.example
 
-# Данные
+# ML-веса и крупные артефакты (в git — только манифест/код)
+models/
+*.onnx
 data/raw/
-data/mock/*.tmp
-*.kaggle*
+*.tmp
 
 # ОС и редакторы
 .DS_Store
 .idea/
 .vscode/
 
-# Отрендеренные диаграммы (воспроизводятся make spec-render)
-specs/**/diagrams/*.png
-# Внешние PDF-источники (не коммитим: крупные и сторонние)
-docs/*.pdf
-# Крупные внешние PDF в docs/raw (~100 МБ): шаблон docs/*.pdf их не ловит.
-# Методичка трека (Памятка) и датасет кейса коммитятся — это источники требований.
-docs/raw/SELEKTSIYA-*.pdf
-docs/raw/someStuff.pdf

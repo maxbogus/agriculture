@@ -1,59 +1,44 @@
 # agriculture — Makefile
-# Тонкая обёртка над idea-to-spec-framework: гейты требований и рендер диаграмм.
+# Тонкая обёртка над yarn (Node 24 из .nvmrc, Yarn 4). `make help` — цели.
 
-SHELL := /bin/bash
+SHELL := /usr/bin/env bash
 .DEFAULT_GOAL := help
 
-FRAMEWORK ?= $(HOME)/Repositories/frameworks/idea-to-spec-framework
-RUN ?= agri-001
-SPEC_OUT ?= $(CURDIR)/specs
+YARN ?= yarn
 
-.PHONY: help spec-check spec-run spec-dor spec-policy spec-gate spec-analytics spec-render spec-scaffold clean-png slides slides-check slides-pdf findings-check
+.PHONY: help node-check install dev build preview test type-check data-extract check clean
 
-help: ## показать список целей
+help: ## список целей
 	@printf "\n agriculture — команды\n\n"
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
-	@printf "\nПеременные: FRAMEWORK=$(FRAMEWORK) RUN=$(RUN) SPEC_OUT=$(SPEC_OUT)\n\n"
+	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
+	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
+	@printf "\n"
 
-spec-check: spec-run spec-dor spec-policy spec-gate ## все гейты требований
+node-check: ## Node соответствует .nvmrc (нужен Node 24)
+	@node -e "const fs=require('node:fs');const w=fs.readFileSync('.nvmrc','utf8').trim().split('.')[0];const h=process.versions.node.split('.')[0];if(w!==h){console.error('✗ Node '+process.versions.node+' ≠ .nvmrc ('+fs.readFileSync('.nvmrc','utf8').trim()+'). nvm use');process.exit(1);}console.log('✓ Node '+process.versions.node);"
 
-spec-run: ## согласованность прогона
-	@$(MAKE) -C $(FRAMEWORK) check-run RUN=$(RUN) OUT_ROOT=$(SPEC_OUT)
+install: node-check ## установить зависимости (yarn install)
+	$(YARN) install
 
-spec-dor: ## полнота набора диаграмм
-	@$(MAKE) -C $(FRAMEWORK) check-dor RUN=$(RUN) OUT_ROOT=$(SPEC_OUT) PROFILE=base
+dev: node-check ## dev-сервер Vite
+	$(YARN) dev
 
-spec-policy: ## PII и секреты в артефактах
-	@$(MAKE) -C $(FRAMEWORK) check-policy RUN=$(RUN) OUT_ROOT=$(SPEC_OUT)
+build: node-check ## type-check + vite build
+	$(YARN) build
 
-spec-gate: ## вердикты гейтов по чеклистам
-	@$(MAKE) -C $(FRAMEWORK) check-gate FILE=$(SPEC_OUT)/$(RUN)/validation-report.md
+preview: ## предпросмотр собранного бандла
+	$(YARN) preview
 
-spec-analytics: ## метрики прогона
-	@$(MAKE) -C $(FRAMEWORK) analytics RUN=$(RUN) OUT_ROOT=$(SPEC_OUT)
+test: ## vitest (эталоны reqs.md)
+	$(YARN) test
 
-spec-render: ## диаграммы .mmd -> .png
-	@$(MAKE) -C $(FRAMEWORK) render RUN=$(RUN) OUT_ROOT=$(SPEC_OUT)
+type-check: ## TypeScript без эмита
+	$(YARN) type-check
 
-spec-scaffold: ## пересоздать каркас (существующие файлы не перезаписываются)
-	@$(MAKE) -C $(FRAMEWORK) scaffold RUN=$(RUN) OUT_ROOT=$(SPEC_OUT)
+data-extract: ## data.xlsx → src/data/*.json
+	python3 scripts/extract_case_data.py
 
-slides: ## дека CP1: открыть reveal.js (slides/index.html)
-	@echo "Открыть в браузере: $(CURDIR)/slides/index.html"
+check: type-check test build ## type-check + тесты + сборка
 
-slides-check: ## проверить деку (кол-во слайдов)
-	@python3 scripts/build_slides.py --check
-
-slides-pdf: ## собрать PDF деки -> docs/checkpoints/cp1/slides.pdf
-	@python3 scripts/build_slides.py
-
-findings-check: ## находки «противоречия»: эталон проходит, отклонённый прогон — нет
-	@python3 scripts/check_findings.py docs/research/findings/accepted-2026-12-07.json
-	@if python3 scripts/check_findings.py docs/research/findings/rejected-2026-12-07.json >/dev/null 2>&1; then \
-		echo "FAIL: отклонённый прогон прошёл проверку — регрессия"; exit 1; \
-	else \
-		echo "OK: отклонённый прогон отбракован, как ожидалось"; \
-	fi
-
-clean-png: ## удалить отрендеренные PNG
-	@rm -f $(SPEC_OUT)/$(RUN)/diagrams/*.png && echo "clean-png: PNG удалены"
+clean: ## удалить артефакты сборки
+	rm -rf dist coverage node_modules/.vite .vite
