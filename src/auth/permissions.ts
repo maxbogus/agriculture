@@ -1,0 +1,69 @@
+/**
+ * Матрица доступа «кто что видит и может» для секций личного кабинета.
+ *
+ * В `agriculture` нет роутера — секции переключаются состоянием, поэтому
+ * матрица гейтит секции и действия (`SECTIONS`), а не маршруты. Это
+ * единственный источник правды для фильтрации UI и гарда секций.
+ */
+import type { UserRole } from './schema';
+
+/** Секции и действия модуля приоритизации. */
+export const SECTIONS = {
+  PORTFOLIO: 'portfolio',
+  DISCOVER: 'discover',
+  ECONOMICS: 'economics',
+  DEPENDENCIES: 'dependencies',
+  ASSISTANT: 'assistant',
+  DEFECTS: 'defects',
+  JOURNAL_SAVE: 'journal.save',
+  JOURNAL_OBJECTION: 'journal.objection',
+  JOURNAL_EXPORT: 'journal.export',
+  ML_LOAD: 'ml.load',
+  ACCESS: 'access',
+  AUDIT: 'audit',
+} as const;
+
+export type SectionKey = (typeof SECTIONS)[keyof typeof SECTIONS];
+
+/**
+ * Разрешения роли (reqs.md §19). `director` (ЛПР) видит всё; `breeder`
+ * (поставщик входа) не фиксирует решение и не видит экономику/аудит;
+ * `platform-manager` видит объяснение (экономика/зависимости/дефекты) и аудит,
+ * но не данные клиента (портфель/подбор/журнал решений).
+ */
+export const ROLE_PERMISSIONS: Record<UserRole, readonly SectionKey[]> = {
+  director: [
+    SECTIONS.PORTFOLIO,
+    SECTIONS.DISCOVER,
+    SECTIONS.ECONOMICS,
+    SECTIONS.DEPENDENCIES,
+    SECTIONS.ASSISTANT,
+    SECTIONS.DEFECTS,
+    SECTIONS.JOURNAL_SAVE,
+    SECTIONS.JOURNAL_OBJECTION,
+    SECTIONS.JOURNAL_EXPORT,
+    SECTIONS.ML_LOAD,
+    SECTIONS.ACCESS,
+    SECTIONS.AUDIT,
+  ],
+  breeder: [
+    SECTIONS.PORTFOLIO,
+    SECTIONS.DISCOVER,
+    SECTIONS.DEPENDENCIES,
+    SECTIONS.ASSISTANT,
+    SECTIONS.DEFECTS,
+    SECTIONS.ACCESS,
+  ],
+  'platform-manager': [
+    SECTIONS.ECONOMICS,
+    SECTIONS.DEPENDENCIES,
+    SECTIONS.DEFECTS,
+    SECTIONS.ACCESS,
+    SECTIONS.AUDIT,
+  ],
+};
+
+/** Пропускает ли роль к указанной секции/действию. */
+export function canAccess(role: UserRole, section: SectionKey): boolean {
+  return ROLE_PERMISSIONS[role].includes(section);
+}

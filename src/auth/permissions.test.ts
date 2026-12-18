@@ -1,0 +1,40 @@
+import { describe, expect, it } from 'vitest';
+import { canAccess, ROLE_PERMISSIONS, SECTIONS } from './permissions';
+
+describe('RBAC permissions', () => {
+  it('director имеет доступ ко всем секциям', () => {
+    for (const section of Object.values(SECTIONS)) {
+      expect(canAccess('director', section)).toBe(true);
+    }
+  });
+
+  it('breeder не фиксирует решение и не видит экономику', () => {
+    expect(canAccess('breeder', SECTIONS.PORTFOLIO)).toBe(true);
+    expect(canAccess('breeder', SECTIONS.DISCOVER)).toBe(true);
+    expect(canAccess('breeder', SECTIONS.DEPENDENCIES)).toBe(true);
+    expect(canAccess('breeder', SECTIONS.ASSISTANT)).toBe(true);
+    expect(canAccess('breeder', SECTIONS.JOURNAL_SAVE)).toBe(false);
+    expect(canAccess('breeder', SECTIONS.JOURNAL_OBJECTION)).toBe(false);
+    expect(canAccess('breeder', SECTIONS.JOURNAL_EXPORT)).toBe(false);
+    expect(canAccess('breeder', SECTIONS.ECONOMICS)).toBe(false);
+    expect(canAccess('breeder', SECTIONS.ML_LOAD)).toBe(false);
+    expect(canAccess('breeder', SECTIONS.AUDIT)).toBe(false);
+  });
+
+  it('platform-manager видит экономику и аудит, но не данные клиента', () => {
+    expect(canAccess('platform-manager', SECTIONS.ECONOMICS)).toBe(true);
+    expect(canAccess('platform-manager', SECTIONS.DEPENDENCIES)).toBe(true);
+    expect(canAccess('platform-manager', SECTIONS.DEFECTS)).toBe(true);
+    expect(canAccess('platform-manager', SECTIONS.AUDIT)).toBe(true);
+    expect(canAccess('platform-manager', SECTIONS.PORTFOLIO)).toBe(false);
+    expect(canAccess('platform-manager', SECTIONS.DISCOVER)).toBe(false);
+    expect(canAccess('platform-manager', SECTIONS.JOURNAL_SAVE)).toBe(false);
+    expect(canAccess('platform-manager', SECTIONS.ASSISTANT)).toBe(false);
+  });
+
+  it('матрица покрывает все три роли', () => {
+    expect(Object.keys(ROLE_PERMISSIONS).sort()).toEqual(
+      ['breeder', 'director', 'platform-manager'].sort(),
+    );
+  });
+});

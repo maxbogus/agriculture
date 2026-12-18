@@ -31,8 +31,9 @@ src/engine/   слои 0–3 + журнал (детерминированный 
   scenarios.ts     сценарии «портфель» и «подбор»
   journal.ts       слой 5: решения, позиции, возражения, снапшот
 src/ml/       слой 4: T0-правила (rules.ts), лестница (ladder.ts), client.ts
-src/storage/  журнал в IndexedDB
-src/ui/       личный кабинет (React)
+src/storage/  журнал и сессия/аудит в IndexedDB (journalStore, authStore)
+src/auth/     RBAC: роли, демо-аккаунты, матрица разрешений, аудит, AuthContext, схемы (zod)
+src/ui/       личный кабинет (React), вход по ролям и гард секций
 src/data/     производные JSON из data.xlsx (коммитятся)
 scripts/extract_case_data.py   data.xlsx → src/data/*.json
 models.manifest.json           описание ML-пака (веса в git не хранятся)

@@ -1,0 +1,80 @@
+erDiagram
+    %% Источник: docs/reqs.md §5/§7 (local-first; без tenant/USER).
+    PROFILE ||--o{ ORDER : owns
+    PROFILE ||--o{ DECISION : makes
+    TRAIT_CATALOG ||--o{ TRAIT_REGION_EFFECT : has
+    REGION ||--o{ TRAIT_REGION_EFFECT : evaluates
+    REGION ||--o{ CLIMATE_RISK : has
+    DECISION ||--o{ POSITION : contains
+    DECISION ||--o{ OBJECTION : records
+    ORDER }o--|| TRAIT_CATALOG : references
+    PROFILE {
+        string name
+        number free_plots
+        number free_budget_mln
+        number planning_horizon_years
+        string regions
+    }
+    ORDER {
+        string order_id
+        string trait_id
+        string region_code
+        string status
+    }
+    TRAIT_CATALOG {
+        string trait_id
+        string culture
+        string trait
+        number heritability_internal
+        number marker_count_internal
+        number plots_per_cycle
+    }
+    TRAIT_REGION_EFFECT {
+        string trait_id
+        string region_code
+        number effect
+        string interpretation
+    }
+    CLIMATE_RISK {
+        string region_code
+        number drought_index
+        number season_length_days
+    }
+    DECISION {
+        string id
+        string profile_name
+        string snapshot
+        string created_at
+    }
+    POSITION {
+        string trait_id
+        string region_code
+        string status
+        string return_condition
+    }
+    OBJECTION {
+        string id
+        string text
+        string type
+        string override
+    }
+    USER ||--o{ SESSION : has
+    USER ||--o{ AUDIT_EVENT : produces
+    USER {
+        string id
+        string login
+        string display_name
+        string role
+    }
+    SESSION {
+        string user_id
+        string started_at
+    }
+    AUDIT_EVENT {
+        string id
+        string at
+        string user_id
+        string role
+        string action
+        string resource
+    }

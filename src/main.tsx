@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { AuthProvider } from '@/auth/AuthContext';
 import App from './App';
 import './ui/styles.css';
 
@@ -8,6 +9,8 @@ if (!container) throw new Error('Не найден корневой элемен
 
 createRoot(container).render(
   <StrictMode>
-    <App />
+    <AuthProvider>
+      <App />
+    </AuthProvider>
   </StrictMode>,
 );

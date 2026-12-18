@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useAuth } from '@/auth/AuthContext';
+import { canAccess, SECTIONS } from '@/auth/permissions';
 import { capacityCheck } from '@/engine/core';
 import { collectDataDefects } from '@/engine/dataDefects';
 import { transparentDependencies } from '@/engine/dependencies';
@@ -11,19 +13,24 @@ import { detectMlTier, loadInBrowserMl } from '@/ml/client';
 import type { MlAvailability } from '@/ml/client';
 import { classifyObjection } from '@/ml/rules';
 import { listDecisions, saveDecision } from '@/storage/journalStore';
+import { AccessMatrixPanel } from '@/ui/AccessMatrixPanel';
 import { AssistantPanel } from '@/ui/AssistantPanel';
+import { AuditLogPanel } from '@/ui/AuditLogPanel';
+import { AuthPanel } from '@/ui/AuthPanel';
 import { DataDefectsPanel } from '@/ui/DataDefectsPanel';
 import { DependenciesPanel } from '@/ui/DependenciesPanel';
 import { DiscoverView } from '@/ui/DiscoverView';
 import { EconomicsPanel } from '@/ui/EconomicsPanel';
 import { JournalPanel } from '@/ui/JournalPanel';
 import { PortfolioView } from '@/ui/PortfolioView';
+import { RequireSection } from '@/ui/RequireSection';
 
 const PROFILE_KEYS = ['АгроГен', 'Сибирь'] as const;
 type ProfileKey = (typeof PROFILE_KEYS)[number];
 type ViewKey = 'portfolio' | 'discover';
 
 export default function App() {
+  const { user, role, signOut, recordAudit } = useAuth();
   const [profileKey, setProfileKey] = useState<ProfileKey>('АгроГен');
   const [view, setView] = useState<ViewKey>('portfolio');
   const [ml, setMl] = useState<MlAvailability | null>(null);
@@ -83,7 +90,8 @@ export default function App() {
     await saveDecision(record);
     setDecisions(await listDecisions());
     setActiveId(record.id);
-  }, [profile, candidate]);
+    void recordAudit('save', `решение ${record.id}`);
+  }, [profile, candidate, recordAudit]);
 
   const handleAddObjection = useCallback(
     async (text: string) => {
@@ -99,8 +107,9 @@ export default function App() {
       await saveDecision(updated);
       setDecisions(await listDecisions());
       setActiveId(updated.id);
+      void recordAudit('save', 'возражение');
     },
-    [decisions, activeId],
+    [decisions, activeId, recordAudit],
   );
 
   const handleExport = useCallback(() => {
@@ -113,7 +122,8 @@ export default function App() {
     anchor.download = `protocol-${active.id}.json`;
     anchor.click();
     URL.revokeObjectURL(url);
-  }, [decisions, activeId]);
+    void recordAudit('export', `протокол ${active.id} (JSON)`);
+  }, [decisions, activeId, recordAudit]);
 
   const handleExportMarkdown = useCallback(() => {
     const active = decisions.find((decision) => decision.id === activeId) ?? null;
@@ -125,7 +135,28 @@ export default function App() {
     anchor.download = `protocol-${active.id}.md`;
     anchor.click();
     URL.revokeObjectURL(url);
-  }, [decisions, activeId]);
+    void recordAudit('export', `протокол ${active.id} (Markdown)`);
+  }, [decisions, activeId, recordAudit]);
+
+  if (user === null) {
+    return <AuthPanel />;
+  }
+
+  const canPortfolio = role !== null && canAccess(role, SECTIONS.PORTFOLIO);
+  const canDiscover = role !== null && canAccess(role, SECTIONS.DISCOVER);
+  const effectiveView: ViewKey | null =
+    view === 'portfolio'
+      ? canPortfolio
+        ? 'portfolio'
+        : canDiscover
+          ? 'discover'
+          : null
+      : canDiscover
+        ? 'discover'
+        : canPortfolio
+          ? 'portfolio'
+          : null;
+  const canLoadMl = role !== null && canAccess(role, SECTIONS.ML_LOAD);
 
   return (
     <div className="app">
@@ -135,15 +166,23 @@ export default function App() {
           Детерминированное ядро считает, ИИ-оболочка объясняет. Данные и модель остаются в
           браузере.
         </p>
+        <p className="ml">
+          <strong>{user.displayName}</strong> · {user.roleLabel}{' '}
+          <button type="button" onClick={() => void signOut()}>
+            Выйти
+          </button>
+        </p>
         <p className="ml">ML: {ml ? `${ml.tier} — ${ml.note}` : 'проверка…'}</p>
-        <button
-          type="button"
-          onClick={() => {
-            void loadInBrowserMl().then(setMl);
-          }}
-        >
-          Загрузить ML-модель (in-browser)
-        </button>
+        {canLoadMl && (
+          <button
+            type="button"
+            onClick={() => {
+              void loadInBrowserMl().then(setMl);
+            }}
+          >
+            Загрузить ML-модель (in-browser)
+          </button>
+        )}
       </header>
 
       <nav className="controls">
@@ -160,13 +199,18 @@ export default function App() {
             ))}
           </select>
         </label>
-        <label>
-          Сценарий
-          <select value={view} onChange={(event) => setView(event.target.value as ViewKey)}>
-            <option value="portfolio">Портфель</option>
-            <option value="discover">Подбор</option>
-          </select>
-        </label>
+        {(canPortfolio || canDiscover) && (
+          <label>
+            Сценарий
+            <select
+              value={effectiveView ?? view}
+              onChange={(event) => setView(event.target.value as ViewKey)}
+            >
+              {canPortfolio && <option value="portfolio">Портфель</option>}
+              {canDiscover && <option value="discover">Подбор</option>}
+            </select>
+          </label>
+        )}
         <div className="profile-summary">
           <span>Свободно делянок: {profile.freePlots}</span>
           <span>Бюджет: {profile.freeCycleBudgetMln} млн ₽</span>
@@ -174,29 +218,53 @@ export default function App() {
         </div>
       </nav>
 
-      {view === 'portfolio' ? (
-        <PortfolioView result={portfolioResult} />
-      ) : (
-        <DiscoverView result={discoverResult} />
+      {effectiveView === 'portfolio' && (
+        <RequireSection section={SECTIONS.PORTFOLIO}>
+          <PortfolioView result={portfolioResult} />
+        </RequireSection>
+      )}
+      {effectiveView === 'discover' && (
+        <RequireSection section={SECTIONS.DISCOVER}>
+          <DiscoverView result={discoverResult} />
+        </RequireSection>
       )}
 
-      <EconomicsPanel report={economics} />
-      <DependenciesPanel dependencies={dependencies} />
+      <RequireSection section={SECTIONS.ECONOMICS}>
+        <EconomicsPanel report={economics} />
+      </RequireSection>
 
-      <AssistantPanel />
+      <RequireSection section={SECTIONS.DEPENDENCIES}>
+        <DependenciesPanel dependencies={dependencies} />
+      </RequireSection>
 
-      <JournalPanel
-        decisions={decisions}
-        activeDecision={activeDecision}
-        canSave={candidate.evaluations.length > 0}
-        onSave={() => void handleSave()}
-        onAddObjection={(text) => void handleAddObjection(text)}
-        onSelect={setActiveId}
-        onExport={handleExport}
-        onExportMarkdown={handleExportMarkdown}
-      />
+      <RequireSection section={SECTIONS.ASSISTANT}>
+        <AssistantPanel />
+      </RequireSection>
 
-      <DataDefectsPanel defects={defects} />
+      <RequireSection section={SECTIONS.JOURNAL_SAVE}>
+        <JournalPanel
+          decisions={decisions}
+          activeDecision={activeDecision}
+          canSave={candidate.evaluations.length > 0}
+          onSave={() => void handleSave()}
+          onAddObjection={(text) => void handleAddObjection(text)}
+          onSelect={setActiveId}
+          onExport={handleExport}
+          onExportMarkdown={handleExportMarkdown}
+        />
+      </RequireSection>
+
+      <RequireSection section={SECTIONS.DEFECTS}>
+        <DataDefectsPanel defects={defects} />
+      </RequireSection>
+
+      <RequireSection section={SECTIONS.ACCESS}>
+        <AccessMatrixPanel />
+      </RequireSection>
+
+      <RequireSection section={SECTIONS.AUDIT}>
+        <AuditLogPanel />
+      </RequireSection>
     </div>
   );
 }
