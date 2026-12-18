@@ -302,3 +302,20 @@
 **Верификация.** make type-check OK; make test — 23 файла / 141 тест; make build OK (node 24.22.0).
 
 **Задачи.** UX-19 → review.
+
+## 2026-12-18 — UX-12: доступность (aria-live, фокус на h2, caption, aria-label шагов)
+
+**Контекст.** Аудит P1.5 (a11y): шаги stepper без позиционного aria-label, при смене шага фокус не переходит на заголовок, таблицы факторов без `<caption>`, вложенные `<article>` рекомендаций вместо `<section aria-labelledby>`.
+
+**Доработки.**
+- `src/ui/JourneyStepper.tsx`: `aria-label="Шаг N из M: {label}"` на каждом шаге (M — фактическое число видимых шагов; после UX-26 stepper плоский, шагов 4, не 6).
+- `src/App.tsx`: стабильный ref-колбэк `focusStepHeading` на `.step` (focus на первый h2 при смене шага); h2 (`tabIndex=-1`) для шагов intent/justify/data; `activeStepLabel`.
+- `src/ui/PortfolioView.tsx`, `src/ui/DiscoverView.tsx`: h2 получили `tabIndex={-1}` (фокусируемы).
+- `src/ui/DirectionCard.tsx`: `<article>` → `<section aria-labelledby="direction-T{N}-{REGION}">` (id на `<strong>`); `<caption>Вклад факторов для T{N}</caption>` у таблицы факторов; `scope="col"` уже был.
+- Тесты: `src/ui/a11y.test.tsx` (+2, `renderToStaticMarkup`) — aria-label шагов; section aria-labelledby + caption + scope=col, нет вложенного article. `aria-live` уже в `PlanSummaryBar`.
+
+**Решения.** «из 6» из аудита заменено на фактическое `steps.length` (после UX-26 шагов 4 и видимость зависит от роли/ветки). Фокус на h2 — через ref-колбэк на `.step` с ключом `activeStepId` (перемонтируется при смене шага), стабильный `useCallback([])`, чтобы не дёргать фокус на обычных ре-рендерах. Проверка axe/скринридером — по возможности (в CI нет DOM-окружения; статическая разметка проверена юнит-тестом).
+
+**Верификация.** make type-check OK; make test — 24 файла / 143 теста; make build OK (node 24.22.0).
+
+**Задачи.** UX-12 → review.

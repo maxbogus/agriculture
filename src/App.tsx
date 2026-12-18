@@ -128,6 +128,13 @@ export default function App() {
     [decisions, activeId],
   );
 
+  // UX-12: при смене шага фокус на h2 экрана (стабильный ref-колбэк).
+  const focusStepHeading = useCallback((node: HTMLDivElement | null) => {
+    if (!node) return;
+    const heading = node.querySelector('h2');
+    if (heading instanceof HTMLElement) heading.focus();
+  }, []);
+
   const canAutoSave = role !== null && canAccess(role, SECTIONS.JOURNAL_SAVE);
 
   // Авто-версионирование журнала (без кнопки «Сохранить»): каждое изменение сценария
@@ -258,6 +265,7 @@ export default function App() {
   const activeStepId: JourneyStepId = journeySteps.some((step) => step.id === stepId)
     ? stepId
     : (journeySteps[0]?.id ?? 'prioritize');
+  const activeStepLabel = journeySteps.find((step) => step.id === activeStepId)?.label ?? '';
 
   return (
     <div className="app">
@@ -369,11 +377,14 @@ export default function App() {
 
           <JourneyStepper steps={journeySteps} currentId={activeStepId} onSelect={setStepId} />
 
-          <div className="step" key={activeStepId}>
+          <div className="step" key={activeStepId} ref={focusStepHeading}>
             {activeStepId === 'intent' && (
-              <RequireSection section={SECTIONS.ASSISTANT}>
-                <AssistantPanel profile={profile} />
-              </RequireSection>
+              <>
+                <h2 tabIndex={-1}>{activeStepLabel}</h2>
+                <RequireSection section={SECTIONS.ASSISTANT}>
+                  <AssistantPanel profile={profile} />
+                </RequireSection>
+              </>
             )}
 
             {activeStepId === 'prioritize' && (
@@ -393,6 +404,7 @@ export default function App() {
 
             {activeStepId === 'justify' && (
               <>
+                <h2 tabIndex={-1}>{activeStepLabel}</h2>
                 <RequireSection section={SECTIONS.DEPENDENCIES}>
                   <DependenciesPanel dependencies={dependencies} />
                 </RequireSection>
@@ -404,6 +416,7 @@ export default function App() {
 
             {activeStepId === 'data' && (
               <>
+                <h2 tabIndex={-1}>{activeStepLabel}</h2>
                 <RequireSection section={SECTIONS.DEFECTS}>
                   <DataDefectsPanel defects={defects} />
                 </RequireSection>

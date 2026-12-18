@@ -24,7 +24,7 @@ export function DiscoverView({
 
   return (
     <section className="view">
-      <h2>Сценарий «не знаю, какие признаки» — подбор по каталогу</h2>
+      <h2 tabIndex={-1}>Сценарий «не знаю, какие признаки» — подбор по каталогу</h2>
       <PlanSummaryBar summary={plan.summary} />
       <p className="regions">Регионы профиля: {result.regions.join(', ')}</p>
       {result.committed.length > 0 && (

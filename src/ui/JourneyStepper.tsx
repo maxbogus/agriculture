@@ -14,12 +14,13 @@ export function JourneyStepper({ steps, currentId, onSelect }: JourneyStepperPro
   return (
     <nav className="stepper stepper--flat" aria-label="Задачи CJM">
       <ol className="stepper__list">
-        {steps.map((step) => (
+        {steps.map((step, index) => (
           <li key={step.id}>
             <button
               type="button"
               className={'stepper__step' + (step.id === currentId ? ' stepper__step--active' : '')}
               aria-current={step.id === currentId ? 'step' : undefined}
+              aria-label={`Шаг ${index + 1} из ${steps.length}: ${step.label}`}
               onClick={() => onSelect(step.id)}
             >
               <span className="stepper__label">{step.label}</span>

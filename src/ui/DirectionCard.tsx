@@ -18,11 +18,12 @@ export function DirectionCard({
   evaluation: DirectionEvaluation;
   alternative?: ReasonAlternative | undefined;
 }) {
+  const headingId = `direction-${evaluation.traitId}-${evaluation.regionCode}`;
   return (
-    <article className={`card card--${evaluation.status}`}>
+    <section className={`card card--${evaluation.status}`} aria-labelledby={headingId}>
       <header className="card__head">
         <span className="tag">{evaluation.traitId}</span>
-        <strong>
+        <strong id={headingId}>
           {evaluation.culture} · {evaluation.trait}
         </strong>
         <span className="region">{evaluation.regionCode}</span>
@@ -92,6 +93,7 @@ export function DirectionCard({
           {scoreBreakdownLabel(evaluation.factors)} · формула: {SCORE_FORMULA}
         </p>
         <table className="factors">
+          <caption>Вклад факторов для {evaluation.traitId}</caption>
           <thead>
             <tr>
               <th scope="col">Фактор</th>
@@ -114,6 +116,6 @@ export function DirectionCard({
           </tbody>
         </table>
       </details>
-    </article>
+    </section>
   );
 }

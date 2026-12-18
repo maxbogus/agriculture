@@ -27,7 +27,7 @@ export function PortfolioView({
   const byKey = new Map(plan.decisions.map((d) => [d.key, d]));
   return (
     <section className="view">
-      <h2>Сценарий «знаю, чего хочу» — приоритизация портфеля</h2>
+      <h2 tabIndex={-1}>Сценарий «знаю, чего хочу» — приоритизация портфеля</h2>
       <PlanSummaryBar summary={plan.summary} />
       <p className={`capacity ${capacity.fits ? 'capacity--ok' : 'capacity--bad'}`}>
         Новые заявки {newOrderIds}: нужно {capacity.required} делянок, свободно {capacity.free},{' '}
