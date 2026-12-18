@@ -19,6 +19,7 @@ describe('RBAC permissions', () => {
     expect(canAccess('breeder', SECTIONS.ECONOMICS)).toBe(false);
     expect(canAccess('breeder', SECTIONS.ML_LOAD)).toBe(false);
     expect(canAccess('breeder', SECTIONS.AUDIT)).toBe(false);
+    expect(canAccess('breeder', SECTIONS.GLOSSARY)).toBe(false);
   });
 
   it('platform-manager видит экономику и аудит, но не данные клиента', () => {
@@ -26,6 +27,7 @@ describe('RBAC permissions', () => {
     expect(canAccess('platform-manager', SECTIONS.DEPENDENCIES)).toBe(true);
     expect(canAccess('platform-manager', SECTIONS.DEFECTS)).toBe(true);
     expect(canAccess('platform-manager', SECTIONS.AUDIT)).toBe(true);
+    expect(canAccess('platform-manager', SECTIONS.GLOSSARY)).toBe(true);
     expect(canAccess('platform-manager', SECTIONS.PORTFOLIO)).toBe(false);
     expect(canAccess('platform-manager', SECTIONS.DISCOVER)).toBe(false);
     expect(canAccess('platform-manager', SECTIONS.JOURNAL_SAVE)).toBe(false);

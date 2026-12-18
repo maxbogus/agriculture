@@ -586,6 +586,37 @@ caption.sr-only {
   padding-left: 18px;
 }
 
+/* Глоссарий терминов (UX-18). */
+.glossary {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  margin: 12px 0;
+}
+
+.glossary summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.glossary__list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 12px;
+  row-gap: 6px;
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.glossary__list dt {
+  font-weight: 600;
+}
+
+.glossary__list dd {
+  margin: 0;
+}
+
 /* Блок «Почему такое решение» (UX-8). */
 .why {
   border-left: 3px solid var(--line);

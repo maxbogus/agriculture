@@ -21,6 +21,7 @@ export const SECTIONS = {
   ML_LOAD: 'ml.load',
   ACCESS: 'access',
   AUDIT: 'audit',
+  GLOSSARY: 'glossary',
 } as const;
 
 export type SectionKey = (typeof SECTIONS)[keyof typeof SECTIONS];
@@ -45,6 +46,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, readonly SectionKey[]> = {
     SECTIONS.ML_LOAD,
     SECTIONS.ACCESS,
     SECTIONS.AUDIT,
+    SECTIONS.GLOSSARY,
   ],
   breeder: [
     SECTIONS.PORTFOLIO,
@@ -60,6 +62,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, readonly SectionKey[]> = {
     SECTIONS.DEFECTS,
     SECTIONS.ACCESS,
     SECTIONS.AUDIT,
+    SECTIONS.GLOSSARY,
   ],
 };
 

@@ -25,6 +25,7 @@ import { DataDefectsPanel } from '@/ui/DataDefectsPanel';
 import { DependenciesPanel } from '@/ui/DependenciesPanel';
 import { DiscoverView } from '@/ui/DiscoverView';
 import { EconomicsPanel } from '@/ui/EconomicsPanel';
+import { GlossaryPanel } from '@/ui/GlossaryPanel';
 import { JournalPanel } from '@/ui/JournalPanel';
 import { JourneyStepper } from '@/ui/JourneyStepper';
 import { PortfolioView } from '@/ui/PortfolioView';
@@ -390,9 +391,14 @@ export default function App() {
             )}
 
             {activeStepId === 'data' && (
-              <RequireSection section={SECTIONS.DEFECTS}>
-                <DataDefectsPanel defects={defects} />
-              </RequireSection>
+              <>
+                <RequireSection section={SECTIONS.DEFECTS}>
+                  <DataDefectsPanel defects={defects} />
+                </RequireSection>
+                <RequireSection section={SECTIONS.GLOSSARY}>
+                  <GlossaryPanel />
+                </RequireSection>
+              </>
             )}
           </div>
         </>

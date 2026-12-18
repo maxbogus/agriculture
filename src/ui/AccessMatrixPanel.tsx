@@ -27,6 +27,7 @@ const SECTION_LABELS: Record<SectionKey, string> = {
   [SECTIONS.ML_LOAD]: 'Загрузка ML-модели',
   [SECTIONS.ACCESS]: 'Матрица доступа',
   [SECTIONS.AUDIT]: 'Журнал доступа',
+  [SECTIONS.GLOSSARY]: 'Глоссарий',
 };
 
 export function AccessMatrixPanel() {

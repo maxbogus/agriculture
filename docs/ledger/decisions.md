@@ -246,3 +246,22 @@
 **Верификация.** make type-check OK; make test — 21 файл / 127 тестов; make build OK (node 24.22.0).
 
 **Задачи.** UX-15 → review.
+
+---
+
+## 2026-12-18 — UX-18: Глоссарий для P-4 в раскрывающемся блоке
+
+**Контекст.** Роль P-4 (менеджер платформы) — внутренний стейкхолдер; ей нужно объяснение терминов (T0/T1/T2, WASM, WebGPU, in-browser, CJM, Итоговый балл, h², маркеры). После UX-26 шаг «Данные и аудит» стал «Данные» (вкладка CJM), «прозрачный балл» переименован в «Итоговый балл» (UX-9).
+
+**Доработки.**
+- `src/auth/permissions.ts`: новая секция `SECTIONS.GLOSSARY = 'glossary'`; выдана `director` и `platform-manager` (не `breeder` — внешний агроном). Инвариант «director видит все секции» сохранён.
+- `src/ui/AccessMatrixPanel.tsx`: лейбл `[SECTIONS.GLOSSARY]: 'Глоссарий'` в `SECTION_LABELS`.
+- `src/ui/glossary.ts` (новый): `GlossaryTerm` + `GLOSSARY_TERMS` (8 терминов).
+- `src/ui/GlossaryPanel.tsx` (новый): `<details className="glossary">` с `<dl>` по `GLOSSARY_TERMS`.
+- `src/App.tsx`: на шаге «Данные» (`data`) рядом с `DataDefectsPanel` добавлен `GlossaryPanel` под `RequireSection section={SECTIONS.GLOSSARY}`.
+- `src/ui/styles.css`: `.glossary`, `.glossary summary`, `.glossary__list` (grid dt/dd).
+- Тесты: `src/ui/glossary.test.ts` (+3) — обязательные термины, непустые определения, «Итоговый балл» вместо «прозрачный балл»; `src/auth/permissions.test.ts` — `platform-manager` GLOSSARY=true, `breeder` GLOSSARY=false.
+
+**Верификация.** make type-check OK; make test — 22 файла / 130 тестов; make build OK (node 24.22.0).
+
+**Задачи.** UX-18 → review.
