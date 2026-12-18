@@ -2,7 +2,11 @@ import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
+// На GitLab Pages проект живёт под подпутём /agriculture/, в dev — в корне.
+const BASE_PATH = process.env.VITE_BASE_PATH || '/';
+
 export default defineConfig({
+  base: BASE_PATH,
   plugins: [react()],
   resolve: {
     alias: {

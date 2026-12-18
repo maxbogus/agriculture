@@ -50,7 +50,7 @@ export async function loadInBrowserMl(): Promise<MlAvailability> {
   try {
     const transformers = await import('@huggingface/transformers');
     transformers.env.allowRemoteModels = false;
-    transformers.env.localModelPath = '/models';
+    transformers.env.localModelPath = `${import.meta.env.BASE_URL}models`;
     await transformers.pipeline('text-classification', 'mood');
     return { tier: decision.tier, available: true, note: 'модель загружена в браузере' };
   } catch (error) {
