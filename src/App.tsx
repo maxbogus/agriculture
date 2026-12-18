@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
 import { canAccess, SECTIONS } from '@/auth/permissions';
+import type { CompanyKey } from '@/auth/schema';
 import { capacityCheck } from '@/engine/core';
 import { collectDataDefects } from '@/engine/dataDefects';
 import { transparentDependencies } from '@/engine/dependencies';
@@ -28,20 +29,24 @@ import { RequireSection } from '@/ui/RequireSection';
 import { visibleSteps } from '@/ui/journey';
 import type { JourneyStepId } from '@/ui/journey';
 
-const PROFILE_KEYS = ['АгроГен', 'Сибирь'] as const;
-type ProfileKey = (typeof PROFILE_KEYS)[number];
+/** Компания → ключ профиля в справочнике (getProfile ищет по названию). */
+const COMPANY_PROFILE_KEY: Record<CompanyKey, string> = {
+  agrogen: 'АгроГен',
+  sibir: 'Сибирь',
+};
 type ViewKey = 'portfolio' | 'discover';
 
 export default function App() {
   const { user, role, signOut, recordAudit } = useAuth();
-  const [profileKey, setProfileKey] = useState<ProfileKey>('АгроГен');
   const [view, setView] = useState<ViewKey>('portfolio');
   const [stepId, setStepId] = useState<JourneyStepId>('scenario');
   const [ml, setMl] = useState<MlAvailability | null>(null);
   const [decisions, setDecisions] = useState<DecisionRecord[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
 
-  const profile = useMemo(() => getProfile(profileKey), [profileKey]);
+  // Профиль компании определяется аккаунтом сотрудника, а не выбором после входа.
+  const company: CompanyKey = user?.company ?? 'agrogen';
+  const profile = useMemo(() => getProfile(COMPANY_PROFILE_KEY[company]), [company]);
   const portfolioResult = useMemo(() => prioritizePortfolio(profile), [profile]);
   const discoverResult = useMemo(() => discoverDirections(profile), [profile]);
   const economics = useMemo(
@@ -53,9 +58,13 @@ export default function App() {
   const journeySteps = useMemo(() => visibleSteps(role), [role]);
 
   useEffect(() => {
-    let cancelled = false;
     setMl(detectMlTier());
-    void listDecisions().then((list) => {
+  }, []);
+
+  // Журнал решений изолирован по компании (profileName) — данные другого клиента не видны.
+  useEffect(() => {
+    let cancelled = false;
+    void listDecisions(profile.name).then((list) => {
       if (cancelled) return;
       setDecisions(list);
       setActiveId(list[0]?.id ?? null);
@@ -63,7 +72,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [profile.name]);
 
   const candidate = useMemo(() => {
     if (view === 'portfolio') {
@@ -102,7 +111,7 @@ export default function App() {
       const existing = await loadDecision(record.id);
       if (cancelled || existing) return;
       await saveDecision(record);
-      const list = await listDecisions();
+      const list = await listDecisions(profile.name);
       if (cancelled) return;
       setDecisions(list);
       setActiveId(record.id);
@@ -125,11 +134,11 @@ export default function App() {
         author: 'руководитель',
       });
       await saveDecision(updated);
-      setDecisions(await listDecisions());
+      setDecisions(await listDecisions(profile.name));
       setActiveId(updated.id);
       void recordAudit('save', 'возражение');
     },
-    [decisions, activeId, recordAudit],
+    [decisions, activeId, profile.name, recordAudit],
   );
 
   const handleExport = useCallback(() => {
@@ -190,7 +199,7 @@ export default function App() {
           браузере.
         </p>
         <p className="ml">
-          <strong>{user.displayName}</strong> · {user.roleLabel}{' '}
+          <strong>{user.displayName}</strong> · {user.roleLabel} · {user.companyLabel}{' '}
           <button type="button" onClick={() => void signOut()}>
             Выйти
           </button>
@@ -213,19 +222,6 @@ export default function App() {
       <div className="step" key={activeStepId}>
         {activeStepId === 'scenario' && (
           <nav className="controls">
-            <label>
-              Профиль
-              <select
-                value={profileKey}
-                onChange={(event) => setProfileKey(event.target.value as ProfileKey)}
-              >
-                {PROFILE_KEYS.map((key) => (
-                  <option key={key} value={key}>
-                    {key}
-                  </option>
-                ))}
-              </select>
-            </label>
             {(canPortfolio || canDiscover) && (
               <label>
                 Сценарий
@@ -239,6 +235,7 @@ export default function App() {
               </label>
             )}
             <div className="profile-summary">
+              <span>Компания: {user.companyLabel}</span>
               <span>Свободно делянок: {profile.freePlots}</span>
               <span>Бюджет: {profile.freeCycleBudgetMln} млн ₽</span>
               <span>Горизонт: {profile.planningHorizonYears} лет</span>

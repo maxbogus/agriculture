@@ -12,6 +12,11 @@ export const UserRoleSchema = z.enum(['director', 'breeder', 'platform-manager']
 
 export type UserRole = z.infer<typeof UserRoleSchema>;
 
+/** Компания-клиент: изоляция контуров (reqs.md §8). */
+export const CompanyKeySchema = z.enum(['agrogen', 'sibir']);
+
+export type CompanyKey = z.infer<typeof CompanyKeySchema>;
+
 /** Пользователь демо-контура (ФИО вымышленные, как требует политика ПДн). */
 export const AuthUserSchema = z.object({
   id: z.string().min(1),
@@ -19,6 +24,8 @@ export const AuthUserSchema = z.object({
   displayName: z.string().min(1),
   role: UserRoleSchema,
   roleLabel: z.string().min(1),
+  company: CompanyKeySchema,
+  companyLabel: z.string().min(1),
   hint: z.string(),
 });
 

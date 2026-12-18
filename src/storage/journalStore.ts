@@ -1,6 +1,7 @@
 /** Хранилище журнала решений в IndexedDB (локально, данные не покидают браузер). */
 import { openDB } from 'idb';
 import type { DBSchema, IDBPDatabase } from 'idb';
+import { decisionsForProfile } from '@/engine/journal';
 import type { DecisionRecord } from '@/engine/journal';
 
 interface AgriDB extends DBSchema {
@@ -29,10 +30,11 @@ export async function saveDecision(record: DecisionRecord): Promise<void> {
   await database.put(STORE, record);
 }
 
-export async function listDecisions(): Promise<DecisionRecord[]> {
+export async function listDecisions(profileName?: string): Promise<DecisionRecord[]> {
   const database = await openDatabase();
   const all = await database.getAll(STORE);
-  return [...all].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  const scoped = profileName === undefined ? all : decisionsForProfile(all, profileName);
+  return [...scoped].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
 }
 
 export async function loadDecision(id: string): Promise<DecisionRecord | undefined> {

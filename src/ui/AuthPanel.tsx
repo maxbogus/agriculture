@@ -29,7 +29,8 @@ export function AuthPanel() {
       <header className="app__head">
         <h1>Приоритизация признаков · геномная селекция</h1>
         <p className="muted">
-          Демо-вход по ролям (RBAC). Данные, сессия и журнал доступа остаются в браузере.
+          Выберите сотрудника — компания (профиль) определится по аккаунту. RBAC по ролям,
+          данные, сессия и журнал доступа остаются в браузере.
         </p>
       </header>
 
@@ -66,6 +67,7 @@ export function AuthPanel() {
           <thead>
             <tr>
               <th>Роль</th>
+              <th>Компания</th>
               <th>Логин</th>
               <th>Что видит</th>
               <th />
@@ -75,6 +77,7 @@ export function AuthPanel() {
             {DEMO_ACCOUNTS.map((account) => (
               <tr key={account.id}>
                 <td>{account.roleLabel}</td>
+                <td>{account.companyLabel}</td>
                 <td>
                   <code>{account.login}</code>
                 </td>

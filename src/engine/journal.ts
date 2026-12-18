@@ -128,6 +128,14 @@ export function buildDecision(params: BuildDecisionParams): DecisionRecord {
   };
 }
 
+/** Решения, относящиеся к профилю компании (изоляция контуров, reqs.md §8). */
+export function decisionsForProfile(
+  records: DecisionRecord[],
+  profileName: string,
+): DecisionRecord[] {
+  return records.filter((record) => record.profileName === profileName);
+}
+
 function section(title: string, lines: string[]): string[] {
   return [`## ${title}`, '', ...(lines.length > 0 ? lines : ['- —']), ''];
 }
