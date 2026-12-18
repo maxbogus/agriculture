@@ -64,8 +64,11 @@ export function DirectionCard({
         <div>
           <dt>Делянок</dt>
           <dd>
-            {evaluation.plotsPerCycle}
-            {evaluation.capacity.deficit > 0 ? ` (дефицит ${evaluation.capacity.deficit})` : ''}
+            {evaluation.inWork
+              ? `занято: ${evaluation.plotsPerCycle}`
+              : `${evaluation.plotsPerCycle}${
+                  evaluation.capacity.deficit > 0 ? ` (дефицит ${evaluation.capacity.deficit})` : ''
+                }`}
           </dd>
         </div>
         <div>

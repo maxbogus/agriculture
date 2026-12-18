@@ -23,7 +23,8 @@ export type FinalOutcome =
   | { kind: 'redirected'; regionCode: string; effect: number }
   | { kind: 'deferred'; deficit: number }
   | { kind: 'rejected' }
-  | { kind: 'unrecognized' };
+  | { kind: 'unrecognized' }
+  | { kind: 'inWork'; plots: number };
 
 /** Итог направления «в заказ»: следует рекомендации автоматически, без ручного действия. */
 export function deriveFinal(
@@ -53,12 +54,15 @@ export function finalLabel(finalOutcome: FinalOutcome): string {
       return 'не включено';
     case 'unrecognized':
       return 'не распознано';
+    case 'inWork':
+      return `занимает ${finalOutcome.plots}, изменить нельзя`;
   }
 }
 
 /** Подпись рекомендации: рекомендовано / отложено / отклонено (UX-4). */
 export function recommendationLabel(evaluation: DirectionEvaluation | null): string {
   if (!evaluation) return 'не распознано';
+  if (evaluation.inWork) return 'занято';
   switch (evaluation.status) {
     case 'recommend':
       return 'рекомендовано';
@@ -179,6 +183,56 @@ function alternativesFor(
   return out.sort((a, b) => Number(b.available) - Number(a.available) || b.effect - a.effect);
 }
 
+/** Направление, уже занятое портфелем: «в работе» или цель переадресации заявки. */
+export interface CommittedDirection {
+  traitId: string;
+  regionCode: string;
+  kind: 'inWork' | 'redirected';
+  sourceOrderId: string;
+}
+
+/**
+ * Занятые портфелем направления (UX-3): заказы «в работе» и цели переадресации
+ * заявленных заказов. Подбор по каталогу не должен предлагать их как новые.
+ */
+export function committedDirections(
+  profile: ClientProfile,
+  portfolio: PortfolioOrder[] = PORTFOLIO,
+): CommittedDirection[] {
+  const profileRegions = resolveProfileRegions(profile);
+  const out: CommittedDirection[] = [];
+  for (const order of portfolio) {
+    const traitId = resolveTraitId(order.culture, order.traitName);
+    if (!traitId) continue;
+    if (order.status === 'в работе') {
+      out.push({
+        traitId,
+        regionCode: order.targetRegionCode,
+        kind: 'inWork',
+        sourceOrderId: order.orderId,
+      });
+      continue;
+    }
+    const evaluation = evaluateDirection(traitId, order.targetRegionCode, profile, {
+      enforceCapacity: true,
+    });
+    if (!evaluation || evaluation.status !== 'exclude') continue;
+    const alternatives = alternativesFor(traitId, order.targetRegionCode, profile, profileRegions);
+    const alt = alternatives.find((item) => item.available);
+    if (alt) {
+      out.push({ traitId, regionCode: alt.regionCode, kind: 'redirected', sourceOrderId: order.orderId });
+    }
+  }
+  return out;
+}
+
+/** Подпись занятого направления: «уже в работе» / «из переадресации P04». */
+export function commitmentLabel(commitment: CommittedDirection): string {
+  return commitment.kind === 'inWork'
+    ? 'уже в работе'
+    : `из переадресации ${commitment.sourceOrderId}`;
+}
+
 /** Сценарий «знаю, чего хочу»: приоритизация заявленного портфеля. */
 export function prioritizePortfolio(
   profile: ClientProfile,
@@ -187,16 +241,21 @@ export function prioritizePortfolio(
   const profileRegions = resolveProfileRegions(profile);
   const orders: OrderAnalysis[] = portfolio.map((order) => {
     const traitId = resolveTraitId(order.culture, order.traitName);
+    const inWork = order.status === 'в работе';
     const evaluation = traitId
       ? evaluateDirection(traitId, order.targetRegionCode, profile, {
-          enforceCapacity: order.status === 'заявлен',
+          enforceCapacity: !inWork,
+          inWork,
         })
       : null;
     const alternatives =
-      traitId && evaluation && evaluation.status !== 'recommend'
+      !inWork && traitId && evaluation && evaluation.status !== 'recommend'
         ? alternativesFor(traitId, order.targetRegionCode, profile, profileRegions)
         : [];
-    return { order, traitId, evaluation, alternatives, final: deriveFinal(evaluation, alternatives) };
+    const final: FinalOutcome = inWork
+      ? { kind: 'inWork', plots: evaluation?.plotsPerCycle ?? 0 }
+      : deriveFinal(evaluation, alternatives);
+    return { order, traitId, evaluation, alternatives, final };
   });
 
   const declared = portfolio.filter((order) => order.status === 'заявлен');
@@ -227,17 +286,23 @@ export interface DiscoverResult {
   candidates: DirectionEvaluation[];
   recommended: DirectionEvaluation[];
   deferred: DirectionEvaluation[];
+  /** Направления, уже занятые портфелем: «в работе» и цели переадресаций (UX-3). */
+  committed: CommittedDirection[];
 }
 
 /** Сценарий «не знаю, какие признаки»: подбор по регионам профиля и каталогу. */
 export function discoverDirections(
   profile: ClientProfile,
   regions?: string[],
+  portfolio: PortfolioOrder[] = PORTFOLIO,
 ): DiscoverResult {
   const targetRegions = regions ?? resolveProfileRegions(profile);
+  const committed = committedDirections(profile, portfolio);
+  const committedKeys = new Set(committed.map((item) => `${item.traitId}:${item.regionCode}`));
   const candidates: DirectionEvaluation[] = [];
   for (const regionCode of targetRegions) {
     for (const trait of CATALOG) {
+      if (committedKeys.has(`${trait.traitId}:${regionCode}`)) continue;
       const evaluation = evaluateDirection(trait.traitId, regionCode, profile);
       if (evaluation && evaluation.gates.effectPositive) {
         candidates.push(evaluation);
@@ -252,5 +317,6 @@ export function discoverDirections(
     candidates,
     recommended: candidates.filter((item) => item.status === 'recommend').sort(byScore),
     deferred: candidates.filter((item) => item.status === 'defer').sort(byScore),
+    committed,
   };
 }

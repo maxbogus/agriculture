@@ -3,7 +3,7 @@ import { CATALOG, EFFECTS } from './data';
 import type { DirectionEvaluation } from './ranking';
 import type { ClientProfile } from './types';
 
-export type PositionStatus = 'включён' | 'отложен' | 'отклонён';
+export type PositionStatus = 'включён' | 'отложен' | 'отклонён' | 'в работе';
 
 export interface PositionRecord {
   traitId: string;
@@ -60,9 +60,10 @@ export function snapshotToken(): string {
   return djb2(payload);
 }
 
-function statusToPosition(status: DirectionEvaluation['status']): PositionStatus {
-  if (status === 'recommend') return 'включён';
-  if (status === 'defer') return 'отложен';
+function statusToPosition(evaluation: DirectionEvaluation): PositionStatus {
+  if (evaluation.inWork) return 'в работе';
+  if (evaluation.status === 'recommend') return 'включён';
+  if (evaluation.status === 'defer') return 'отложен';
   return 'отклонён';
 }
 
@@ -96,8 +97,12 @@ export function buildDecision(params: BuildDecisionParams): DecisionRecord {
   const positions: PositionRecord[] = params.evaluations.map((evaluation) => ({
     traitId: evaluation.traitId,
     regionCode: evaluation.regionCode,
-    status: statusToPosition(evaluation.status),
-    reason: evaluation.reasons.length > 0 ? evaluation.reasons.join('; ') : 'рекомендовано',
+    status: statusToPosition(evaluation),
+    reason: evaluation.inWork
+      ? `занято: ${evaluation.plotsPerCycle} делянок`
+      : evaluation.reasons.length > 0
+        ? evaluation.reasons.join('; ')
+        : 'рекомендовано',
     effect: evaluation.effect,
     interpretation: evaluation.interpretation,
     sourceRows: [`02:${evaluation.traitId}:${evaluation.regionCode}`],
@@ -143,6 +148,7 @@ function section(title: string, lines: string[]): string[] {
 /** Экспорт протокола одним Markdown-документом (reqs.md §7). */
 export function decisionToMarkdown(record: DecisionRecord): string {
   const included = record.positions.filter((p) => p.status === 'включён');
+  const inWork = record.positions.filter((p) => p.status === 'в работе');
   const deferred = record.positions.filter((p) => p.status === 'отложен');
   const rejected = record.positions.filter((p) => p.status === 'отклонён');
 
@@ -156,7 +162,7 @@ export function decisionToMarkdown(record: DecisionRecord): string {
   lines.push(`- Регионы: ${record.input.regions.join(', ')}`, '');
   const cap = record.declaredCapacity;
   lines.push(
-    `## Заявленный портфель`,
+    `## Новые заявки`,
     '',
     `- Нужно делянок: ${cap.required}, свободно: ${cap.free}, ${
       cap.fits ? 'влезает' : `дефицит ${cap.deficit}`
@@ -164,6 +170,12 @@ export function decisionToMarkdown(record: DecisionRecord): string {
     '',
   );
 
+  lines.push(
+    ...section(
+      'В работе (занято)',
+      inWork.map((p) => `- ${p.traitId} × ${p.regionCode} — ${p.reason}`),
+    ),
+  );
   lines.push(
     ...section(
       'Включено',

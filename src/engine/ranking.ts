@@ -63,6 +63,7 @@ export interface DirectionEvaluation {
   transparentScore: number;
   competition: CompetitionInfo[];
   occupied: boolean;
+  inWork: boolean;
 }
 
 function marketRow(culture: string, regionCode: string): MarketRow | undefined {
@@ -72,6 +73,8 @@ function marketRow(culture: string, regionCode: string): MarketRow | undefined {
 export interface EvaluateOptions {
   /** Применять ли гейт свободных мощностей (по умолчанию да; для «в работе» — нет). */
   enforceCapacity?: boolean;
+  /** Направление уже занято портфелем («в работе»): дефицит не считается новой аллокацией (UX-3). */
+  inWork?: boolean;
 }
 
 /**
@@ -91,6 +94,7 @@ export function evaluateDirection(
   if (!trait) return null;
 
   const enforceCapacity = options.enforceCapacity ?? true;
+  const inWork = options.inWork ?? false;
   const effectRow = getEffectRow(traitId, regionCode);
   const interpretation: Interpretation = effectRow?.interpretation ?? 'культура не возделывается';
   const effect = effectRow?.effect ?? null;
@@ -133,8 +137,8 @@ export function evaluateDirection(
       reasons.push(
         `дефицит ${capacity.deficit} делянок (нужно ${capacity.required}, свободно ${capacity.free})`,
       );
-    } else if (!enforceCapacity && !capacity.fits) {
-      notes.push(`заказ уже в работе, занимает ${trait.plotsPerCycle} делянок`);
+    } else if (inWork && !capacity.fits) {
+      notes.push(`занято: ${trait.plotsPerCycle} делянок`);
     }
   }
 
@@ -226,5 +230,6 @@ export function evaluateDirection(
     transparentScore,
     competition,
     occupied,
+    inWork,
   };
 }

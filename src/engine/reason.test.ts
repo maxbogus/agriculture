@@ -57,14 +57,14 @@ describe('UX-15 — строка переадресации с причиной'
     );
   });
 
-  it('недоступная цель — с причинами', () => {
-    const p05 = prioritizePortfolio(getProfile('Сибирь')).orders.find(
-      (item) => item.order.orderId === 'P05',
+  it('недоступная цель — с причинами (P03→ЗСБ в Сибири)', () => {
+    const p03 = prioritizePortfolio(getProfile('Сибирь')).orders.find(
+      (item) => item.order.orderId === 'P03',
     );
-    const alt = p05?.alternatives[0];
+    const alt = p03?.alternatives.find((item) => item.regionCode === 'ЗСБ');
     expect(alt).toBeDefined();
-    if (p05 === undefined || p05.evaluation === null || alt === undefined) return;
-    expect(redirectLabel(p05.evaluation, alt)).toContain('Переадресация недоступна: ЗСБ (0.42)');
+    if (p03 === undefined || p03.evaluation === null || alt === undefined) return;
+    expect(redirectLabel(p03.evaluation, alt)).toContain('Переадресация недоступна: ЗСБ (0.91)');
   });
 });
 

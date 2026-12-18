@@ -106,9 +106,19 @@ export default function App() {
     };
   }, [view, portfolioResult, discoverResult, profile]);
 
+  const planCandidates = useMemo(() => {
+    if (view === 'portfolio') {
+      return portfolioResult.orders
+        .filter((item) => item.order.status !== 'в работе')
+        .map((item) => item.evaluation)
+        .filter((item): item is DirectionEvaluation => item !== null);
+    }
+    return [...discoverResult.recommended, ...discoverResult.deferred];
+  }, [view, portfolioResult, discoverResult]);
+
   const plan = useMemo(
-    () => buildPlan(candidate.evaluations, profile, planDecisions),
-    [candidate, profile, planDecisions],
+    () => buildPlan(planCandidates, profile, planDecisions),
+    [planCandidates, profile, planDecisions],
   );
 
   const activeDecision = useMemo(

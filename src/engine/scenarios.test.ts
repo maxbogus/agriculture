@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { appendObjection, buildDecision, snapshotToken } from './journal';
 import { demandNote } from './legends';
 import type { DirectionEvaluation } from './ranking';
-import { discoverDirections, finalLabel, getProfile, orderStatusLabel, portfolioCommitments, prioritizePortfolio, recommendationLabel } from './scenarios';
+import { commitmentLabel, committedDirections, discoverDirections, finalLabel, getProfile, orderStatusLabel, portfolioCommitments, prioritizePortfolio, recommendationLabel } from './scenarios';
 import type { PrioritizeResult } from './scenarios';
 
 const agrohen = getProfile('АгроГен');
@@ -247,18 +247,70 @@ describe('UX-22 — полный предикат переадресации и 
     expect(p04.final.kind).toBe('redirected');
   });
 
-  it('P05→ЗСБ(0.42) в Сибири недоступна: срок вне горизонта и ниша занята', () => {
+  it('P05 («в работе») в Сибири — занято, без переадресации', () => {
     const p05 = orderItem(prioritizePortfolio(sibir), 'P05');
-    const alt = p05.alternatives.find((item) => item.regionCode === 'ЗСБ');
-    expect(alt).toBeDefined();
-    expect(alt?.effect).toBe(0.42);
-    expect(alt?.available).toBe(false);
-    expect(alt?.reasons.some((reason) => reason.includes('горизонта 6'))).toBe(true);
-    expect(alt?.occupied).toBe(true);
-    expect(p05.final.kind).toBe('rejected');
+    expect(p05.final).toEqual({ kind: 'inWork', plots: 680 });
+    expect(p05.alternatives).toEqual([]);
   });
 
   it('тренд спроса — справочно, в балл не входит', () => {
     expect(demandNote('растёт')).toContain('справочно, в балл не входит');
+  });
+});
+
+
+describe('UX-3 — разделение «в работе» и «новые заявки», дедупликация', () => {
+  const result = prioritizePortfolio(agrohen);
+
+  it('заказы «в работе» получают final.inWork с занятыми делянками', () => {
+    expect(orderItem(result, 'P01').final).toEqual({ kind: 'inWork', plots: 140 });
+    expect(orderItem(result, 'P02').final).toEqual({ kind: 'inWork', plots: 220 });
+    expect(orderItem(result, 'P05').final).toEqual({ kind: 'inWork', plots: 680 });
+  });
+
+  it('finalLabel: «в работе» → занимает 680, изменить нельзя', () => {
+    expect(finalLabel({ kind: 'inWork', plots: 680 })).toBe('занимает 680, изменить нельзя');
+  });
+
+  it('оценка «в работе» помечена inWork; P05 без слова «дефицит»', () => {
+    const p05 = orderItem(result, 'P05');
+    expect(p05.evaluation?.inWork).toBe(true);
+    expect(p05.evaluation?.status).toBe('recommend');
+    expect(p05.evaluation?.capacity.deficit).toBe(300);
+    expect(p05.evaluation?.notes.some((note) => note.includes('занято'))).toBe(true);
+  });
+
+  it('recommendationLabel: «в работе» → занято', () => {
+    const p05 = orderItem(result, 'P05');
+    expect(recommendationLabel(p05.evaluation)).toBe('занято');
+  });
+
+  it('committedDirections: «в работе» + цели переадресаций P03/P04', () => {
+    expect(committedDirections(agrohen)).toEqual([
+      { traitId: 'T004', regionCode: 'ЦЧР', kind: 'inWork', sourceOrderId: 'P01' },
+      { traitId: 'T007', regionCode: 'ЮГ', kind: 'inWork', sourceOrderId: 'P02' },
+      { traitId: 'T006', regionCode: 'ПВЛ', kind: 'redirected', sourceOrderId: 'P03' },
+      { traitId: 'T023', regionCode: 'ЮГ', kind: 'redirected', sourceOrderId: 'P04' },
+      { traitId: 'T013', regionCode: 'ЦЧР', kind: 'inWork', sourceOrderId: 'P05' },
+    ]);
+  });
+
+  it('commitmentLabel: «уже в работе» / «из переадресации P04»', () => {
+    expect(
+      commitmentLabel({ traitId: 'T013', regionCode: 'ЦЧР', kind: 'inWork', sourceOrderId: 'P05' }),
+    ).toBe('уже в работе');
+    expect(
+      commitmentLabel({ traitId: 'T023', regionCode: 'ЮГ', kind: 'redirected', sourceOrderId: 'P04' }),
+    ).toBe('из переадресации P04');
+  });
+
+  it('подбор исключает занятые и переадресованные направления', () => {
+    const discover = discoverDirections(agrohen);
+    const keys = discover.candidates.map((item) => `${item.traitId}:${item.regionCode}`);
+    for (const missing of ['T004:ЦЧР', 'T007:ЮГ', 'T013:ЦЧР', 'T006:ПВЛ', 'T023:ЮГ']) {
+      expect(keys).not.toContain(missing);
+    }
+    expect(keys).toContain('T013:ЮГ');
+    expect(discover.committed).toHaveLength(5);
   });
 });

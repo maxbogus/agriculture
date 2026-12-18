@@ -1,7 +1,7 @@
 import type { PlanResult, UserDecision } from '@/engine/plan';
 import { candidateKey } from '@/engine/plan';
 import type { DiscoverResult } from '@/engine/scenarios';
-import { deriveFinal } from '@/engine/scenarios';
+import { commitmentLabel, deriveFinal } from '@/engine/scenarios';
 import { LegendsPanel } from './LegendsPanel';
 import { PlanSummaryBar } from './PlanSummaryBar';
 import { TraceCard } from './TraceCard';
@@ -27,6 +27,14 @@ export function DiscoverView({
       <h2>Сценарий «не знаю, какие признаки» — подбор по каталогу</h2>
       <PlanSummaryBar summary={plan.summary} />
       <p className="regions">Регионы профиля: {result.regions.join(', ')}</p>
+      {result.committed.length > 0 && (
+        <p className="muted">
+          Уже занято портфелем (не предлагается как новое):{' '}
+          {result.committed
+            .map((item) => `${item.traitId}×${item.regionCode} — ${commitmentLabel(item)}`)
+            .join('; ')}
+        </p>
+      )}
       <LegendsPanel />
 
       {result.recommended.length === 0 && (

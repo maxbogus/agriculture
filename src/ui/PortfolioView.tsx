@@ -16,13 +16,17 @@ export function PortfolioView({
   onDecide: (key: string, decision: UserDecision) => void;
 }) {
   const capacity = result.declaredCapacity;
+  const newOrderIds = result.orders
+    .filter((item) => item.order.status === 'заявлен')
+    .map((item) => item.order.orderId)
+    .join('–');
   const byKey = new Map(plan.decisions.map((d) => [d.key, d]));
   return (
     <section className="view">
       <h2>Сценарий «знаю, чего хочу» — приоритизация портфеля</h2>
       <PlanSummaryBar summary={plan.summary} />
       <p className={`capacity ${capacity.fits ? 'capacity--ok' : 'capacity--bad'}`}>
-        Заявленный портфель: нужно {capacity.required} делянок, свободно {capacity.free},{' '}
+        Новые заявки {newOrderIds}: нужно {capacity.required} делянок, свободно {capacity.free},{' '}
         {capacity.fits ? 'влезает' : `дефицит ${capacity.deficit}`}
       </p>
 
