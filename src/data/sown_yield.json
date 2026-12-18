@@ -1,0 +1,1682 @@
+[
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2016,
+    "sownAreaKha": 974.4,
+    "yieldChHa": 44.4
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2017,
+    "sownAreaKha": 981.8,
+    "yieldChHa": 40.7
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2018,
+    "sownAreaKha": 994.7,
+    "yieldChHa": 42.3
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2019,
+    "sownAreaKha": 892.9,
+    "yieldChHa": 46
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2020,
+    "sownAreaKha": 1050.6,
+    "yieldChHa": 46.8
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2021,
+    "sownAreaKha": 978.3,
+    "yieldChHa": 46.5
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2022,
+    "sownAreaKha": 955.7,
+    "yieldChHa": 45.6
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2023,
+    "sownAreaKha": 988.7,
+    "yieldChHa": 45.3
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2024,
+    "sownAreaKha": 988.2,
+    "yieldChHa": 43.2
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2025,
+    "sownAreaKha": 976.2,
+    "yieldChHa": 42.4
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2016,
+    "sownAreaKha": 1652.5,
+    "yieldChHa": 56.1
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2017,
+    "sownAreaKha": 1688.2,
+    "yieldChHa": 56.2
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2018,
+    "sownAreaKha": 1679.4,
+    "yieldChHa": 54.5
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2019,
+    "sownAreaKha": 1729.7,
+    "yieldChHa": 55.2
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2020,
+    "sownAreaKha": 1723.8,
+    "yieldChHa": 54.1
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2021,
+    "sownAreaKha": 1700.4,
+    "yieldChHa": 55.1
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2022,
+    "sownAreaKha": 1733.3,
+    "yieldChHa": 58.4
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2023,
+    "sownAreaKha": 1842.5,
+    "yieldChHa": 49.6
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2024,
+    "sownAreaKha": 1706.8,
+    "yieldChHa": 58.4
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2025,
+    "sownAreaKha": 1799.7,
+    "yieldChHa": 54.6
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2016,
+    "sownAreaKha": 711.9,
+    "yieldChHa": 29.5
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2017,
+    "sownAreaKha": 696.7,
+    "yieldChHa": 29
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2018,
+    "sownAreaKha": 719.1,
+    "yieldChHa": 30.6
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2019,
+    "sownAreaKha": 706.2,
+    "yieldChHa": 29.1
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2020,
+    "sownAreaKha": 676.2,
+    "yieldChHa": 27.4
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2021,
+    "sownAreaKha": 710.4,
+    "yieldChHa": 29.5
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2022,
+    "sownAreaKha": 736.1,
+    "yieldChHa": 31
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2023,
+    "sownAreaKha": 727.6,
+    "yieldChHa": 29.8
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2024,
+    "sownAreaKha": 743.7,
+    "yieldChHa": 29.5
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2025,
+    "sownAreaKha": 764,
+    "yieldChHa": 30.8
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2016,
+    "sownAreaKha": 207.1,
+    "yieldChHa": 25.2
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2017,
+    "sownAreaKha": 196.5,
+    "yieldChHa": 20.3
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2018,
+    "sownAreaKha": 214.9,
+    "yieldChHa": 17.5
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2019,
+    "sownAreaKha": 206,
+    "yieldChHa": 21.3
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2020,
+    "sownAreaKha": 218.2,
+    "yieldChHa": 22.1
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2021,
+    "sownAreaKha": 222.2,
+    "yieldChHa": 25.8
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2022,
+    "sownAreaKha": 230.9,
+    "yieldChHa": 19.4
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2023,
+    "sownAreaKha": 226.6,
+    "yieldChHa": 24.1
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2024,
+    "sownAreaKha": 229.3,
+    "yieldChHa": 24.4
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2025,
+    "sownAreaKha": 238.2,
+    "yieldChHa": 23
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2016,
+    "sownAreaKha": 138.8,
+    "yieldChHa": 20.9
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2017,
+    "sownAreaKha": 146.1,
+    "yieldChHa": 23.5
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2018,
+    "sownAreaKha": 162.9,
+    "yieldChHa": 22.5
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2019,
+    "sownAreaKha": 141.2,
+    "yieldChHa": 16.5
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2020,
+    "sownAreaKha": 160.4,
+    "yieldChHa": 18.5
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2021,
+    "sownAreaKha": 162.2,
+    "yieldChHa": 19.5
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2022,
+    "sownAreaKha": 151.7,
+    "yieldChHa": 20.8
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2023,
+    "sownAreaKha": 158,
+    "yieldChHa": 18.5
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2024,
+    "sownAreaKha": 171.7,
+    "yieldChHa": 14.7
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2025,
+    "sownAreaKha": 172.9,
+    "yieldChHa": 20.8
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2016,
+    "sownAreaKha": 588.2,
+    "yieldChHa": 28.6
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2017,
+    "sownAreaKha": 588.6,
+    "yieldChHa": 26.4
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2018,
+    "sownAreaKha": 599.6,
+    "yieldChHa": 27.6
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2019,
+    "sownAreaKha": 643.2,
+    "yieldChHa": 28.9
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2020,
+    "sownAreaKha": 595.4,
+    "yieldChHa": 30.2
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2021,
+    "sownAreaKha": 644.8,
+    "yieldChHa": 29.9
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2022,
+    "sownAreaKha": 609,
+    "yieldChHa": 28.4
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2023,
+    "sownAreaKha": 686.8,
+    "yieldChHa": 26.6
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2024,
+    "sownAreaKha": 673.3,
+    "yieldChHa": 27.1
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2025,
+    "sownAreaKha": 715.3,
+    "yieldChHa": 27
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2016,
+    "sownAreaKha": 825.1,
+    "yieldChHa": 24.3
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2017,
+    "sownAreaKha": 848.2,
+    "yieldChHa": 23.8
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2018,
+    "sownAreaKha": 930.5,
+    "yieldChHa": 21.8
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2019,
+    "sownAreaKha": 970.5,
+    "yieldChHa": 27.1
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2020,
+    "sownAreaKha": 933.9,
+    "yieldChHa": 23.6
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2021,
+    "sownAreaKha": 999.5,
+    "yieldChHa": 27.7
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2022,
+    "sownAreaKha": 1000.9,
+    "yieldChHa": 24.8
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2023,
+    "sownAreaKha": 1054.7,
+    "yieldChHa": 24
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2024,
+    "sownAreaKha": 1037.6,
+    "yieldChHa": 25.6
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2025,
+    "sownAreaKha": 1063.8,
+    "yieldChHa": 23.9
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2016,
+    "sownAreaKha": 1187.9,
+    "yieldChHa": 18.4
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2017,
+    "sownAreaKha": 1129.4,
+    "yieldChHa": 16.6
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2018,
+    "sownAreaKha": 1073.5,
+    "yieldChHa": 18.8
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2019,
+    "sownAreaKha": 1252,
+    "yieldChHa": 19.3
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2020,
+    "sownAreaKha": 1225.5,
+    "yieldChHa": 17.2
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2021,
+    "sownAreaKha": 1040,
+    "yieldChHa": 17.2
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2022,
+    "sownAreaKha": 1204.7,
+    "yieldChHa": 18.5
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2023,
+    "sownAreaKha": 1158.9,
+    "yieldChHa": 18.2
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2024,
+    "sownAreaKha": 1226.1,
+    "yieldChHa": 17.2
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2025,
+    "sownAreaKha": 1270.5,
+    "yieldChHa": 19.4
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2016,
+    "sownAreaKha": 246.8,
+    "yieldChHa": 16
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2017,
+    "sownAreaKha": 226.7,
+    "yieldChHa": 13.6
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2018,
+    "sownAreaKha": 253.1,
+    "yieldChHa": 12.2
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2019,
+    "sownAreaKha": 248.1,
+    "yieldChHa": 14.8
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2020,
+    "sownAreaKha": 241.3,
+    "yieldChHa": 15.2
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2021,
+    "sownAreaKha": 239.9,
+    "yieldChHa": 16.6
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2022,
+    "sownAreaKha": 246.4,
+    "yieldChHa": 13.8
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2023,
+    "sownAreaKha": 255.3,
+    "yieldChHa": 17.9
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2024,
+    "sownAreaKha": 244.6,
+    "yieldChHa": 16
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2025,
+    "sownAreaKha": 273.6,
+    "yieldChHa": 14.2
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2016,
+    "sownAreaKha": 143.3,
+    "yieldChHa": 13.2
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2017,
+    "sownAreaKha": 136.3,
+    "yieldChHa": 13
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2018,
+    "sownAreaKha": 153,
+    "yieldChHa": 13
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2019,
+    "sownAreaKha": 146.5,
+    "yieldChHa": 10.8
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2020,
+    "sownAreaKha": 150.8,
+    "yieldChHa": 11.1
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2021,
+    "sownAreaKha": 150,
+    "yieldChHa": 11
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2022,
+    "sownAreaKha": 160.2,
+    "yieldChHa": 12.3
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2023,
+    "sownAreaKha": 159.7,
+    "yieldChHa": 11
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2024,
+    "sownAreaKha": 154.8,
+    "yieldChHa": 10.8
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": 2025,
+    "sownAreaKha": 160.4,
+    "yieldChHa": 12.1
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2016,
+    "sownAreaKha": 379,
+    "yieldChHa": 68.3
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2017,
+    "sownAreaKha": 447.2,
+    "yieldChHa": 59.6
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2018,
+    "sownAreaKha": 405.7,
+    "yieldChHa": 57.2
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2019,
+    "sownAreaKha": 421.7,
+    "yieldChHa": 58.7
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2020,
+    "sownAreaKha": 396.8,
+    "yieldChHa": 55.3
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2021,
+    "sownAreaKha": 406,
+    "yieldChHa": 66.9
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2022,
+    "sownAreaKha": 462.1,
+    "yieldChHa": 64.8
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2023,
+    "sownAreaKha": 446.7,
+    "yieldChHa": 57
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2024,
+    "sownAreaKha": 436,
+    "yieldChHa": 61.6
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2025,
+    "sownAreaKha": 416.8,
+    "yieldChHa": 55.8
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2016,
+    "sownAreaKha": 625.8,
+    "yieldChHa": 52.2
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2017,
+    "sownAreaKha": 559.3,
+    "yieldChHa": 55.6
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2018,
+    "sownAreaKha": 580,
+    "yieldChHa": 54.8
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2019,
+    "sownAreaKha": 596.4,
+    "yieldChHa": 58.2
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2020,
+    "sownAreaKha": 619.1,
+    "yieldChHa": 55.6
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2021,
+    "sownAreaKha": 616.1,
+    "yieldChHa": 59.8
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2022,
+    "sownAreaKha": 622.1,
+    "yieldChHa": 54.5
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2023,
+    "sownAreaKha": 689,
+    "yieldChHa": 51.7
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2024,
+    "sownAreaKha": 641,
+    "yieldChHa": 56.3
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2025,
+    "sownAreaKha": 658.4,
+    "yieldChHa": 50.9
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2016,
+    "sownAreaKha": 114.6,
+    "yieldChHa": 40.2
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2017,
+    "sownAreaKha": 129.9,
+    "yieldChHa": 39.5
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2018,
+    "sownAreaKha": 115.8,
+    "yieldChHa": 43
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2019,
+    "sownAreaKha": 124,
+    "yieldChHa": 39.1
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2020,
+    "sownAreaKha": 144.7,
+    "yieldChHa": 38.9
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2021,
+    "sownAreaKha": 126.5,
+    "yieldChHa": 35.9
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2022,
+    "sownAreaKha": 132.8,
+    "yieldChHa": 39.1
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2023,
+    "sownAreaKha": 127.2,
+    "yieldChHa": 40.4
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2024,
+    "sownAreaKha": 128.8,
+    "yieldChHa": 37.6
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2025,
+    "sownAreaKha": 144.7,
+    "yieldChHa": 44.1
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2016,
+    "sownAreaKha": 41.8,
+    "yieldChHa": ""
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2017,
+    "sownAreaKha": 43.1,
+    "yieldChHa": ""
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2018,
+    "sownAreaKha": 43.2,
+    "yieldChHa": 22.8
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2019,
+    "sownAreaKha": 41.2,
+    "yieldChHa": 25.3
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2020,
+    "sownAreaKha": 44.6,
+    "yieldChHa": 30.2
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2021,
+    "sownAreaKha": 47.8,
+    "yieldChHa": 36.2
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2022,
+    "sownAreaKha": 44.3,
+    "yieldChHa": 23.6
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2023,
+    "sownAreaKha": 47.5,
+    "yieldChHa": 37.5
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2024,
+    "sownAreaKha": 49.5,
+    "yieldChHa": 33.3
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2025,
+    "sownAreaKha": 45,
+    "yieldChHa": 28.7
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2016,
+    "sownAreaKha": 377.1,
+    "yieldChHa": 19.3
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2017,
+    "sownAreaKha": 330.2,
+    "yieldChHa": 18
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2018,
+    "sownAreaKha": 382.2,
+    "yieldChHa": 18.1
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2019,
+    "sownAreaKha": 368.1,
+    "yieldChHa": 19.7
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2020,
+    "sownAreaKha": 358.6,
+    "yieldChHa": 17.5
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2021,
+    "sownAreaKha": 381.2,
+    "yieldChHa": 21
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2022,
+    "sownAreaKha": 376.8,
+    "yieldChHa": 19.7
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2023,
+    "sownAreaKha": 361.9,
+    "yieldChHa": 17.2
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2024,
+    "sownAreaKha": 416.9,
+    "yieldChHa": 16.9
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2025,
+    "sownAreaKha": 423.2,
+    "yieldChHa": 16.4
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2016,
+    "sownAreaKha": 189,
+    "yieldChHa": 19.2
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2017,
+    "sownAreaKha": 197.6,
+    "yieldChHa": 19
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2018,
+    "sownAreaKha": 199.3,
+    "yieldChHa": 20.7
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2019,
+    "sownAreaKha": 204.3,
+    "yieldChHa": 20.1
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2020,
+    "sownAreaKha": 196.5,
+    "yieldChHa": 18.9
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2021,
+    "sownAreaKha": 221.8,
+    "yieldChHa": 21.9
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2022,
+    "sownAreaKha": 215.1,
+    "yieldChHa": 18.4
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2023,
+    "sownAreaKha": 207.3,
+    "yieldChHa": 18
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2024,
+    "sownAreaKha": 214.6,
+    "yieldChHa": 20.6
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2025,
+    "sownAreaKha": 214.4,
+    "yieldChHa": 21.4
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2016,
+    "sownAreaKha": 89.4,
+    "yieldChHa": 15.5
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2017,
+    "sownAreaKha": 94.4,
+    "yieldChHa": 13
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2018,
+    "sownAreaKha": 95.6,
+    "yieldChHa": 15
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2019,
+    "sownAreaKha": 88.7,
+    "yieldChHa": 13.7
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2020,
+    "sownAreaKha": 95.2,
+    "yieldChHa": 13.4
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2021,
+    "sownAreaKha": 91.8,
+    "yieldChHa": 13.1
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2022,
+    "sownAreaKha": 89.1,
+    "yieldChHa": 14.4
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2023,
+    "sownAreaKha": 93.3,
+    "yieldChHa": 14.7
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2024,
+    "sownAreaKha": 99.3,
+    "yieldChHa": 12.3
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2025,
+    "sownAreaKha": 93.5,
+    "yieldChHa": 15.2
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2016,
+    "sownAreaKha": 64,
+    "yieldChHa": ""
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2017,
+    "sownAreaKha": 68.8,
+    "yieldChHa": ""
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2018,
+    "sownAreaKha": 65.8,
+    "yieldChHa": ""
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2019,
+    "sownAreaKha": 66.5,
+    "yieldChHa": 13.1
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2020,
+    "sownAreaKha": 66.6,
+    "yieldChHa": 14
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2021,
+    "sownAreaKha": 64.4,
+    "yieldChHa": 15.3
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2022,
+    "sownAreaKha": 70.6,
+    "yieldChHa": 13.4
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2023,
+    "sownAreaKha": 72.4,
+    "yieldChHa": 17
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2024,
+    "sownAreaKha": 73.5,
+    "yieldChHa": 15.8
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": 2025,
+    "sownAreaKha": 70.6,
+    "yieldChHa": 14.5
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2016,
+    "sownAreaKha": 306.5,
+    "yieldChHa": 486.5
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2017,
+    "sownAreaKha": 340.5,
+    "yieldChHa": 409.7
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2018,
+    "sownAreaKha": 315.5,
+    "yieldChHa": 445
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2019,
+    "sownAreaKha": 329.9,
+    "yieldChHa": 435.3
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2020,
+    "sownAreaKha": 292.1,
+    "yieldChHa": 465.5
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2021,
+    "sownAreaKha": 325.8,
+    "yieldChHa": 489.8
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2022,
+    "sownAreaKha": 329.8,
+    "yieldChHa": 487.4
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2023,
+    "sownAreaKha": 326.6,
+    "yieldChHa": 412.8
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2024,
+    "sownAreaKha": 379.9,
+    "yieldChHa": 401.8
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": 2025,
+    "sownAreaKha": 353.6,
+    "yieldChHa": 442.5
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2016,
+    "sownAreaKha": 167.2,
+    "yieldChHa": 432.2
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2017,
+    "sownAreaKha": 187.7,
+    "yieldChHa": 453.9
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2018,
+    "sownAreaKha": 189.4,
+    "yieldChHa": 499
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2019,
+    "sownAreaKha": 192,
+    "yieldChHa": 479.8
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2020,
+    "sownAreaKha": 207.6,
+    "yieldChHa": 478.9
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2021,
+    "sownAreaKha": 196,
+    "yieldChHa": 583.9
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2022,
+    "sownAreaKha": 199,
+    "yieldChHa": 453.7
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2023,
+    "sownAreaKha": 194.8,
+    "yieldChHa": 422.2
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2024,
+    "sownAreaKha": 194.2,
+    "yieldChHa": 477
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": 2025,
+    "sownAreaKha": 205.7,
+    "yieldChHa": 494.4
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2016,
+    "sownAreaKha": 58.5,
+    "yieldChHa": 396.6
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2017,
+    "sownAreaKha": 56.8,
+    "yieldChHa": 319.5
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2018,
+    "sownAreaKha": 58.8,
+    "yieldChHa": 380.5
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2019,
+    "sownAreaKha": 61.2,
+    "yieldChHa": 349.7
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2020,
+    "sownAreaKha": 62.2,
+    "yieldChHa": 307.9
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2021,
+    "sownAreaKha": 60.8,
+    "yieldChHa": 285.7
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2022,
+    "sownAreaKha": 57.1,
+    "yieldChHa": 358.2
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2023,
+    "sownAreaKha": 64.7,
+    "yieldChHa": 359.2
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2024,
+    "sownAreaKha": 63.7,
+    "yieldChHa": 322.2
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": 2025,
+    "sownAreaKha": 62.7,
+    "yieldChHa": 363.2
+  }
+]

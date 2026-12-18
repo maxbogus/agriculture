@@ -1,0 +1,133 @@
+/** Сценарии входа: «знаю, чего хочу» (портфель) и «не знаю, какие признаки» (каталог). */
+import { CATALOG, PORTFOLIO, PROFILES } from './data';
+import { capacityCheck } from './core';
+import { evaluateDirection } from './ranking';
+import type { DirectionEvaluation } from './ranking';
+import { getCatalogTrait, getEffectRow, resolveProfileRegions, resolveTraitId } from './references';
+import type { ClientProfile, PortfolioOrder } from './types';
+
+export interface AlternativeRegion {
+  regionCode: string;
+  effect: number;
+  interpretation: string;
+}
+
+export interface OrderAnalysis {
+  order: PortfolioOrder;
+  traitId: string | null;
+  evaluation: DirectionEvaluation | null;
+  alternatives: AlternativeRegion[];
+}
+
+export interface PrioritizeResult {
+  profile: ClientProfile;
+  orders: OrderAnalysis[];
+  declaredCapacity: { required: number; free: number; fits: boolean; deficit: number };
+  recommended: DirectionEvaluation[];
+  deferred: DirectionEvaluation[];
+  excluded: DirectionEvaluation[];
+}
+
+export function getProfile(nameOrIndex: string | number): ClientProfile {
+  if (typeof nameOrIndex === 'number') {
+    const profile = PROFILES[nameOrIndex];
+    if (!profile) throw new Error(`Профиль #${nameOrIndex} не найден`);
+    return profile;
+  }
+  const needle = nameOrIndex.toLowerCase();
+  const found = PROFILES.find((profile) => profile.name.toLowerCase().includes(needle));
+  if (!found) throw new Error(`Профиль «${nameOrIndex}» не найден`);
+  return found;
+}
+
+function alternativesFor(
+  traitId: string,
+  targetRegion: string,
+  profileRegions: string[],
+): AlternativeRegion[] {
+  const out: AlternativeRegion[] = [];
+  for (const regionCode of profileRegions) {
+    if (regionCode === targetRegion) continue;
+    const row = getEffectRow(traitId, regionCode);
+    if (row && row.interpretation === 'прибавка' && row.effect !== null) {
+      out.push({ regionCode, effect: row.effect, interpretation: row.interpretation });
+    }
+  }
+  return out;
+}
+
+/** Сценарий «знаю, чего хочу»: приоритизация заявленного портфеля. */
+export function prioritizePortfolio(
+  profile: ClientProfile,
+  portfolio: PortfolioOrder[] = PORTFOLIO,
+): PrioritizeResult {
+  const profileRegions = resolveProfileRegions(profile);
+  const orders: OrderAnalysis[] = portfolio.map((order) => {
+    const traitId = resolveTraitId(order.culture, order.traitName);
+    const evaluation = traitId
+      ? evaluateDirection(traitId, order.targetRegionCode, profile, {
+          enforceCapacity: order.status === 'заявлен',
+        })
+      : null;
+    const alternatives =
+      traitId && evaluation && evaluation.status !== 'recommend'
+        ? alternativesFor(traitId, order.targetRegionCode, profileRegions)
+        : [];
+    return { order, traitId, evaluation, alternatives };
+  });
+
+  const declared = portfolio.filter((order) => order.status === 'заявлен');
+  const required = declared.reduce((sum, order) => {
+    const traitId = resolveTraitId(order.culture, order.traitName);
+    const trait = traitId ? getCatalogTrait(traitId) : undefined;
+    return sum + (trait?.plotsPerCycle ?? 0);
+  }, 0);
+  const declaredCapacity = capacityCheck(required, profile.freePlots);
+
+  const evaluations = orders
+    .map((item) => item.evaluation)
+    .filter((item): item is DirectionEvaluation => item !== null);
+
+  return {
+    profile,
+    orders,
+    declaredCapacity,
+    recommended: evaluations.filter((item) => item.status === 'recommend'),
+    deferred: evaluations.filter((item) => item.status === 'defer'),
+    excluded: evaluations.filter((item) => item.status === 'exclude'),
+  };
+}
+
+export interface DiscoverResult {
+  profile: ClientProfile;
+  regions: string[];
+  candidates: DirectionEvaluation[];
+  recommended: DirectionEvaluation[];
+  deferred: DirectionEvaluation[];
+}
+
+/** Сценарий «не знаю, какие признаки»: подбор по регионам профиля и каталогу. */
+export function discoverDirections(
+  profile: ClientProfile,
+  regions?: string[],
+): DiscoverResult {
+  const targetRegions = regions ?? resolveProfileRegions(profile);
+  const candidates: DirectionEvaluation[] = [];
+  for (const regionCode of targetRegions) {
+    for (const trait of CATALOG) {
+      const evaluation = evaluateDirection(trait.traitId, regionCode, profile);
+      if (evaluation && evaluation.gates.effectPositive) {
+        candidates.push(evaluation);
+      }
+    }
+  }
+  const byScore = (a: DirectionEvaluation, b: DirectionEvaluation): number =>
+    b.transparentScore - a.transparentScore;
+  return {
+    profile,
+    regions: targetRegions,
+    candidates,
+    recommended: candidates.filter((item) => item.status === 'recommend').sort(byScore),
+    deferred: candidates.filter((item) => item.status === 'defer').sort(byScore),
+  };
+}

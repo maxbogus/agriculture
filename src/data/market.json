@@ -1,0 +1,202 @@
+[
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "demandIndex": "0.85",
+    "qualityPremiumPct": "12",
+    "demandTrend": "растёт"
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "demandIndex": "0.9",
+    "qualityPremiumPct": "12",
+    "demandTrend": "снижается"
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "demandIndex": "0.8",
+    "qualityPremiumPct": "12",
+    "demandTrend": "растёт"
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "demandIndex": "0.55",
+    "qualityPremiumPct": "12",
+    "demandTrend": "стабилен"
+  },
+  {
+    "culture": "Пшеница озимая",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "demandIndex": "0.5",
+    "qualityPremiumPct": "12",
+    "demandTrend": "растёт"
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "demandIndex": "0.7",
+    "qualityPremiumPct": "15",
+    "demandTrend": "стабилен"
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "demandIndex": "0.92",
+    "qualityPremiumPct": "15",
+    "demandTrend": "растёт"
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "demandIndex": "0.78",
+    "qualityPremiumPct": "15",
+    "demandTrend": "растёт"
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "demandIndex": "0.3",
+    "qualityPremiumPct": "15",
+    "demandTrend": "растёт"
+  },
+  {
+    "culture": "Подсолнечник",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "demandIndex": "0.25",
+    "qualityPremiumPct": "15",
+    "demandTrend": "стабилен"
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "demandIndex": "0.75",
+    "qualityPremiumPct": "8",
+    "demandTrend": "стабилен"
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "demandIndex": "0.88",
+    "qualityPremiumPct": "8",
+    "demandTrend": "снижается"
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "demandIndex": "0.6",
+    "qualityPremiumPct": "8",
+    "demandTrend": "снижается"
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "demandIndex": "0.45",
+    "qualityPremiumPct": "8",
+    "demandTrend": "снижается"
+  },
+  {
+    "culture": "Кукуруза",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "demandIndex": "0.4",
+    "qualityPremiumPct": "8",
+    "demandTrend": "стабилен"
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "demandIndex": "0.55",
+    "qualityPremiumPct": "14",
+    "demandTrend": "стабилен"
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "demandIndex": "0.7",
+    "qualityPremiumPct": "14",
+    "demandTrend": "растёт"
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "demandIndex": "0.58",
+    "qualityPremiumPct": "14",
+    "demandTrend": "стабилен"
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "demandIndex": "0.65",
+    "qualityPremiumPct": "14",
+    "demandTrend": "снижается"
+  },
+  {
+    "culture": "Соя",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "demandIndex": "0.5",
+    "qualityPremiumPct": "14",
+    "demandTrend": "снижается"
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "demandIndex": "0.8",
+    "qualityPremiumPct": "10",
+    "demandTrend": "стабилен"
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "demandIndex": "0.72",
+    "qualityPremiumPct": "10",
+    "demandTrend": "снижается"
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "demandIndex": "0.5",
+    "qualityPremiumPct": "10",
+    "demandTrend": "снижается"
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "demandIndex": "0.2",
+    "qualityPremiumPct": "10",
+    "demandTrend": "растёт"
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "demandIndex": "0.18",
+    "qualityPremiumPct": "10",
+    "demandTrend": "растёт"
+  }
+]

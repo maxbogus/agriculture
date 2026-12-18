@@ -1,0 +1,52 @@
+[
+  {
+    "orderId": "P01",
+    "culture": "Пшеница озимая",
+    "traitName": "Устойчивость к бурой ржавчине",
+    "status": "в работе",
+    "targetRegionCode": "ЦЧР",
+    "cycleYears": 3,
+    "costRelative": "низкая",
+    "comment": "Быстрый результат, уже почти завершён"
+  },
+  {
+    "orderId": "P02",
+    "culture": "Подсолнечник",
+    "traitName": "Масличность",
+    "status": "в работе",
+    "targetRegionCode": "ЮГ",
+    "cycleYears": 5,
+    "costRelative": "средняя",
+    "comment": "Экспортная премия"
+  },
+  {
+    "orderId": "P03",
+    "culture": "Пшеница озимая",
+    "traitName": "Скороспелость",
+    "status": "заявлен",
+    "targetRegionCode": "ЮГ",
+    "cycleYears": 5,
+    "costRelative": "низкая",
+    "comment": "СПОРНЫЙ: на Юге скороспелость даёт потерю потенциала (см. эффект по региону)"
+  },
+  {
+    "orderId": "P04",
+    "culture": "Соя",
+    "traitName": "Устойчивость к нематоде",
+    "status": "заявлен",
+    "targetRegionCode": "ПВЛ",
+    "cycleYears": 4,
+    "costRelative": "низкая",
+    "comment": "СПОРНЫЙ: вредитель в Поволжье слабо распространён"
+  },
+  {
+    "orderId": "P05",
+    "culture": "Кукуруза",
+    "traitName": "Урожайность зерна",
+    "status": "в работе",
+    "targetRegionCode": "ЦЧР",
+    "cycleYears": 7,
+    "costRelative": "высокая",
+    "comment": "Базовый флагман"
+  }
+]

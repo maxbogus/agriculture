@@ -1,0 +1,79 @@
+[
+  {
+    "pest": "Бурая ржавчина",
+    "culture": "Пшеница озимая",
+    "regionCode": "ЦЧР",
+    "prevalence": "высокая",
+    "dynamics": "растёт"
+  },
+  {
+    "pest": "Бурая ржавчина",
+    "culture": "Пшеница озимая",
+    "regionCode": "ЮГ",
+    "prevalence": "высокая",
+    "dynamics": "стабильна"
+  },
+  {
+    "pest": "Заразиха",
+    "culture": "Подсолнечник",
+    "regionCode": "ЮГ",
+    "prevalence": "очень высокая",
+    "dynamics": "растёт, новые расы"
+  },
+  {
+    "pest": "Заразиха",
+    "culture": "Подсолнечник",
+    "regionCode": "ПВЛ",
+    "prevalence": "высокая",
+    "dynamics": "растёт"
+  },
+  {
+    "pest": "Церкоспороз",
+    "culture": "Сахарная свёкла",
+    "regionCode": "ЮГ",
+    "prevalence": "высокая",
+    "dynamics": "стабильна"
+  },
+  {
+    "pest": "Церкоспороз",
+    "culture": "Сахарная свёкла",
+    "regionCode": "ЦЧР",
+    "prevalence": "средняя",
+    "dynamics": "растёт"
+  },
+  {
+    "pest": "Соевая нематода",
+    "culture": "Соя",
+    "regionCode": "ЮГ",
+    "prevalence": "средняя",
+    "dynamics": "стабильна"
+  },
+  {
+    "pest": "Соевая нематода",
+    "culture": "Соя",
+    "regionCode": "ПВЛ",
+    "prevalence": "низкая",
+    "dynamics": "стабильна"
+  },
+  {
+    "pest": "Стеблевой мотылёк",
+    "culture": "Кукуруза",
+    "regionCode": "ЮГ",
+    "prevalence": "высокая",
+    "dynamics": "растёт"
+  },
+  {
+    "pest": "Ризомания",
+    "culture": "Сахарная свёкла",
+    "regionCode": "ЦЧР",
+    "prevalence": "низкая",
+    "dynamics": "точечно"
+  },
+  {
+    "pest": "Пузырчатая головня",
+    "culture": "Кукуруза",
+    "regionCode": "ПВЛ",
+    "prevalence": "средняя",
+    "dynamics": "стабильна"
+  }
+]

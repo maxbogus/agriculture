@@ -1,0 +1,1502 @@
+[
+  {
+    "traitId": "T001",
+    "culture": "Пшеница озимая",
+    "trait": "Урожайность",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.64,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T001",
+    "culture": "Пшеница озимая",
+    "trait": "Урожайность",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.55,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T001",
+    "culture": "Пшеница озимая",
+    "trait": "Урожайность",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.47,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T001",
+    "culture": "Пшеница озимая",
+    "trait": "Урожайность",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 0.47,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T001",
+    "culture": "Пшеница озимая",
+    "trait": "Урожайность",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": 0.47,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T002",
+    "culture": "Пшеница озимая",
+    "trait": "Засухоустойчивость",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.06,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T002",
+    "culture": "Пшеница озимая",
+    "trait": "Засухоустойчивость",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.22,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T002",
+    "culture": "Пшеница озимая",
+    "trait": "Засухоустойчивость",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.34,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T002",
+    "culture": "Пшеница озимая",
+    "trait": "Засухоустойчивость",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": -0.12,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T002",
+    "culture": "Пшеница озимая",
+    "trait": "Засухоустойчивость",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": -0.15,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T003",
+    "culture": "Пшеница озимая",
+    "trait": "Зимостойкость",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.29,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T003",
+    "culture": "Пшеница озимая",
+    "trait": "Зимостойкость",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": -0.12,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T003",
+    "culture": "Пшеница озимая",
+    "trait": "Зимостойкость",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.44,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T003",
+    "culture": "Пшеница озимая",
+    "trait": "Зимостойкость",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 0.53,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T003",
+    "culture": "Пшеница озимая",
+    "trait": "Зимостойкость",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": 0.57,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T004",
+    "culture": "Пшеница озимая",
+    "trait": "Устойчивость к бурой ржавчине",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.85,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T004",
+    "culture": "Пшеница озимая",
+    "trait": "Устойчивость к бурой ржавчине",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.69,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T004",
+    "culture": "Пшеница озимая",
+    "trait": "Устойчивость к бурой ржавчине",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.28,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T004",
+    "culture": "Пшеница озимая",
+    "trait": "Устойчивость к бурой ржавчине",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 0,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T004",
+    "culture": "Пшеница озимая",
+    "trait": "Устойчивость к бурой ржавчине",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": -0.03,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T005",
+    "culture": "Пшеница озимая",
+    "trait": "Содержание белка/клейковины",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.41,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T005",
+    "culture": "Пшеница озимая",
+    "trait": "Содержание белка/клейковины",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.54,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T005",
+    "culture": "Пшеница озимая",
+    "trait": "Содержание белка/клейковины",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.38,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T005",
+    "culture": "Пшеница озимая",
+    "trait": "Содержание белка/клейковины",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 0.13,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T005",
+    "culture": "Пшеница озимая",
+    "trait": "Содержание белка/клейковины",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": 0.08,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T006",
+    "culture": "Пшеница озимая",
+    "trait": "Скороспелость",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.06,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T006",
+    "culture": "Пшеница озимая",
+    "trait": "Скороспелость",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": -0.89,
+    "interpretation": "потеря потенциала",
+    "cultivated": true
+  },
+  {
+    "traitId": "T006",
+    "culture": "Пшеница озимая",
+    "trait": "Скороспелость",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.29,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T006",
+    "culture": "Пшеница озимая",
+    "trait": "Скороспелость",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 0.91,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T006",
+    "culture": "Пшеница озимая",
+    "trait": "Скороспелость",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": 0.97,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T007",
+    "culture": "Подсолнечник",
+    "trait": "Масличность",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.25,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T007",
+    "culture": "Подсолнечник",
+    "trait": "Масличность",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.55,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T007",
+    "culture": "Подсолнечник",
+    "trait": "Масличность",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.37,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T007",
+    "culture": "Подсолнечник",
+    "trait": "Масличность",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": -0.15,
+    "interpretation": "потеря потенциала",
+    "cultivated": true
+  },
+  {
+    "traitId": "T007",
+    "culture": "Подсолнечник",
+    "trait": "Масличность",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": -0.1,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T008",
+    "culture": "Подсолнечник",
+    "trait": "Устойчивость к заразихе (Orobanche)",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.13,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T008",
+    "culture": "Подсолнечник",
+    "trait": "Устойчивость к заразихе (Orobanche)",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.95,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T008",
+    "culture": "Подсолнечник",
+    "trait": "Устойчивость к заразихе (Orobanche)",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.73,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T008",
+    "culture": "Подсолнечник",
+    "trait": "Устойчивость к заразихе (Orobanche)",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": -0.15,
+    "interpretation": "потеря потенциала",
+    "cultivated": true
+  },
+  {
+    "traitId": "T008",
+    "culture": "Подсолнечник",
+    "trait": "Устойчивость к заразихе (Orobanche)",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": -0.14,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T009",
+    "culture": "Подсолнечник",
+    "trait": "Устойчивость к засухе",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.07,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T009",
+    "culture": "Подсолнечник",
+    "trait": "Устойчивость к засухе",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.14,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T009",
+    "culture": "Подсолнечник",
+    "trait": "Устойчивость к засухе",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.11,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T009",
+    "culture": "Подсолнечник",
+    "trait": "Устойчивость к засухе",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": -0.06,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T009",
+    "culture": "Подсолнечник",
+    "trait": "Устойчивость к засухе",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": -0.01,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T010",
+    "culture": "Подсолнечник",
+    "trait": "Урожайность семян",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.57,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T010",
+    "culture": "Подсолнечник",
+    "trait": "Урожайность семян",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.58,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T010",
+    "culture": "Подсолнечник",
+    "trait": "Урожайность семян",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.49,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T010",
+    "culture": "Подсолнечник",
+    "trait": "Урожайность семян",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 0.53,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T010",
+    "culture": "Подсолнечник",
+    "trait": "Урожайность семян",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": 0.58,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T011",
+    "culture": "Подсолнечник",
+    "trait": "Устойчивость к гербицидам (Clearfield-тип)",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.53,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T011",
+    "culture": "Подсолнечник",
+    "trait": "Устойчивость к гербицидам (Clearfield-тип)",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.77,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T011",
+    "culture": "Подсолнечник",
+    "trait": "Устойчивость к гербицидам (Clearfield-тип)",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.72,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T011",
+    "culture": "Подсолнечник",
+    "trait": "Устойчивость к гербицидам (Clearfield-тип)",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 0.32,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T011",
+    "culture": "Подсолнечник",
+    "trait": "Устойчивость к гербицидам (Clearfield-тип)",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": 0.25,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T012",
+    "culture": "Подсолнечник",
+    "trait": "Короткостебельность",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.09,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T012",
+    "culture": "Подсолнечник",
+    "trait": "Короткостебельность",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": -0.09,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T012",
+    "culture": "Подсолнечник",
+    "trait": "Короткостебельность",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": -0.1,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T012",
+    "culture": "Подсолнечник",
+    "trait": "Короткостебельность",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 0.27,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T012",
+    "culture": "Подсолнечник",
+    "trait": "Короткостебельность",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": 0.19,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T013",
+    "culture": "Кукуруза",
+    "trait": "Урожайность зерна",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.65,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T013",
+    "culture": "Кукуруза",
+    "trait": "Урожайность зерна",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.52,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T013",
+    "culture": "Кукуруза",
+    "trait": "Урожайность зерна",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.37,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T013",
+    "culture": "Кукуруза",
+    "trait": "Урожайность зерна",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 0.42,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T013",
+    "culture": "Кукуруза",
+    "trait": "Урожайность зерна",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T014",
+    "culture": "Кукуруза",
+    "trait": "ФАО-группа/скороспелость",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.06,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T014",
+    "culture": "Кукуруза",
+    "trait": "ФАО-группа/скороспелость",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": -0.98,
+    "interpretation": "потеря потенциала",
+    "cultivated": true
+  },
+  {
+    "traitId": "T014",
+    "culture": "Кукуруза",
+    "trait": "ФАО-группа/скороспелость",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.39,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T014",
+    "culture": "Кукуруза",
+    "trait": "ФАО-группа/скороспелость",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 1,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T014",
+    "culture": "Кукуруза",
+    "trait": "ФАО-группа/скороспелость",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T015",
+    "culture": "Кукуруза",
+    "trait": "Засухоустойчивость",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.09,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T015",
+    "culture": "Кукуруза",
+    "trait": "Засухоустойчивость",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.27,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T015",
+    "culture": "Кукуруза",
+    "trait": "Засухоустойчивость",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.38,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T015",
+    "culture": "Кукуруза",
+    "trait": "Засухоустойчивость",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": -0.21,
+    "interpretation": "потеря потенциала",
+    "cultivated": true
+  },
+  {
+    "traitId": "T015",
+    "culture": "Кукуруза",
+    "trait": "Засухоустойчивость",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T016",
+    "culture": "Кукуруза",
+    "trait": "Устойчивость к стеблевому мотыльку",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.28,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T016",
+    "culture": "Кукуруза",
+    "trait": "Устойчивость к стеблевому мотыльку",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.75,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T016",
+    "culture": "Кукуруза",
+    "trait": "Устойчивость к стеблевому мотыльку",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.21,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T016",
+    "culture": "Кукуруза",
+    "trait": "Устойчивость к стеблевому мотыльку",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": -0.09,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T016",
+    "culture": "Кукуруза",
+    "trait": "Устойчивость к стеблевому мотыльку",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T017",
+    "culture": "Кукуруза",
+    "trait": "Влагоотдача зерна",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.22,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T017",
+    "culture": "Кукуруза",
+    "trait": "Влагоотдача зерна",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": -0.41,
+    "interpretation": "потеря потенциала",
+    "cultivated": true
+  },
+  {
+    "traitId": "T017",
+    "culture": "Кукуруза",
+    "trait": "Влагоотдача зерна",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.29,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T017",
+    "culture": "Кукуруза",
+    "trait": "Влагоотдача зерна",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 0.84,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T017",
+    "culture": "Кукуруза",
+    "trait": "Влагоотдача зерна",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T018",
+    "culture": "Кукуруза",
+    "trait": "Устойчивость к пузырчатой головне",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.15,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T018",
+    "culture": "Кукуруза",
+    "trait": "Устойчивость к пузырчатой головне",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.09,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T018",
+    "culture": "Кукуруза",
+    "trait": "Устойчивость к пузырчатой головне",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.34,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T018",
+    "culture": "Кукуруза",
+    "trait": "Устойчивость к пузырчатой головне",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 0.02,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T018",
+    "culture": "Кукуруза",
+    "trait": "Устойчивость к пузырчатой головне",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T019",
+    "culture": "Соя",
+    "trait": "Урожайность",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.63,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T019",
+    "culture": "Соя",
+    "trait": "Урожайность",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.49,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T019",
+    "culture": "Соя",
+    "trait": "Урожайность",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.37,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T019",
+    "culture": "Соя",
+    "trait": "Урожайность",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 0.54,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T019",
+    "culture": "Соя",
+    "trait": "Урожайность",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T020",
+    "culture": "Соя",
+    "trait": "Скороспелость (группа спелости)",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.12,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T020",
+    "culture": "Соя",
+    "trait": "Скороспелость (группа спелости)",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": -0.74,
+    "interpretation": "потеря потенциала",
+    "cultivated": true
+  },
+  {
+    "traitId": "T020",
+    "culture": "Соя",
+    "trait": "Скороспелость (группа спелости)",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.28,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T020",
+    "culture": "Соя",
+    "trait": "Скороспелость (группа спелости)",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 0.99,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T020",
+    "culture": "Соя",
+    "trait": "Скороспелость (группа спелости)",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T021",
+    "culture": "Соя",
+    "trait": "Содержание белка",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.13,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T021",
+    "culture": "Соя",
+    "trait": "Содержание белка",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.37,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T021",
+    "culture": "Соя",
+    "trait": "Содержание белка",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.16,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T021",
+    "culture": "Соя",
+    "trait": "Содержание белка",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 0.24,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T021",
+    "culture": "Соя",
+    "trait": "Содержание белка",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T022",
+    "culture": "Соя",
+    "trait": "Засухоустойчивость",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.1,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T022",
+    "culture": "Соя",
+    "trait": "Засухоустойчивость",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.35,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T022",
+    "culture": "Соя",
+    "trait": "Засухоустойчивость",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.31,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T022",
+    "culture": "Соя",
+    "trait": "Засухоустойчивость",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": -0.23,
+    "interpretation": "потеря потенциала",
+    "cultivated": true
+  },
+  {
+    "traitId": "T022",
+    "culture": "Соя",
+    "trait": "Засухоустойчивость",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T023",
+    "culture": "Соя",
+    "trait": "Устойчивость к сое­вой цистообразующей нематоде",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.09,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T023",
+    "culture": "Соя",
+    "trait": "Устойчивость к сое­вой цистообразующей нематоде",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.32,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T023",
+    "culture": "Соя",
+    "trait": "Устойчивость к сое­вой цистообразующей нематоде",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": -0.11,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T023",
+    "culture": "Соя",
+    "trait": "Устойчивость к сое­вой цистообразующей нематоде",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": -0.03,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T023",
+    "culture": "Соя",
+    "trait": "Устойчивость к сое­вой цистообразующей нематоде",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T024",
+    "culture": "Соя",
+    "trait": "Нейтральность к фотопериоду",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": -0.15,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T024",
+    "culture": "Соя",
+    "trait": "Нейтральность к фотопериоду",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": -0.89,
+    "interpretation": "потеря потенциала",
+    "cultivated": true
+  },
+  {
+    "traitId": "T024",
+    "culture": "Соя",
+    "trait": "Нейтральность к фотопериоду",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.11,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T024",
+    "culture": "Соя",
+    "trait": "Нейтральность к фотопериоду",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": 0.74,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T024",
+    "culture": "Соя",
+    "trait": "Нейтральность к фотопериоду",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T025",
+    "culture": "Сахарная свёкла",
+    "trait": "Сахаристость",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.43,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T025",
+    "culture": "Сахарная свёкла",
+    "trait": "Сахаристость",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.3,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T025",
+    "culture": "Сахарная свёкла",
+    "trait": "Сахаристость",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.06,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T025",
+    "culture": "Сахарная свёкла",
+    "trait": "Сахаристость",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T025",
+    "culture": "Сахарная свёкла",
+    "trait": "Сахаристость",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T026",
+    "culture": "Сахарная свёкла",
+    "trait": "Устойчивость к церкоспорозу",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.39,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T026",
+    "culture": "Сахарная свёкла",
+    "trait": "Устойчивость к церкоспорозу",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.77,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T026",
+    "culture": "Сахарная свёкла",
+    "trait": "Устойчивость к церкоспорозу",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.14,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T026",
+    "culture": "Сахарная свёкла",
+    "trait": "Устойчивость к церкоспорозу",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T026",
+    "culture": "Сахарная свёкла",
+    "trait": "Устойчивость к церкоспорозу",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T027",
+    "culture": "Сахарная свёкла",
+    "trait": "Устойчивость к ризомании",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": -0.02,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T027",
+    "culture": "Сахарная свёкла",
+    "trait": "Устойчивость к ризомании",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.12,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T027",
+    "culture": "Сахарная свёкла",
+    "trait": "Устойчивость к ризомании",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": -0.07,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T027",
+    "culture": "Сахарная свёкла",
+    "trait": "Устойчивость к ризомании",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T027",
+    "culture": "Сахарная свёкла",
+    "trait": "Устойчивость к ризомании",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T028",
+    "culture": "Сахарная свёкла",
+    "trait": "Урожайность корнеплодов",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.6,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T028",
+    "culture": "Сахарная свёкла",
+    "trait": "Урожайность корнеплодов",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.58,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T028",
+    "culture": "Сахарная свёкла",
+    "trait": "Урожайность корнеплодов",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.34,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T028",
+    "culture": "Сахарная свёкла",
+    "trait": "Урожайность корнеплодов",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T028",
+    "culture": "Сахарная свёкла",
+    "trait": "Урожайность корнеплодов",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T029",
+    "culture": "Сахарная свёкла",
+    "trait": "Устойчивость к цветушности",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.16,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T029",
+    "culture": "Сахарная свёкла",
+    "trait": "Устойчивость к цветушности",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": -0.24,
+    "interpretation": "потеря потенциала",
+    "cultivated": true
+  },
+  {
+    "traitId": "T029",
+    "culture": "Сахарная свёкла",
+    "trait": "Устойчивость к цветушности",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.27,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T029",
+    "culture": "Сахарная свёкла",
+    "trait": "Устойчивость к цветушности",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T029",
+    "culture": "Сахарная свёкла",
+    "trait": "Устойчивость к цветушности",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T030",
+    "culture": "Сахарная свёкла",
+    "trait": "Засухоустойчивость",
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "effect": 0.08,
+    "interpretation": "нейтрально",
+    "cultivated": true
+  },
+  {
+    "traitId": "T030",
+    "culture": "Сахарная свёкла",
+    "trait": "Засухоустойчивость",
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "effect": 0.32,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T030",
+    "culture": "Сахарная свёкла",
+    "trait": "Засухоустойчивость",
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "effect": 0.42,
+    "interpretation": "прибавка",
+    "cultivated": true
+  },
+  {
+    "traitId": "T030",
+    "culture": "Сахарная свёкла",
+    "trait": "Засухоустойчивость",
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  },
+  {
+    "traitId": "T030",
+    "culture": "Сахарная свёкла",
+    "trait": "Засухоустойчивость",
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "effect": null,
+    "interpretation": "культура не возделывается",
+    "cultivated": false
+  }
+]

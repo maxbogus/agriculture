@@ -1,0 +1,57 @@
+[
+  {
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "droughtIndex": 0.45,
+    "heatStress": 0.39,
+    "waterlogging": 0.25,
+    "deltaGtk": 0.012,
+    "deltaHotDays": 1.4,
+    "gtkVolatility": 0.078,
+    "seasonLengthDays": 165
+  },
+  {
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "droughtIndex": 0.55,
+    "heatStress": 0.6,
+    "waterlogging": 0.15,
+    "deltaGtk": 0.034,
+    "deltaHotDays": 0.8,
+    "gtkVolatility": 0.077,
+    "seasonLengthDays": 200
+  },
+  {
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "droughtIndex": 0.6,
+    "heatStress": 0.28,
+    "waterlogging": 0.18,
+    "deltaGtk": -0.038,
+    "deltaHotDays": 0.4,
+    "gtkVolatility": 0.087,
+    "seasonLengthDays": 155
+  },
+  {
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "droughtIndex": 0.3,
+    "heatStress": 0.15,
+    "waterlogging": 0.35,
+    "deltaGtk": 0,
+    "deltaHotDays": -2.2,
+    "gtkVolatility": 0.075,
+    "seasonLengthDays": 120
+  },
+  {
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "droughtIndex": 0.28,
+    "heatStress": 0.14,
+    "waterlogging": 0.38,
+    "deltaGtk": 0.064,
+    "deltaHotDays": 1.8,
+    "gtkVolatility": 0.089,
+    "seasonLengthDays": 115
+  }
+]

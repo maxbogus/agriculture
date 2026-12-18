@@ -1,0 +1,452 @@
+[
+  {
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": "2016",
+    "avgTempC": "6.8",
+    "precipMm": "555",
+    "hotDays": "7",
+    "gtk": "1.2"
+  },
+  {
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": "2017",
+    "avgTempC": "6.9",
+    "precipMm": "595",
+    "hotDays": "13",
+    "gtk": "1.17"
+  },
+  {
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": "2018",
+    "avgTempC": "7.4",
+    "precipMm": "544",
+    "hotDays": "10",
+    "gtk": "0.95"
+  },
+  {
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": "2019",
+    "avgTempC": "7.1",
+    "precipMm": "568",
+    "hotDays": "12",
+    "gtk": "1.24"
+  },
+  {
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": "2020",
+    "avgTempC": "6.7",
+    "precipMm": "525",
+    "hotDays": "13",
+    "gtk": "1.18"
+  },
+  {
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": "2021",
+    "avgTempC": "7.1",
+    "precipMm": "504",
+    "hotDays": "10",
+    "gtk": "1.18"
+  },
+  {
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": "2022",
+    "avgTempC": "7.2",
+    "precipMm": "552",
+    "hotDays": "10",
+    "gtk": "1.12"
+  },
+  {
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": "2023",
+    "avgTempC": "7.3",
+    "precipMm": "579",
+    "hotDays": "14",
+    "gtk": "1.15"
+  },
+  {
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": "2024",
+    "avgTempC": "7.2",
+    "precipMm": "526",
+    "hotDays": "14",
+    "gtk": "1.16"
+  },
+  {
+    "regionName": "Центральное Черноземье",
+    "regionCode": "ЦЧР",
+    "year": "2025",
+    "avgTempC": "7.8",
+    "precipMm": "519",
+    "hotDays": "14",
+    "gtk": "1.19"
+  },
+  {
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": "2016",
+    "avgTempC": "11.1",
+    "precipMm": "576",
+    "hotDays": "19",
+    "gtk": "0.99"
+  },
+  {
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": "2017",
+    "avgTempC": "11.9",
+    "precipMm": "571",
+    "hotDays": "19",
+    "gtk": "1.04"
+  },
+  {
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": "2018",
+    "avgTempC": "11.3",
+    "precipMm": "563",
+    "hotDays": "18",
+    "gtk": "1.16"
+  },
+  {
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": "2019",
+    "avgTempC": "11.4",
+    "precipMm": "620",
+    "hotDays": "17",
+    "gtk": "1.14"
+  },
+  {
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": "2020",
+    "avgTempC": "11.6",
+    "precipMm": "561",
+    "hotDays": "15",
+    "gtk": "0.96"
+  },
+  {
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": "2021",
+    "avgTempC": "12.0",
+    "precipMm": "587",
+    "hotDays": "15",
+    "gtk": "1.2"
+  },
+  {
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": "2022",
+    "avgTempC": "12.0",
+    "precipMm": "539",
+    "hotDays": "20",
+    "gtk": "1.11"
+  },
+  {
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": "2023",
+    "avgTempC": "11.9",
+    "precipMm": "596",
+    "hotDays": "22",
+    "gtk": "1.04"
+  },
+  {
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": "2024",
+    "avgTempC": "12.1",
+    "precipMm": "612",
+    "hotDays": "17",
+    "gtk": "1.03"
+  },
+  {
+    "regionName": "Юг (Краснодар/Ставрополь)",
+    "regionCode": "ЮГ",
+    "year": "2025",
+    "avgTempC": "12.3",
+    "precipMm": "611",
+    "hotDays": "18",
+    "gtk": "1.08"
+  },
+  {
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": "2016",
+    "avgTempC": "5.6",
+    "precipMm": "464",
+    "hotDays": "6",
+    "gtk": "1.14"
+  },
+  {
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": "2017",
+    "avgTempC": "5.9",
+    "precipMm": "396",
+    "hotDays": "10",
+    "gtk": "1.12"
+  },
+  {
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": "2018",
+    "avgTempC": "5.6",
+    "precipMm": "427",
+    "hotDays": "7",
+    "gtk": "1.18"
+  },
+  {
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": "2019",
+    "avgTempC": "5.9",
+    "precipMm": "407",
+    "hotDays": "7",
+    "gtk": "0.96"
+  },
+  {
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": "2020",
+    "avgTempC": "5.8",
+    "precipMm": "386",
+    "hotDays": "11",
+    "gtk": "1.19"
+  },
+  {
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": "2021",
+    "avgTempC": "5.9",
+    "precipMm": "381",
+    "hotDays": "10",
+    "gtk": "0.97"
+  },
+  {
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": "2022",
+    "avgTempC": "6.2",
+    "precipMm": "458",
+    "hotDays": "8",
+    "gtk": "1.14"
+  },
+  {
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": "2023",
+    "avgTempC": "6.4",
+    "precipMm": "376",
+    "hotDays": "8",
+    "gtk": "1.11"
+  },
+  {
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": "2024",
+    "avgTempC": "6.0",
+    "precipMm": "390",
+    "hotDays": "11",
+    "gtk": "1.17"
+  },
+  {
+    "regionName": "Поволжье",
+    "regionCode": "ПВЛ",
+    "year": "2025",
+    "avgTempC": "6.5",
+    "precipMm": "445",
+    "hotDays": "6",
+    "gtk": "1.01"
+  },
+  {
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": "2016",
+    "avgTempC": "1.9",
+    "precipMm": "449",
+    "hotDays": "3",
+    "gtk": "1.19"
+  },
+  {
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": "2017",
+    "avgTempC": "1.7",
+    "precipMm": "399",
+    "hotDays": "7",
+    "gtk": "1.18"
+  },
+  {
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": "2018",
+    "avgTempC": "2.3",
+    "precipMm": "360",
+    "hotDays": "7",
+    "gtk": "0.97"
+  },
+  {
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": "2019",
+    "avgTempC": "2.7",
+    "precipMm": "431",
+    "hotDays": "6",
+    "gtk": "1.1"
+  },
+  {
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": "2020",
+    "avgTempC": "2.0",
+    "precipMm": "378",
+    "hotDays": "5",
+    "gtk": "1.13"
+  },
+  {
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": "2021",
+    "avgTempC": "2.3",
+    "precipMm": "433",
+    "hotDays": "1",
+    "gtk": "1.02"
+  },
+  {
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": "2022",
+    "avgTempC": "2.1",
+    "precipMm": "376",
+    "hotDays": "7",
+    "gtk": "1.16"
+  },
+  {
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": "2023",
+    "avgTempC": "2.2",
+    "precipMm": "373",
+    "hotDays": "1",
+    "gtk": "1.13"
+  },
+  {
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": "2024",
+    "avgTempC": "2.5",
+    "precipMm": "363",
+    "hotDays": "3",
+    "gtk": "1.19"
+  },
+  {
+    "regionName": "Западная Сибирь",
+    "regionCode": "ЗСБ",
+    "year": "2025",
+    "avgTempC": "2.6",
+    "precipMm": "418",
+    "hotDays": "5",
+    "gtk": "1.07"
+  },
+  {
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": "2016",
+    "avgTempC": "2.5",
+    "precipMm": "453",
+    "hotDays": "2",
+    "gtk": "1.1"
+  },
+  {
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": "2017",
+    "avgTempC": "2.3",
+    "precipMm": "449",
+    "hotDays": "2",
+    "gtk": "1.22"
+  },
+  {
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": "2018",
+    "avgTempC": "2.4",
+    "precipMm": "433",
+    "hotDays": "1",
+    "gtk": "1.01"
+  },
+  {
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": "2019",
+    "avgTempC": "2.9",
+    "precipMm": "448",
+    "hotDays": "6",
+    "gtk": "1.01"
+  },
+  {
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": "2020",
+    "avgTempC": "2.8",
+    "precipMm": "462",
+    "hotDays": "6",
+    "gtk": "1.1"
+  },
+  {
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": "2021",
+    "avgTempC": "2.6",
+    "precipMm": "441",
+    "hotDays": "5",
+    "gtk": "1.18"
+  },
+  {
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": "2022",
+    "avgTempC": "3.0",
+    "precipMm": "464",
+    "hotDays": "3",
+    "gtk": "1.2"
+  },
+  {
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": "2023",
+    "avgTempC": "3.2",
+    "precipMm": "424",
+    "hotDays": "6",
+    "gtk": "1.16"
+  },
+  {
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": "2024",
+    "avgTempC": "3.1",
+    "precipMm": "521",
+    "hotDays": "8",
+    "gtk": "1.0"
+  },
+  {
+    "regionName": "Урал",
+    "regionCode": "УРЛ",
+    "year": "2025",
+    "avgTempC": "3.4",
+    "precipMm": "444",
+    "hotDays": "4",
+    "gtk": "1.22"
+  }
+]

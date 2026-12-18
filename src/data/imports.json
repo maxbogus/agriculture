@@ -1,0 +1,47 @@
+[
+  {
+    "culture": "Пшеница озимая",
+    "importSharePct": 4,
+    "importPriceRub": 3620,
+    "domesticPriceRub": 1587,
+    "substitutionGoalPct": 75,
+    "activeTenders": 2,
+    "note": "Импорт семян запрещён (кроме квот). Обеспеченность отечественными семенами близка к полной"
+  },
+  {
+    "culture": "Подсолнечник",
+    "importSharePct": 42,
+    "importPriceRub": 8296,
+    "domesticPriceRub": 1330,
+    "substitutionGoalPct": 75,
+    "activeTenders": 12,
+    "note": "Доля отечественных семян в 2025 г. 55-60% по разным оценкам, растёт"
+  },
+  {
+    "culture": "Кукуруза",
+    "importSharePct": 50,
+    "importPriceRub": 5416,
+    "domesticPriceRub": 2651,
+    "substitutionGoalPct": 75,
+    "activeTenders": 9,
+    "note": "Доля отечественных семян около 48-50%, импорт под запретом кроме квотируемых гибридов"
+  },
+  {
+    "culture": "Соя",
+    "importSharePct": 48,
+    "importPriceRub": 5456,
+    "domesticPriceRub": 3570,
+    "substitutionGoalPct": 75,
+    "activeTenders": 6,
+    "note": "Около половины посевного материала — отечественные семена"
+  },
+  {
+    "culture": "Сахарная свёкла",
+    "importSharePct": 90,
+    "importPriceRub": 6806,
+    "domesticPriceRub": 3849,
+    "substitutionGoalPct": 70,
+    "activeTenders": 18,
+    "note": "Самая импортозависимая культура: отечественных семян около 8-10%, квоты на ввоз увеличивают"
+  }
+]

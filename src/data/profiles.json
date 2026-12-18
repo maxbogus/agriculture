@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Селекционный центр «АгроГен-Поволжье»",
+    "orgType": "Селекционно-семеноводческий центр",
+    "scale": "Средний (12 селекционных программ)",
+    "annualGenomicBudgetMln": 45,
+    "freeCycleBudgetMln": 12,
+    "keyRegionsRaw": "Поволжье, Центральное Черноземье, Юг",
+    "planningHorizonYears": 10,
+    "strategyPriority": "Адаптация к климатическим рискам + экспортное качество",
+    "longCycleTolerance": "Средняя (готовы к 8-9 лет по 1-2 флагманским признакам)",
+    "platformExperience": "2 сезона, есть история по пшенице и подсолнечнику",
+    "plotsTotal": 1400,
+    "growthChambers": 18,
+    "breeders": 21,
+    "freePlots": 380,
+    "freeGrowthChambers": 5
+  },
+  {
+    "name": "Селекционный центр «Сибирь-Агро»",
+    "orgType": "Независимый селекционный центр",
+    "scale": "Малый (3 селекционные программы)",
+    "annualGenomicBudgetMln": 9,
+    "freeCycleBudgetMln": 4,
+    "keyRegionsRaw": "Западная Сибирь, Урал",
+    "planningHorizonYears": 6,
+    "strategyPriority": "Быстрый вывод продукта на локальный рынок",
+    "longCycleTolerance": "Низкая (не готовы к циклам длиннее 5-6 лет)",
+    "platformExperience": "Новый клиент, истории испытаний на платформе нет",
+    "plotsTotal": 260,
+    "growthChambers": 4,
+    "breeders": 6,
+    "freePlots": 120,
+    "freeGrowthChambers": 2
+  }
+]

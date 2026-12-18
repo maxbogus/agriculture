@@ -1,0 +1,208 @@
+/** Слой 2 — ранжирование: прозрачная формула, вклад каждого фактора раскрыт. */
+import { MARKET } from './data';
+import {
+  aggregateTrait,
+  capacityCheck,
+  classifyEffect,
+  cycleCostMln,
+  round2,
+} from './core';
+import type { AggregateTraitView, CapacityResult } from './core';
+import { findCompetition, getCatalogTrait, getEffectRow } from './references';
+import type { ClientProfile, Interpretation, MarketRow } from './types';
+
+export type DirectionStatus = 'recommend' | 'defer' | 'exclude';
+
+/** Вклад одного фактора в прозрачное сравнение направлений. */
+export interface FactorContribution {
+  key: string;
+  label: string;
+  value: number;
+  weight: number;
+  contribution: number;
+  note: string;
+}
+
+export interface CompetitionInfo {
+  variety: string;
+  applicant: string;
+  admissionYear: number;
+}
+
+export interface DirectionEvaluation {
+  traitId: string;
+  culture: string;
+  trait: string;
+  regionCode: string;
+  interpretation: Interpretation;
+  effect: number | null;
+  status: DirectionStatus;
+  reasons: string[];
+  notes: string[];
+  gates: {
+    cultivated: boolean;
+    effectPositive: boolean;
+    termFits: boolean;
+    budgetFits: boolean;
+    plotsFit: boolean;
+  };
+  termMin: number;
+  termMax: number;
+  cycleYears: number;
+  genomicCostMln: number;
+  cycleCostMln: number;
+  plotsPerCycle: number;
+  capacity: CapacityResult;
+  confidence: AggregateTraitView['confidence'];
+  aggregate: AggregateTraitView;
+  factors: FactorContribution[];
+  transparentScore: number;
+  competition: CompetitionInfo[];
+  occupied: boolean;
+}
+
+function marketRow(culture: string, regionCode: string): MarketRow | undefined {
+  return MARKET.find((m) => m.culture === culture && m.regionCode === regionCode);
+}
+
+export interface EvaluateOptions {
+  /** Применять ли гейт свободных мощностей (по умолчанию да; для «в работе» — нет). */
+  enforceCapacity?: boolean;
+}
+
+/**
+ * Оценить направление «признак × регион» для профиля.
+ *
+ * Решение (рекомендовать / отложить / отклонить) принимается детерминированными
+ * воротами, а не свёрнутым баллом. Балл `transparentScore` — только для порядка
+ * внутри рекомендаций и всегда показан с раскладкой по факторам.
+ */
+export function evaluateDirection(
+  traitId: string,
+  regionCode: string,
+  profile: ClientProfile,
+  options: EvaluateOptions = {},
+): DirectionEvaluation | null {
+  const trait = getCatalogTrait(traitId);
+  if (!trait) return null;
+
+  const enforceCapacity = options.enforceCapacity ?? true;
+  const effectRow = getEffectRow(traitId, regionCode);
+  const interpretation: Interpretation = effectRow?.interpretation ?? 'культура не возделывается';
+  const effect = effectRow?.effect ?? null;
+  const cultivated = effectRow?.cultivated ?? false;
+  const sign = effectRow ? classifyEffect(effectRow) : 'not-cultivated';
+
+  const capacity = capacityCheck(trait.plotsPerCycle, profile.freePlots);
+  const termFits = trait.termMin <= profile.planningHorizonYears;
+  const budgetFits = trait.genomicCostMln <= profile.freeCycleBudgetMln;
+  const effectPositive = sign === 'positive';
+
+  const reasons: string[] = [];
+  const notes: string[] = [];
+  let status: DirectionStatus = 'recommend';
+
+  if (!cultivated) {
+    status = 'exclude';
+    reasons.push('культура не возделывается в регионе');
+  } else if (sign === 'negative') {
+    status = 'exclude';
+    reasons.push('потеря потенциала');
+  } else if (sign === 'neutral') {
+    status = 'exclude';
+    reasons.push('нейтрально: нет подтверждённой пользы');
+  }
+
+  if (status !== 'exclude') {
+    if (!termFits) {
+      status = 'exclude';
+      reasons.push(`срок ${trait.termMin} лет больше горизонта ${profile.planningHorizonYears}`);
+    } else if (!budgetFits) {
+      status = 'exclude';
+      reasons.push(
+        `геномный анализ ${trait.genomicCostMln} млн > свободный бюджет ${profile.freeCycleBudgetMln} млн`,
+      );
+    } else if (enforceCapacity && !capacity.fits) {
+      status = 'defer';
+      reasons.push(
+        `дефицит ${capacity.deficit} делянок (нужно ${capacity.required}, свободно ${capacity.free})`,
+      );
+    } else if (!enforceCapacity && !capacity.fits) {
+      notes.push(`заказ уже в работе, занимает ${trait.plotsPerCycle} делянок`);
+    }
+  }
+
+  const competitionRows = findCompetition(traitId, regionCode);
+  const competition: CompetitionInfo[] = competitionRows.map((row) => ({
+    variety: row.variety,
+    applicant: row.applicant,
+    admissionYear: row.admissionYear,
+  }));
+  const occupied = competition.length > 0;
+  if (occupied) {
+    notes.push(
+      `ниша занята: ${competition
+        .map((c) => `${c.variety} (${c.applicant}, ${c.admissionYear})`)
+        .join('; ')}`,
+    );
+  }
+
+  const market = marketRow(trait.culture, regionCode);
+  const factors: FactorContribution[] = [];
+  if (effect !== null) {
+    factors.push({
+      key: 'effect',
+      label: 'Региональный эффект',
+      value: effect,
+      weight: 1,
+      contribution: round2(effect),
+      note: interpretation,
+    });
+  }
+  if (market) {
+    factors.push({
+      key: 'demand',
+      label: 'Спрос (индекс 0–1)',
+      value: market.demandIndex,
+      weight: 0.5,
+      contribution: round2(market.demandIndex * 0.5),
+      note: `тренд: ${market.demandTrend}`,
+    });
+  }
+  const termSignal = round2(1 / Math.max(1, trait.termMin));
+  factors.push({
+    key: 'term',
+    label: 'Скорость (1/срок)',
+    value: termSignal,
+    weight: 0.5,
+    contribution: round2(termSignal * 0.5),
+    note: `цикл ${trait.cycleYears} лет`,
+  });
+  const transparentScore = round2(factors.reduce((sum, f) => sum + f.contribution, 0));
+
+  return {
+    traitId,
+    culture: trait.culture,
+    trait: trait.trait,
+    regionCode,
+    interpretation,
+    effect,
+    status,
+    reasons,
+    notes,
+    gates: { cultivated, effectPositive, termFits, budgetFits, plotsFit: capacity.fits },
+    termMin: trait.termMin,
+    termMax: trait.termMax,
+    cycleYears: trait.cycleYears,
+    genomicCostMln: trait.genomicCostMln,
+    cycleCostMln: cycleCostMln(trait),
+    plotsPerCycle: trait.plotsPerCycle,
+    capacity,
+    confidence: aggregateTrait(trait).confidence,
+    aggregate: aggregateTrait(trait),
+    factors,
+    transparentScore,
+    competition,
+    occupied,
+  };
+}

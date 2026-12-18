@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "note": "Веса моделей в git не хранятся (models/ в .gitignore) и отдаются только со своего origin. В прототип веса не поставляются: T0-правила (src/ml/rules.ts) работают без них.",
+  "origin": {
+    "weights": "/models",
+    "policy": "allowRemoteModels=false; веса и wasm отдаются только с нашего origin"
+  },
+  "packs": [
+    {
+      "id": "intent-ru",
+      "task": "text-classification",
+      "modelId": "seara/rubert-tiny2-russian-sentiment",
+      "dtype": "q8",
+      "license": "MIT",
+      "file": "mood/onnx/model_quantized.onnx",
+      "role": "T1/T2-кандидат для эскалации границ «намерение→пара» и «возражение→тип»; в прототипе не поставляется — работает T0"
+    }
+  ]
+}
