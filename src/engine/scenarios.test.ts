@@ -247,10 +247,10 @@ describe('UX-22 — полный предикат переадресации и 
     expect(p04.final.kind).toBe('redirected');
   });
 
-  it('P05 («в работе») в Сибири — занято, без переадресации', () => {
-    const p05 = orderItem(prioritizePortfolio(sibir), 'P05');
-    expect(p05.final).toEqual({ kind: 'inWork', plots: 680 });
-    expect(p05.alternatives).toEqual([]);
+  it('изоляция (UX-19): портфель Сибири пуст — заказы АгроГен вне ЗСБ/УРЛ отфильтрованы', () => {
+    const result = prioritizePortfolio(sibir);
+    expect(result.orders).toEqual([]);
+    expect(result.declaredCapacity).toEqual({ required: 0, free: 120, fits: true, deficit: 0 });
   });
 
   it('тренд спроса — справочно, в балл не входит', () => {

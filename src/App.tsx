@@ -12,6 +12,7 @@ import type { DirectionEvaluation } from '@/engine/ranking';
 import { buildPlan } from '@/engine/plan';
 import type { UserDecision } from '@/engine/plan';
 import { discoverDirections, getProfile, portfolioCommitments, prioritizePortfolio } from '@/engine/scenarios';
+import { validatePortfolio } from '@/engine/validation';
 import { detectMlTier, loadInBrowserMl, mlStatusLabel } from '@/ml/client';
 import type { MlAvailability } from '@/ml/client';
 import { classifyObjection } from '@/ml/rules';
@@ -56,6 +57,7 @@ export default function App() {
   const profile = useMemo(() => getProfile(COMPANY_PROFILE_KEY[company]), [company]);
   const portfolioResult = useMemo(() => prioritizePortfolio(profile), [profile]);
   const discoverResult = useMemo(() => discoverDirections(profile), [profile]);
+  const validation = useMemo(() => validatePortfolio(profile), [profile]);
   const commitments = useMemo(() => portfolioCommitments(portfolioResult), [portfolioResult]);
   const economics = useMemo(
     () => economicsReport(portfolioResult, discoverResult),
@@ -378,7 +380,7 @@ export default function App() {
               <>
                 {effectiveView === 'portfolio' && (
                   <RequireSection section={SECTIONS.PORTFOLIO}>
-                    <PortfolioView result={portfolioResult} plan={plan} onDecide={handleDecide} />
+                    <PortfolioView result={portfolioResult} plan={plan} validation={validation} onDecide={handleDecide} />
                   </RequireSection>
                 )}
                 {effectiveView === 'discover' && (

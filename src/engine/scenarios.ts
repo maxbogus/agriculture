@@ -3,7 +3,7 @@ import { CATALOG, PORTFOLIO, PROFILES } from './data';
 import { capacityCheck, round2 } from './core';
 import { evaluateDirection } from './ranking';
 import type { DirectionEvaluation } from './ranking';
-import { getCatalogTrait, getEffectRow, resolveProfileRegions, resolveTraitId } from './references';
+import { getCatalogTrait, getEffectRow, resolveProfileRegions, resolveRegionCode, resolveTraitId } from './references';
 import type { ClientProfile, PortfolioOrder } from './types';
 
 export interface AlternativeRegion {
@@ -239,7 +239,10 @@ export function prioritizePortfolio(
   portfolio: PortfolioOrder[] = PORTFOLIO,
 ): PrioritizeResult {
   const profileRegions = resolveProfileRegions(profile);
-  const orders: OrderAnalysis[] = portfolio.map((order) => {
+  const validPortfolio = portfolio.filter((order) =>
+    profileRegions.includes(resolveRegionCode(order.targetRegionCode) ?? order.targetRegionCode),
+  );
+  const orders: OrderAnalysis[] = validPortfolio.map((order) => {
     const traitId = resolveTraitId(order.culture, order.traitName);
     const inWork = order.status === 'в работе';
     const evaluation = traitId
@@ -258,7 +261,7 @@ export function prioritizePortfolio(
     return { order, traitId, evaluation, alternatives, final };
   });
 
-  const declared = portfolio.filter((order) => order.status === 'заявлен');
+  const declared = validPortfolio.filter((order) => order.status === 'заявлен');
   const required = declared.reduce((sum, order) => {
     const traitId = resolveTraitId(order.culture, order.traitName);
     const trait = traitId ? getCatalogTrait(traitId) : undefined;

@@ -1,18 +1,22 @@
 import type { PlanResult, UserDecision } from '@/engine/plan';
 import { candidateKey } from '@/engine/plan';
 import type { PrioritizeResult } from '@/engine/scenarios';
+import type { PortfolioValidation } from '@/engine/validation';
 import { LegendsPanel } from './LegendsPanel';
 import { PlanSummaryBar } from './PlanSummaryBar';
+import { PortfolioValidationPanel } from './PortfolioValidationPanel';
 import { TraceCard } from './TraceCard';
 
 /** Сценарий «знаю, чего хочу»: одна карточка-трейс на заказ (запрошено → рекомендация → итог). */
 export function PortfolioView({
   result,
   plan,
+  validation,
   onDecide,
 }: {
   result: PrioritizeResult;
   plan: PlanResult;
+  validation: PortfolioValidation;
   onDecide: (key: string, decision: UserDecision) => void;
 }) {
   const capacity = result.declaredCapacity;
@@ -29,6 +33,7 @@ export function PortfolioView({
         Новые заявки {newOrderIds}: нужно {capacity.required} делянок, свободно {capacity.free},{' '}
         {capacity.fits ? 'влезает' : `дефицит ${capacity.deficit}`}
       </p>
+      <PortfolioValidationPanel validation={validation} />
 
       <LegendsPanel />
 

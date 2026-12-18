@@ -57,14 +57,17 @@ describe('UX-15 — строка переадресации с причиной'
     );
   });
 
-  it('недоступная цель — с причинами (P03→ЗСБ в Сибири)', () => {
-    const p03 = prioritizePortfolio(getProfile('Сибирь')).orders.find(
-      (item) => item.order.orderId === 'P03',
-    );
-    const alt = p03?.alternatives.find((item) => item.regionCode === 'ЗСБ');
-    expect(alt).toBeDefined();
-    if (p03 === undefined || p03.evaluation === null || alt === undefined) return;
-    expect(redirectLabel(p03.evaluation, alt)).toContain('Переадресация недоступна: ЗСБ (0.91)');
+  it('недоступная цель — с причинами', () => {
+    const p03 = orderById('P03');
+    const alt = {
+      regionCode: 'ЗСБ',
+      effect: 0.91,
+      available: false,
+      reasons: ['дефицит 240 делянок (нужно 360, свободно 120)', 'ниша занята'],
+    };
+    const label = redirectLabel(p03.evaluation, alt);
+    expect(label).toContain('Переадресация недоступна: ЗСБ (0.91)');
+    expect(label).toContain('дефицит 240 делянок');
   });
 });
 
