@@ -114,3 +114,35 @@ export const USERS: Record<string, AuthUser | undefined> = Object.fromEntries(
     },
   ]),
 );
+
+/** Группа демо-аккаунтов одной видимой компании (для таблицы входа). */
+export interface AccountGroup {
+  company: string;
+  accounts: readonly DemoAccount[];
+}
+
+/**
+ * Группирует демо-аккаунты по видимой компании в порядке первого появления.
+ * Менеджер платформы имеет собственный `companyLabel`, поэтому образует
+ * отдельную группу «Платформа «Пластилин»», хотя изолируется по `company: agrogen`.
+ */
+export function groupAccountsByCompany(accounts: readonly DemoAccount[]): readonly AccountGroup[] {
+  const byCompany = new Map<string, DemoAccount[]>();
+  for (const account of accounts) {
+    const existing = byCompany.get(account.companyLabel);
+    if (existing === undefined) {
+      byCompany.set(account.companyLabel, [account]);
+    } else {
+      existing.push(account);
+    }
+  }
+  return [...byCompany.entries()].map(([company, list]) => ({ company, accounts: list }));
+}
+
+/**
+ * Уникальный `aria-label` кнопки подстановки: логин, роль и компания — чтобы
+ * пять одинаковых кнопок «Подставить» различались для скринридера.
+ */
+export function accountButtonLabel(account: DemoAccount): string {
+  return `Подставить логин ${account.login} — ${account.roleLabel}, ${account.companyLabel}`;
+}

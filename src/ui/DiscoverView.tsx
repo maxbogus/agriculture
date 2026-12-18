@@ -1,18 +1,33 @@
+import type { PlanResult, UserDecision } from '@/engine/plan';
+import { candidateKey } from '@/engine/plan';
 import type { DiscoverResult } from '@/engine/scenarios';
 import { deriveFinal } from '@/engine/scenarios';
+import { LegendsPanel } from './LegendsPanel';
+import { PlanSummaryBar } from './PlanSummaryBar';
 import { TraceCard } from './TraceCard';
 
 /** Сценарий «не знаю, какие признаки»: карточка-трейс на направление каталога. */
-export function DiscoverView({ result }: { result: DiscoverResult }) {
+export function DiscoverView({
+  result,
+  plan,
+  onDecide,
+}: {
+  result: DiscoverResult;
+  plan: PlanResult;
+  onDecide: (key: string, decision: UserDecision) => void;
+}) {
   const ordered = [...result.candidates].sort((a, b) => {
     if (a.status !== b.status) return a.status === 'recommend' ? -1 : 1;
     return b.transparentScore - a.transparentScore;
   });
+  const byKey = new Map(plan.decisions.map((d) => [d.key, d]));
 
   return (
     <section className="view">
       <h2>Сценарий «не знаю, какие признаки» — подбор по каталогу</h2>
+      <PlanSummaryBar summary={plan.summary} />
       <p className="regions">Регионы профиля: {result.regions.join(', ')}</p>
+      <LegendsPanel />
 
       {result.recommended.length === 0 && (
         <p className="capacity capacity--bad">
@@ -23,21 +38,28 @@ export function DiscoverView({ result }: { result: DiscoverResult }) {
 
       <div className="group">
         <h3>Карточки направлений ({ordered.length})</h3>
-        {ordered.map((item) => (
-          <TraceCard
-            key={`${item.traitId}:${item.regionCode}`}
-            requested={{
-              culture: item.culture,
-              trait: item.trait,
-              regionCode: item.regionCode,
-              plotsPerCycle: item.plotsPerCycle,
-            }}
-            evaluation={item}
-            alternatives={[]}
-            final={deriveFinal(item, [])}
-          />
-        ))}
+        {ordered.map((item) => {
+          const key = candidateKey(item);
+          const planDecision = byKey.get(key);
+          return (
+            <TraceCard
+              key={key}
+              requested={{
+                culture: item.culture,
+                trait: item.trait,
+                regionCode: item.regionCode,
+                plotsPerCycle: item.plotsPerCycle,
+              }}
+              evaluation={item}
+              alternatives={[]}
+              final={deriveFinal(item, [])}
+              planDecision={planDecision}
+              onDecide={planDecision ? (decision) => onDecide(key, decision) : undefined}
+            />
+          );
+        })}
       </div>
     </section>
   );
 }
+

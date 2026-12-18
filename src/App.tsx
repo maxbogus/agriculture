@@ -9,8 +9,10 @@ import { economicsReport } from '@/engine/economics';
 import { appendObjection, buildDecision, decisionToMarkdown } from '@/engine/journal';
 import type { DecisionRecord } from '@/engine/journal';
 import type { DirectionEvaluation } from '@/engine/ranking';
-import { discoverDirections, getProfile, prioritizePortfolio } from '@/engine/scenarios';
-import { detectMlTier, loadInBrowserMl } from '@/ml/client';
+import { buildPlan } from '@/engine/plan';
+import type { UserDecision } from '@/engine/plan';
+import { discoverDirections, getProfile, portfolioCommitments, prioritizePortfolio } from '@/engine/scenarios';
+import { detectMlTier, loadInBrowserMl, mlStatusLabel } from '@/ml/client';
 import type { MlAvailability } from '@/ml/client';
 import { classifyObjection } from '@/ml/rules';
 import { listDecisions, loadDecision, saveDecision } from '@/storage/journalStore';
@@ -43,12 +45,14 @@ export default function App() {
   const [ml, setMl] = useState<MlAvailability | null>(null);
   const [decisions, setDecisions] = useState<DecisionRecord[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [planDecisions, setPlanDecisions] = useState<Record<string, UserDecision>>({});
 
   // Профиль компании определяется аккаунтом сотрудника, а не выбором после входа.
   const company: CompanyKey = user?.company ?? 'agrogen';
   const profile = useMemo(() => getProfile(COMPANY_PROFILE_KEY[company]), [company]);
   const portfolioResult = useMemo(() => prioritizePortfolio(profile), [profile]);
   const discoverResult = useMemo(() => discoverDirections(profile), [profile]);
+  const commitments = useMemo(() => portfolioCommitments(portfolioResult), [portfolioResult]);
   const economics = useMemo(
     () => economicsReport(portfolioResult, discoverResult),
     [portfolioResult, discoverResult],
@@ -60,6 +64,11 @@ export default function App() {
   useEffect(() => {
     setMl(detectMlTier());
   }, []);
+
+  // Рычаг решения сбрасывается при смене компании (контур изолирован).
+  useEffect(() => {
+    setPlanDecisions({});
+  }, [profile.name]);
 
   // Журнал решений изолирован по компании (profileName) — данные другого клиента не видны.
   useEffect(() => {
@@ -93,6 +102,11 @@ export default function App() {
       portfolioOrderIds: [] as string[],
     };
   }, [view, portfolioResult, discoverResult, profile]);
+
+  const plan = useMemo(
+    () => buildPlan(candidate.evaluations, profile, planDecisions),
+    [candidate, profile, planDecisions],
+  );
 
   const activeDecision = useMemo(
     () => decisions.find((decision) => decision.id === activeId) ?? null,
@@ -139,6 +153,41 @@ export default function App() {
       void recordAudit('save', 'возражение');
     },
     [decisions, activeId, profile.name, recordAudit],
+  );
+
+  const recordOverride = useCallback(
+    async (key: string) => {
+      const active = decisions.find((decision) => decision.id === activeId) ?? null;
+      if (!active) return;
+      const updated = appendObjection(active, {
+        text: `Переопределение: ${key}`,
+        type: 'переопределение цели',
+        override: 'переопределено пользователем',
+        author: user?.displayName ?? 'руководитель',
+      });
+      await saveDecision(updated);
+      setDecisions(await listDecisions(profile.name));
+      setActiveId(updated.id);
+      void recordAudit('save', `переопределение ${key}`);
+    },
+    [decisions, activeId, user, profile.name, recordAudit],
+  );
+
+  const handleDecide = useCallback(
+    (key: string, decision: UserDecision) => {
+      setPlanDecisions((prev) => {
+        if (prev[key] === decision) {
+          const next = { ...prev };
+          delete next[key];
+          return next;
+        }
+        return { ...prev, [key]: decision };
+      });
+      if (decision === 'override') {
+        void recordOverride(key);
+      }
+    },
+    [recordOverride],
   );
 
   const handleExport = useCallback(() => {
@@ -204,7 +253,15 @@ export default function App() {
             Выйти
           </button>
         </p>
-        <p className="ml">ML: {ml ? `${ml.tier} — ${ml.note}` : 'проверка…'}</p>
+        <p className="ml">Режим: {mlStatusLabel(ml)}</p>
+        {ml && (
+          <details className="ml-details">
+            <summary>Технические детали</summary>
+            <p className="muted">
+              ступень {ml.tier} · {ml.note}
+            </p>
+          </details>
+        )}
         {canLoadMl && (
           <button
             type="button"
@@ -212,7 +269,7 @@ export default function App() {
               void loadInBrowserMl().then(setMl);
             }}
           >
-            Загрузить ML-модель (in-browser)
+            Загрузить ML-модель в браузере
           </button>
         )}
       </header>
@@ -236,8 +293,13 @@ export default function App() {
             )}
             <div className="profile-summary">
               <span>Компания: {user.companyLabel}</span>
+              <span>Регионы профиля: {discoverResult.regions.join(', ')}</span>
               <span>Свободно делянок: {profile.freePlots}</span>
-              <span>Бюджет: {profile.freeCycleBudgetMln} млн ₽</span>
+              <span>Занято в работе: {commitments.inWorkPlots}</span>
+              <span>
+                Бюджет: использовано {commitments.inWorkBudgetMln} из{' '}
+                {profile.freeCycleBudgetMln} млн ₽
+              </span>
               <span>Горизонт: {profile.planningHorizonYears} лет</span>
             </div>
           </nav>
@@ -247,12 +309,12 @@ export default function App() {
           <>
             {effectiveView === 'portfolio' && (
               <RequireSection section={SECTIONS.PORTFOLIO}>
-                <PortfolioView result={portfolioResult} />
+                <PortfolioView result={portfolioResult} plan={plan} onDecide={handleDecide} />
               </RequireSection>
             )}
             {effectiveView === 'discover' && (
               <RequireSection section={SECTIONS.DISCOVER}>
-                <DiscoverView result={discoverResult} />
+                <DiscoverView result={discoverResult} plan={plan} onDecide={handleDecide} />
               </RequireSection>
             )}
           </>

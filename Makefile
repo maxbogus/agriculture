@@ -6,7 +6,7 @@ SHELL := /usr/bin/env bash
 
 YARN ?= yarn
 
-.PHONY: help node-check install dev build preview test type-check data-extract check clean
+.PHONY: help node-check install dev build preview test type-check data-extract check clean ux-snapshot
 
 help: ## список целей
 	@printf "\n agriculture — команды\n\n"
@@ -39,6 +39,10 @@ data-extract: ## data.xlsx → src/data/*.json
 	python3 scripts/extract_case_data.py
 
 check: type-check test build ## type-check + тесты + сборка
+
+ux-snapshot: ## текстовые UX-слепки всех экранов → docs/ux/latest/MERGED.md
+	$(YARN) build
+	python3 scripts/ux-snapshot.py
 
 clean: ## удалить артефакты сборки
 	rm -rf dist coverage node_modules/.vite .vite

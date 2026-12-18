@@ -1,6 +1,6 @@
 /** Сценарии входа: «знаю, чего хочу» (портфель) и «не знаю, какие признаки» (каталог). */
 import { CATALOG, PORTFOLIO, PROFILES } from './data';
-import { capacityCheck } from './core';
+import { capacityCheck, round2 } from './core';
 import { evaluateDirection } from './ranking';
 import type { DirectionEvaluation } from './ranking';
 import { getCatalogTrait, getEffectRow, resolveProfileRegions, resolveTraitId } from './references';
@@ -38,16 +38,35 @@ export function deriveFinal(
 export function finalLabel(finalOutcome: FinalOutcome): string {
   switch (finalOutcome.kind) {
     case 'included':
-      return 'включено в заказ';
+      return 'включено';
     case 'redirected':
       return `переадресовано в ${finalOutcome.regionCode} (${finalOutcome.effect.toFixed(2)})`;
     case 'deferred':
-      return `отложено: вернётся при высвобождении ${finalOutcome.deficit} делянок`;
+      return `Вернуть в очередь, когда свободно ≥${finalOutcome.deficit}; сейчас дефицит ${finalOutcome.deficit}`;
     case 'rejected':
-      return 'отклонено';
+      return 'не включено';
     case 'unrecognized':
       return 'не распознано';
   }
+}
+
+/** Подпись рекомендации: рекомендовано / отложено / отклонено (UX-4). */
+export function recommendationLabel(evaluation: DirectionEvaluation | null): string {
+  if (!evaluation) return 'не распознано';
+  switch (evaluation.status) {
+    case 'recommend':
+      return 'рекомендовано';
+    case 'defer':
+      return 'отложено';
+    case 'exclude':
+      return 'отклонено';
+  }
+}
+
+/** Статус заявки: «заявлен» → «новая» (UX-4). */
+export function orderStatusLabel(orderStatus: string | undefined): string {
+  if (!orderStatus || orderStatus === 'заявлен') return 'новая';
+  return orderStatus;
 }
 
 export interface OrderAnalysis {
@@ -65,6 +84,28 @@ export interface PrioritizeResult {
   recommended: DirectionEvaluation[];
   deferred: DirectionEvaluation[];
   excluded: DirectionEvaluation[];
+}
+
+export interface PortfolioCommitments {
+  inWorkPlots: number;
+  inWorkBudgetMln: number;
+  inWorkOrders: number;
+}
+
+/** Занятые «в работе» делянки и бюджет (для шапки сценария, UX-11). */
+export function portfolioCommitments(result: PrioritizeResult): PortfolioCommitments {
+  let inWorkPlots = 0;
+  let inWorkBudgetMln = 0;
+  let inWorkOrders = 0;
+  for (const item of result.orders) {
+    if (item.order.status !== 'в работе') continue;
+    const trait = item.traitId ? getCatalogTrait(item.traitId) : undefined;
+    if (!trait) continue;
+    inWorkPlots += trait.plotsPerCycle;
+    inWorkBudgetMln += trait.genomicCostMln;
+    inWorkOrders += 1;
+  }
+  return { inWorkPlots, inWorkBudgetMln: round2(inWorkBudgetMln), inWorkOrders };
 }
 
 export function getProfile(nameOrIndex: string | number): ClientProfile {

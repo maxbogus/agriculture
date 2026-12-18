@@ -15,6 +15,16 @@ export interface MlAvailability {
   note: string;
 }
 
+/** Человекочитаемый статус ML-режима для шапки (UX-6). */
+export function mlStatusLabel(ml: MlAvailability | null): string {
+  if (!ml) return 'проверка…';
+  if (ml.available) {
+    const backend = ml.tier === 'T2' ? 'WebGPU' : ml.tier === 'T1' ? 'WASM' : 'правила';
+    return `ML загружена (${backend})`;
+  }
+  return 'базовые правила (T0). ML-модель не загружена';
+}
+
 function deviceSignals(): DeviceSignals {
   const nav = typeof navigator !== 'undefined' ? navigator : undefined;
   const hasWebGpu = !!nav && 'gpu' in nav;

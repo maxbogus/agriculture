@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { appendObjection, buildDecision, snapshotToken } from './journal';
 import type { DirectionEvaluation } from './ranking';
-import { discoverDirections, getProfile, prioritizePortfolio } from './scenarios';
+import { discoverDirections, finalLabel, getProfile, orderStatusLabel, portfolioCommitments, prioritizePortfolio, recommendationLabel } from './scenarios';
 import type { PrioritizeResult } from './scenarios';
 
 const agrohen = getProfile('АгроГен');
@@ -181,5 +181,51 @@ describe('журнал решений (слой 5)', () => {
     expect(updated.objections).toHaveLength(1);
     expect(updated.objections[0]?.text).toBe('Нематода есть на конкретном поле');
     expect(decision.objections).toHaveLength(0);
+  });
+});
+
+describe('UX-7 — горизонт и ниша', () => {
+  const result = discoverDirections(agrohen);
+
+  it('termRisk: T002 (9–13) выходит за горизонт 10 с предупреждением', () => {
+    const t002 = findDirection(result.deferred, 'T002', 'ПВЛ');
+    expect(t002?.termRisk).toBe(true);
+    expect(t002?.horizonYears).toBe(10);
+    expect(t002?.notes.some((n) => n.includes('выходит за горизонт'))).toBe(true);
+  });
+
+  it('занятая ниша понижает ранг: у T011 (ЮГ) фактор niche с отрицательным вкладом', () => {
+    const t011 = findDirection(result.recommended, 'T011', 'ЮГ');
+    const niche = t011?.factors.find((f) => f.key === 'niche');
+    expect(niche?.contribution).toBeLessThan(0);
+    expect(t011?.notes.some((n) => n.includes('возможно замещение'))).toBe(true);
+  });
+});
+
+describe('UX-4 — подписи статуса заявки / рекомендации / решения', () => {
+  it('orderStatusLabel: заявлен→новая, в работе→в работе, undefined→новая', () => {
+    expect(orderStatusLabel('заявлен')).toBe('новая');
+    expect(orderStatusLabel('в работе')).toBe('в работе');
+    expect(orderStatusLabel(undefined)).toBe('новая');
+  });
+
+  it('finalLabel: включено / не включено / возврат с дефицитом', () => {
+    expect(finalLabel({ kind: 'included' })).toBe('включено');
+    expect(finalLabel({ kind: 'rejected' })).toBe('не включено');
+    expect(finalLabel({ kind: 'deferred', deficit: 90 })).toBe(
+      'Вернуть в очередь, когда свободно ≥90; сейчас дефицит 90',
+    );
+  });
+
+  it('recommendationLabel: P03 (отклонён) → отклонено', () => {
+    const p03 = orderItem(prioritizePortfolio(agrohen), 'P03');
+    expect(recommendationLabel(p03.evaluation)).toBe('отклонено');
+  });
+});
+
+describe('UX-11 — commitments шапки сценария', () => {
+  it('АгроГен: «в работе» 1040 делянок и 5.09 млн ₽ (P01+P02+P05)', () => {
+    const c = portfolioCommitments(prioritizePortfolio(agrohen));
+    expect(c).toEqual({ inWorkPlots: 1040, inWorkBudgetMln: 5.09, inWorkOrders: 3 });
   });
 });

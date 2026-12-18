@@ -1,7 +1,15 @@
+import type { PlanDecision, UserDecision } from '@/engine/plan';
+import { planVerdictLabel } from '@/engine/plan';
 import type { DirectionEvaluation } from '@/engine/ranking';
 import type { AlternativeRegion, FinalOutcome } from '@/engine/scenarios';
-import { finalLabel } from '@/engine/scenarios';
+import { finalLabel, orderStatusLabel, recommendationLabel } from '@/engine/scenarios';
 import { DirectionCard } from './DirectionCard';
+
+const LEVER_LABEL: Record<UserDecision, string> = {
+  include: 'Включить',
+  exclude: 'Исключить',
+  override: 'Переопределить',
+};
 
 export interface TraceCardProps {
   orderId?: string;
@@ -15,6 +23,9 @@ export interface TraceCardProps {
   evaluation: DirectionEvaluation | null;
   alternatives: AlternativeRegion[];
   final: FinalOutcome;
+  /** Вердикт аллокации (UX-2). Если задан — «Решение» и рычаг берутся из него. */
+  planDecision?: PlanDecision | undefined;
+  onDecide?: ((decision: UserDecision) => void) | undefined;
 }
 
 /** Карточка-трейс: что запросили → что рекомендовано → с чем идём в итоговый заказ. */
@@ -25,8 +36,12 @@ export function TraceCard({
   evaluation,
   alternatives,
   final,
+  planDecision,
+  onDecide,
 }: TraceCardProps) {
   const alternative = alternatives[0];
+  const decisionText = planDecision ? planVerdictLabel(planDecision) : finalLabel(final);
+  const activeDecision = planDecision?.userDecision;
   return (
     <article className="trace">
       <header className="trace__head">
@@ -34,8 +49,22 @@ export function TraceCard({
         <strong>
           {requested.culture} · {requested.trait} · {requested.regionCode}
         </strong>
-        {orderStatus && <span className="region">{orderStatus}</span>}
       </header>
+
+      <dl className="trace__decision">
+        <div>
+          <dt>Статус заявки</dt>
+          <dd>{orderStatusLabel(orderStatus)}</dd>
+        </div>
+        <div>
+          <dt>Рекомендация</dt>
+          <dd>{recommendationLabel(evaluation)}</dd>
+        </div>
+        <div>
+          <dt>Решение</dt>
+          <dd>{decisionText}</dd>
+        </div>
+      </dl>
 
       <div className="trace__stage">
         <h4>1. Запрошено</h4>
@@ -55,8 +84,23 @@ export function TraceCard({
       </div>
 
       <div className="trace__stage">
-        <h4>3. Итог в заказ</h4>
-        <p className="trace__final">{finalLabel(final)}</p>
+        <h4>3. Решение</h4>
+        <p className="trace__final">{decisionText}</p>
+        {planDecision && onDecide && (
+          <div className="lever" role="group" aria-label="Рычаг решения">
+            {(['include', 'exclude', 'override'] as const).map((choice) => (
+              <button
+                key={choice}
+                type="button"
+                className={`lever__btn${activeDecision === choice ? ' lever__btn--active' : ''}`}
+                aria-pressed={activeDecision === choice}
+                onClick={() => onDecide(choice)}
+              >
+                {LEVER_LABEL[choice]}
+              </button>
+            ))}
+          </div>
+        )}
         {alternative && (
           <p className="note">
             Переадресация: {alternative.regionCode} ({alternative.effect.toFixed(2)}).

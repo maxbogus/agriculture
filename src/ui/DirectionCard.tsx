@@ -1,3 +1,5 @@
+import { yearsRangeLabel } from '@/engine/format';
+import { confidenceLabel, effectScaleLabel, scoreBreakdownLabel, SCORE_FORMULA } from '@/engine/legends';
 import type { DirectionEvaluation } from '@/engine/ranking';
 
 const STATUS_LABEL: Record<DirectionEvaluation['status'], string> = {
@@ -6,7 +8,7 @@ const STATUS_LABEL: Record<DirectionEvaluation['status'], string> = {
   exclude: 'Отклонено',
 };
 
-/** Карточка направления: решение, причина, вклад факторов (прозрачный балл). */
+/** Карточка направления: решение, причина, вклад факторов (итоговый балл). */
 export function DirectionCard({ evaluation }: { evaluation: DirectionEvaluation }) {
   return (
     <article className={`card card--${evaluation.status}`}>
@@ -19,25 +21,29 @@ export function DirectionCard({ evaluation }: { evaluation: DirectionEvaluation 
         <span className={`status status--${evaluation.status}`}>
           {STATUS_LABEL[evaluation.status]}
         </span>
+        {evaluation.termRisk && (
+          <span className="status status--warn">
+            риск: до {evaluation.termMax} при горизонте {evaluation.horizonYears}
+          </span>
+        )}
       </header>
 
       <dl className="metrics">
         <div>
-          <dt>Эффект</dt>
+          <dt>Индекс эффекта</dt>
           <dd>
-            {evaluation.effect === null ? '—' : evaluation.effect.toFixed(2)} (
-            {evaluation.interpretation})
+            {evaluation.effect === null
+              ? evaluation.interpretation
+              : `${effectScaleLabel(evaluation.effect)} — ${evaluation.interpretation}`}
           </dd>
         </div>
         <div>
           <dt>Уверенность</dt>
-          <dd>{evaluation.confidence}</dd>
+          <dd>{confidenceLabel(evaluation.confidence)}</dd>
         </div>
         <div>
           <dt>Срок</dt>
-          <dd>
-            {evaluation.termMin}–{evaluation.termMax} лет
-          </dd>
+          <dd>{yearsRangeLabel(evaluation.termMin, evaluation.termMax)}</dd>
         </div>
         <div>
           <dt>Геномный анализ</dt>
@@ -66,15 +72,18 @@ export function DirectionCard({ evaluation }: { evaluation: DirectionEvaluation 
       ))}
 
       <details>
-        <summary>Вклад факторов (прозрачный балл {evaluation.transparentScore.toFixed(2)})</summary>
+        <summary>Вклад факторов (Итоговый балл {evaluation.transparentScore.toFixed(2)})</summary>
+        <p className="muted">
+          {scoreBreakdownLabel(evaluation.factors)} · формула: {SCORE_FORMULA}
+        </p>
         <table className="factors">
           <thead>
             <tr>
-              <th>Фактор</th>
-              <th>Значение</th>
-              <th>Вес</th>
-              <th>Вклад</th>
-              <th>Примечание</th>
+              <th scope="col">Фактор</th>
+              <th scope="col">Значение</th>
+              <th scope="col">Вес</th>
+              <th scope="col">Вклад</th>
+              <th scope="col">Примечание</th>
             </tr>
           </thead>
           <tbody>

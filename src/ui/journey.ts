@@ -28,7 +28,7 @@ export interface JourneyStep {
 }
 
 export const JOURNEY_STEPS: readonly JourneyStep[] = [
-  { id: 'scenario', label: 'Сценарий', cjm: 'Вход', sections: [] },
+  { id: 'scenario', label: 'Сценарий', cjm: 'Сценарий', sections: [] },
   {
     id: 'prioritize',
     label: 'Приоритизация',

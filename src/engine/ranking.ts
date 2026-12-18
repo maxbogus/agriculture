@@ -1,5 +1,7 @@
 /** Слой 2 — ранжирование: прозрачная формула, вклад каждого фактора раскрыт. */
 import { MARKET } from './data';
+import { yearsLabel } from './format';
+import { demandNote } from './legends';
 import {
   aggregateTrait,
   capacityCheck,
@@ -49,6 +51,8 @@ export interface DirectionEvaluation {
   termMin: number;
   termMax: number;
   cycleYears: number;
+  termRisk: boolean;
+  horizonYears: number;
   genomicCostMln: number;
   cycleCostMln: number;
   plotsPerCycle: number;
@@ -94,7 +98,9 @@ export function evaluateDirection(
   const sign = effectRow ? classifyEffect(effectRow) : 'not-cultivated';
 
   const capacity = capacityCheck(trait.plotsPerCycle, profile.freePlots);
-  const termFits = trait.termMin <= profile.planningHorizonYears;
+  const horizonYears = profile.planningHorizonYears;
+  const termFits = trait.termMin <= horizonYears;
+  const termRisk = trait.termMax > horizonYears;
   const budgetFits = trait.genomicCostMln <= profile.freeCycleBudgetMln;
   const effectPositive = sign === 'positive';
 
@@ -116,7 +122,7 @@ export function evaluateDirection(
   if (status !== 'exclude') {
     if (!termFits) {
       status = 'exclude';
-      reasons.push(`срок ${trait.termMin} лет больше горизонта ${profile.planningHorizonYears}`);
+      reasons.push(`срок ${trait.termMin}–${trait.termMax} > горизонта ${horizonYears}`);
     } else if (!budgetFits) {
       status = 'exclude';
       reasons.push(
@@ -132,6 +138,10 @@ export function evaluateDirection(
     }
   }
 
+  if (termRisk && termFits) {
+    notes.push(`выходит за горизонт на ${yearsLabel(trait.termMax - horizonYears)}`);
+  }
+
   const competitionRows = findCompetition(traitId, regionCode);
   const competition: CompetitionInfo[] = competitionRows.map((row) => ({
     variety: row.variety,
@@ -141,7 +151,7 @@ export function evaluateDirection(
   const occupied = competition.length > 0;
   if (occupied) {
     notes.push(
-      `ниша занята: ${competition
+      `предупреждение: ниша занята; возможно замещение: ${competition
         .map((c) => `${c.variety} (${c.applicant}, ${c.admissionYear})`)
         .join('; ')}`,
     );
@@ -166,7 +176,7 @@ export function evaluateDirection(
       value: market.demandIndex,
       weight: 0.5,
       contribution: round2(market.demandIndex * 0.5),
-      note: `тренд: ${market.demandTrend}`,
+      note: demandNote(market.demandTrend),
     });
   }
   const termSignal = round2(1 / Math.max(1, trait.termMin));
@@ -176,8 +186,18 @@ export function evaluateDirection(
     value: termSignal,
     weight: 0.5,
     contribution: round2(termSignal * 0.5),
-    note: `цикл ${trait.cycleYears} лет`,
+    note: `цикл ${yearsLabel(trait.cycleYears)}`,
   });
+  if (occupied) {
+    factors.push({
+      key: 'niche',
+      label: 'Занятая ниша (понижение)',
+      value: 1,
+      weight: 0.2,
+      contribution: -0.2,
+      note: 'предупреждение: возможно замещение',
+    });
+  }
   const transparentScore = round2(factors.reduce((sum, f) => sum + f.contribution, 0));
 
   return {
@@ -194,6 +214,8 @@ export function evaluateDirection(
     termMin: trait.termMin,
     termMax: trait.termMax,
     cycleYears: trait.cycleYears,
+    termRisk,
+    horizonYears,
     genomicCostMln: trait.genomicCostMln,
     cycleCostMln: cycleCostMln(trait),
     plotsPerCycle: trait.plotsPerCycle,
