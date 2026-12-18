@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { appendObjection, buildDecision, snapshotToken } from './journal';
+import { demandNote } from './legends';
 import type { DirectionEvaluation } from './ranking';
 import { discoverDirections, finalLabel, getProfile, orderStatusLabel, portfolioCommitments, prioritizePortfolio, recommendationLabel } from './scenarios';
 import type { PrioritizeResult } from './scenarios';
@@ -48,7 +49,14 @@ describe('АгроГен-Поволжье — портфель (reqs.md §2, §9
     expect(p04.evaluation?.effect).toBe(-0.11);
     expect(p04.evaluation?.status).toBe('exclude');
     expect(p04.alternatives).toEqual([
-      { regionCode: 'ЮГ', effect: 0.32, interpretation: 'прибавка' },
+      {
+        regionCode: 'ЮГ',
+        effect: 0.32,
+        interpretation: 'прибавка',
+        available: true,
+        reasons: [],
+        occupied: false,
+      },
     ]);
   });
 
@@ -227,5 +235,30 @@ describe('UX-11 — commitments шапки сценария', () => {
   it('АгроГен: «в работе» 1040 делянок и 5.09 млн ₽ (P01+P02+P05)', () => {
     const c = portfolioCommitments(prioritizePortfolio(agrohen));
     expect(c).toEqual({ inWorkPlots: 1040, inWorkBudgetMln: 5.09, inWorkOrders: 3 });
+  });
+});
+
+
+describe('UX-22 — полный предикат переадресации и тренд', () => {
+  it('P04→ЮГ доступна: эффект>0, срок, делянки, бюджет, ниша свободна', () => {
+    const p04 = orderItem(prioritizePortfolio(agrohen), 'P04');
+    expect(p04.alternatives[0]?.available).toBe(true);
+    expect(p04.alternatives[0]?.reasons).toEqual([]);
+    expect(p04.final.kind).toBe('redirected');
+  });
+
+  it('P05→ЗСБ(0.42) в Сибири недоступна: срок вне горизонта и ниша занята', () => {
+    const p05 = orderItem(prioritizePortfolio(sibir), 'P05');
+    const alt = p05.alternatives.find((item) => item.regionCode === 'ЗСБ');
+    expect(alt).toBeDefined();
+    expect(alt?.effect).toBe(0.42);
+    expect(alt?.available).toBe(false);
+    expect(alt?.reasons.some((reason) => reason.includes('горизонта 6'))).toBe(true);
+    expect(alt?.occupied).toBe(true);
+    expect(p05.final.kind).toBe('rejected');
+  });
+
+  it('тренд спроса — справочно, в балл не входит', () => {
+    expect(demandNote('растёт')).toContain('справочно, в балл не входит');
   });
 });

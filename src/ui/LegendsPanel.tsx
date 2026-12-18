@@ -6,6 +6,7 @@ import {
   CONFIDENCE_RULES,
   DEMAND_META,
   EFFECT_SCALE,
+  NICHE_RULE,
   SCORE_EXAMPLE,
   SCORE_FORMULA,
   STATUS_GATE_ORDER,
@@ -41,7 +42,11 @@ export function LegendsPanel() {
 
         <p>
           <strong>Спрос.</strong> Индекс {DEMAND_META.scale}; источник — {DEMAND_META.source}; период
-          — {DEMAND_META.period}.
+          — {DEMAND_META.period}. Тренд — {DEMAND_META.trendNote}.
+        </p>
+
+        <p>
+          <strong>Ниша.</strong> {NICHE_RULE}
         </p>
 
         <p>

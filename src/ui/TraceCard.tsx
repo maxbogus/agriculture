@@ -3,6 +3,7 @@ import { planVerdictLabel } from '@/engine/plan';
 import type { DirectionEvaluation } from '@/engine/ranking';
 import type { AlternativeRegion, FinalOutcome } from '@/engine/scenarios';
 import { finalLabel, orderStatusLabel, recommendationLabel } from '@/engine/scenarios';
+import { redirectLabel } from '@/engine/reason';
 import { DirectionCard } from './DirectionCard';
 
 const LEVER_LABEL: Record<UserDecision, string> = {
@@ -39,8 +40,14 @@ export function TraceCard({
   planDecision,
   onDecide,
 }: TraceCardProps) {
-  const alternative = alternatives[0];
-  const decisionText = planDecision ? planVerdictLabel(planDecision) : finalLabel(final);
+  const availableAlternative = alternatives.find((item) => item.available);
+  const alternative = availableAlternative ?? alternatives[0];
+  const decisionText = planDecision
+    ? planVerdictLabel(planDecision)
+    : final.kind === 'redirected'
+      ? 'переадресовано'
+      : finalLabel(final);
+  const redirectText = evaluation && alternative ? redirectLabel(evaluation, alternative) : null;
   const activeDecision = planDecision?.userDecision;
   return (
     <article className="trace">
@@ -77,7 +84,7 @@ export function TraceCard({
       <div className="trace__stage">
         <h4>2. Рекомендация</h4>
         {evaluation ? (
-          <DirectionCard evaluation={evaluation} />
+          <DirectionCard evaluation={evaluation} alternative={availableAlternative} />
         ) : (
           <p className="muted">Направление не распознано в каталоге.</p>
         )}
@@ -85,7 +92,6 @@ export function TraceCard({
 
       <div className="trace__stage">
         <h4>3. Решение</h4>
-        <p className="trace__final">{decisionText}</p>
         {planDecision && onDecide && (
           <div className="lever" role="group" aria-label="Рычаг решения">
             {(['include', 'exclude', 'override'] as const).map((choice) => (
@@ -101,10 +107,8 @@ export function TraceCard({
             ))}
           </div>
         )}
-        {alternative && (
-          <p className="note">
-            Переадресация: {alternative.regionCode} ({alternative.effect.toFixed(2)}).
-          </p>
+        {redirectText && alternative && (
+          <p className={alternative.available ? 'note' : 'reasons'}>{redirectText}</p>
         )}
       </div>
     </article>

@@ -1,41 +1,47 @@
 import { describe, expect, it } from 'vitest';
 import type { UserRole } from '@/auth/schema';
-import { JOURNEY_STEPS, visibleSteps } from './journey';
+import { APP_TABS, JOURNEY_STEPS, visibleSteps, visibleTabs } from './journey';
+import type { ScenarioBranch } from './journey';
 
-const idsOf = (role: UserRole | null): string[] => visibleSteps(role).map((step) => step.id);
+const stepIds = (role: UserRole | null, branch?: ScenarioBranch): string[] =>
+  visibleSteps(role, branch).map((step) => step.id);
+const tabIds = (role: UserRole | null): string[] => visibleTabs(role).map((tab) => tab.id);
 
-describe('CJM journey steps', () => {
-  it('всего 6 шагов в фиксированном порядке', () => {
+describe('UX-26 — вкладки и плоские шаги CJM', () => {
+  it('верхние вкладки: CJM, Журнал, Доступы', () => {
+    expect(APP_TABS.map((tab) => tab.id)).toEqual(['cjm', 'journal', 'access']);
+  });
+
+  it('шаги CJM: намерение (вход Подбора), приоритизация, обоснование, данные', () => {
     expect(JOURNEY_STEPS.map((step) => step.id)).toEqual([
-      'scenario',
+      'intent',
       'prioritize',
       'justify',
-      'intent',
-      'decision',
       'data',
     ]);
   });
 
-  it('director видит все шаги', () => {
-    expect(idsOf('director')).toEqual([
-      'scenario',
-      'prioritize',
-      'justify',
-      'intent',
-      'decision',
-      'data',
-    ]);
+  it('director: в Подборе намерение первым, в Портфеле его нет', () => {
+    expect(stepIds('director', 'discover')).toEqual(['intent', 'prioritize', 'justify', 'data']);
+    expect(stepIds('director', 'portfolio')).toEqual(['prioritize', 'justify', 'data']);
   });
 
-  it('breeder не видит шаг «Решение и журнал»', () => {
-    expect(idsOf('breeder')).toEqual(['scenario', 'prioritize', 'justify', 'intent', 'data']);
+  it('breeder видит намерение и приоритизацию, но не Журнал', () => {
+    expect(stepIds('breeder', 'discover')).toEqual(['intent', 'prioritize', 'justify', 'data']);
+    expect(tabIds('breeder')).toEqual(['cjm', 'access']);
   });
 
-  it('platform-manager видит только Сценарий, Обоснование и Данные', () => {
-    expect(idsOf('platform-manager')).toEqual(['scenario', 'justify', 'data']);
+  it('platform-manager: только Обоснование и Данные; вкладки CJM и Доступы', () => {
+    expect(stepIds('platform-manager')).toEqual(['justify', 'data']);
+    expect(tabIds('platform-manager')).toEqual(['cjm', 'access']);
   });
 
-  it('без роли доступен только шаг «Сценарий»', () => {
-    expect(idsOf(null)).toEqual(['scenario']);
+  it('director видит все вкладки (включая Журнал)', () => {
+    expect(tabIds('director')).toEqual(['cjm', 'journal', 'access']);
+  });
+
+  it('без роли — только вкладка CJM, шагов нет', () => {
+    expect(tabIds(null)).toEqual(['cjm']);
+    expect(stepIds(null)).toEqual([]);
   });
 });

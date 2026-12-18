@@ -86,7 +86,7 @@ export function economicsReport(
       });
     }
 
-    const alternative = item.alternatives[0];
+    const alternative = item.alternatives.find((item) => item.available);
     if (alternative && evaluation.effect !== null) {
       transfers.push({
         orderId: item.order.orderId,

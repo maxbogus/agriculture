@@ -17,6 +17,7 @@ import type { MlAvailability } from '@/ml/client';
 import { classifyObjection } from '@/ml/rules';
 import { listDecisions, loadDecision, saveDecision } from '@/storage/journalStore';
 import { AccessMatrixPanel } from '@/ui/AccessMatrixPanel';
+import { AssistantChat } from '@/ui/AssistantChat';
 import { AssistantPanel } from '@/ui/AssistantPanel';
 import { AuditLogPanel } from '@/ui/AuditLogPanel';
 import { AuthPanel } from '@/ui/AuthPanel';
@@ -28,8 +29,8 @@ import { JournalPanel } from '@/ui/JournalPanel';
 import { JourneyStepper } from '@/ui/JourneyStepper';
 import { PortfolioView } from '@/ui/PortfolioView';
 import { RequireSection } from '@/ui/RequireSection';
-import { visibleSteps } from '@/ui/journey';
-import type { JourneyStepId } from '@/ui/journey';
+import { visibleSteps, visibleTabs } from '@/ui/journey';
+import type { AppTabId, JourneyStepId } from '@/ui/journey';
 
 /** Компания → ключ профиля в справочнике (getProfile ищет по названию). */
 const COMPANY_PROFILE_KEY: Record<CompanyKey, string> = {
@@ -40,8 +41,10 @@ type ViewKey = 'portfolio' | 'discover';
 
 export default function App() {
   const { user, role, signOut, recordAudit } = useAuth();
+  const [tab, setTab] = useState<AppTabId>('cjm');
   const [view, setView] = useState<ViewKey>('portfolio');
-  const [stepId, setStepId] = useState<JourneyStepId>('scenario');
+  const [stepId, setStepId] = useState<JourneyStepId>('prioritize');
+  const [assistantOpen, setAssistantOpen] = useState(false);
   const [ml, setMl] = useState<MlAvailability | null>(null);
   const [decisions, setDecisions] = useState<DecisionRecord[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -59,7 +62,6 @@ export default function App() {
   );
   const dependencies = useMemo(() => transparentDependencies(), []);
   const defects = useMemo(() => collectDataDefects(), []);
-  const journeySteps = useMemo(() => visibleSteps(role), [role]);
 
   useEffect(() => {
     setMl(detectMlTier());
@@ -235,9 +237,14 @@ export default function App() {
           ? 'portfolio'
           : null;
   const canLoadMl = role !== null && canAccess(role, SECTIONS.ML_LOAD);
+  const canAssistant = role !== null && canAccess(role, SECTIONS.ASSISTANT);
+
+  const tabs = visibleTabs(role);
+  const effectiveTab: AppTabId = tabs.some((item) => item.id === tab) ? tab : 'cjm';
+  const journeySteps = visibleSteps(role, effectiveView ?? undefined);
   const activeStepId: JourneyStepId = journeySteps.some((step) => step.id === stepId)
     ? stepId
-    : (journeySteps[0]?.id ?? 'scenario');
+    : (journeySteps[0]?.id ?? 'prioritize');
 
   return (
     <div className="app">
@@ -253,6 +260,11 @@ export default function App() {
             Выйти
           </button>
         </p>
+        {canAssistant && (
+          <button type="button" onClick={() => setAssistantOpen((open) => !open)}>
+            Ассистент
+          </button>
+        )}
         <p className="ml">Режим: {mlStatusLabel(ml)}</p>
         {ml && (
           <details className="ml-details">
@@ -274,22 +286,60 @@ export default function App() {
         )}
       </header>
 
-      <JourneyStepper steps={journeySteps} currentId={activeStepId} onSelect={setStepId} />
+      <nav className="tabs" aria-label="Разделы">
+        {tabs.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={'tab' + (item.id === effectiveTab ? ' tab--active' : '')}
+            aria-current={item.id === effectiveTab ? 'page' : undefined}
+            onClick={() => setTab(item.id)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </nav>
 
-      <div className="step" key={activeStepId}>
-        {activeStepId === 'scenario' && (
+      {assistantOpen && canAssistant && (
+        <div className="assistant-overlay" role="dialog" aria-label="Ассистент">
+          <div className="assistant-overlay__bar">
+            <strong>Ассистент</strong>
+            <button type="button" onClick={() => setAssistantOpen(false)}>
+              Закрыть
+            </button>
+          </div>
+          <AssistantChat
+            context={{ decision: activeDecision, regions: discoverResult.regions }}
+          />
+        </div>
+      )}
+
+      {effectiveTab === 'cjm' && (
+        <>
           <nav className="controls">
             {(canPortfolio || canDiscover) && (
-              <label>
-                Сценарий
-                <select
-                  value={effectiveView ?? view}
-                  onChange={(event) => setView(event.target.value as ViewKey)}
-                >
-                  {canPortfolio && <option value="portfolio">Портфель</option>}
-                  {canDiscover && <option value="discover">Подбор</option>}
-                </select>
-              </label>
+              <div className="scenario-tabs" role="group" aria-label="Сценарий">
+                {canPortfolio && (
+                  <button
+                    type="button"
+                    className={'tab' + (effectiveView === 'portfolio' ? ' tab--active' : '')}
+                    aria-pressed={effectiveView === 'portfolio'}
+                    onClick={() => setView('portfolio')}
+                  >
+                    Портфель
+                  </button>
+                )}
+                {canDiscover && (
+                  <button
+                    type="button"
+                    className={'tab' + (effectiveView === 'discover' ? ' tab--active' : '')}
+                    aria-pressed={effectiveView === 'discover'}
+                    onClick={() => setView('discover')}
+                  >
+                    Подбор
+                  </button>
+                )}
+              </div>
             )}
             <div className="profile-summary">
               <span>Компания: {user.companyLabel}</span>
@@ -303,67 +353,74 @@ export default function App() {
               <span>Горизонт: {profile.planningHorizonYears} лет</span>
             </div>
           </nav>
-        )}
 
-        {activeStepId === 'prioritize' && (
-          <>
-            {effectiveView === 'portfolio' && (
-              <RequireSection section={SECTIONS.PORTFOLIO}>
-                <PortfolioView result={portfolioResult} plan={plan} onDecide={handleDecide} />
+          <JourneyStepper steps={journeySteps} currentId={activeStepId} onSelect={setStepId} />
+
+          <div className="step" key={activeStepId}>
+            {activeStepId === 'intent' && (
+              <RequireSection section={SECTIONS.ASSISTANT}>
+                <AssistantPanel profile={profile} />
               </RequireSection>
             )}
-            {effectiveView === 'discover' && (
-              <RequireSection section={SECTIONS.DISCOVER}>
-                <DiscoverView result={discoverResult} plan={plan} onDecide={handleDecide} />
+
+            {activeStepId === 'prioritize' && (
+              <>
+                {effectiveView === 'portfolio' && (
+                  <RequireSection section={SECTIONS.PORTFOLIO}>
+                    <PortfolioView result={portfolioResult} plan={plan} onDecide={handleDecide} />
+                  </RequireSection>
+                )}
+                {effectiveView === 'discover' && (
+                  <RequireSection section={SECTIONS.DISCOVER}>
+                    <DiscoverView result={discoverResult} plan={plan} onDecide={handleDecide} />
+                  </RequireSection>
+                )}
+              </>
+            )}
+
+            {activeStepId === 'justify' && (
+              <>
+                <RequireSection section={SECTIONS.DEPENDENCIES}>
+                  <DependenciesPanel dependencies={dependencies} />
+                </RequireSection>
+                <RequireSection section={SECTIONS.ECONOMICS}>
+                  <EconomicsPanel report={economics} />
+                </RequireSection>
+              </>
+            )}
+
+            {activeStepId === 'data' && (
+              <RequireSection section={SECTIONS.DEFECTS}>
+                <DataDefectsPanel defects={defects} />
               </RequireSection>
             )}
-          </>
-        )}
+          </div>
+        </>
+      )}
 
-        {activeStepId === 'justify' && (
-          <>
-            <RequireSection section={SECTIONS.DEPENDENCIES}>
-              <DependenciesPanel dependencies={dependencies} />
-            </RequireSection>
-            <RequireSection section={SECTIONS.ECONOMICS}>
-              <EconomicsPanel report={economics} />
-            </RequireSection>
-          </>
-        )}
+      {effectiveTab === 'journal' && (
+        <RequireSection section={SECTIONS.JOURNAL_SAVE}>
+          <JournalPanel
+            decisions={decisions}
+            activeDecision={activeDecision}
+            onAddObjection={(text) => void handleAddObjection(text)}
+            onSelect={setActiveId}
+            onExport={handleExport}
+            onExportMarkdown={handleExportMarkdown}
+          />
+        </RequireSection>
+      )}
 
-        {activeStepId === 'intent' && (
-          <RequireSection section={SECTIONS.ASSISTANT}>
-            <AssistantPanel />
+      {effectiveTab === 'access' && (
+        <>
+          <RequireSection section={SECTIONS.ACCESS}>
+            <AccessMatrixPanel />
           </RequireSection>
-        )}
-
-        {activeStepId === 'decision' && (
-          <RequireSection section={SECTIONS.JOURNAL_SAVE}>
-            <JournalPanel
-              decisions={decisions}
-              activeDecision={activeDecision}
-              onAddObjection={(text) => void handleAddObjection(text)}
-              onSelect={setActiveId}
-              onExport={handleExport}
-              onExportMarkdown={handleExportMarkdown}
-            />
+          <RequireSection section={SECTIONS.AUDIT}>
+            <AuditLogPanel />
           </RequireSection>
-        )}
-
-        {activeStepId === 'data' && (
-          <>
-            <RequireSection section={SECTIONS.DEFECTS}>
-              <DataDefectsPanel defects={defects} />
-            </RequireSection>
-            <RequireSection section={SECTIONS.ACCESS}>
-              <AccessMatrixPanel />
-            </RequireSection>
-            <RequireSection section={SECTIONS.AUDIT}>
-              <AuditLogPanel />
-            </RequireSection>
-          </>
-        )}
-      </div>
+        </>
+      )}
     </div>
   );
 }

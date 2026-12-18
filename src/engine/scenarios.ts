@@ -10,6 +10,12 @@ export interface AlternativeRegion {
   regionCode: string;
   effect: number;
   interpretation: string;
+  /** Доступна ли переадресация: цель проходит полный предикат (UX-22). */
+  available: boolean;
+  /** Причины недоступности (пусто, если `available`). */
+  reasons: string[];
+  /** Ниша занята — блок переадресации. */
+  occupied: boolean;
 }
 
 export type FinalOutcome =
@@ -29,7 +35,7 @@ export function deriveFinal(
   if (evaluation.status === 'defer') {
     return { kind: 'deferred', deficit: evaluation.capacity.deficit };
   }
-  const alt = alternatives[0];
+  const alt = alternatives.find((item) => item.available);
   if (alt) return { kind: 'redirected', regionCode: alt.regionCode, effect: alt.effect };
   return { kind: 'rejected' };
 }
@@ -120,20 +126,57 @@ export function getProfile(nameOrIndex: string | number): ClientProfile {
   return found;
 }
 
+/**
+ * Цели переадресации валидируются полным предикатом (UX-22): положительный
+ * эффект, срок в горизонте, делянки, бюджет и свободная ниша. Не прошедшая
+ * предикат цель остаётся в списке с `available: false` и причинами.
+ */
 function alternativesFor(
   traitId: string,
   targetRegion: string,
+  profile: ClientProfile,
   profileRegions: string[],
 ): AlternativeRegion[] {
   const out: AlternativeRegion[] = [];
   for (const regionCode of profileRegions) {
     if (regionCode === targetRegion) continue;
     const row = getEffectRow(traitId, regionCode);
-    if (row && row.interpretation === 'прибавка' && row.effect !== null) {
-      out.push({ regionCode, effect: row.effect, interpretation: row.interpretation });
+    if (!row || row.interpretation !== 'прибавка' || row.effect === null) continue;
+    const evaluation = evaluateDirection(traitId, regionCode, profile, { enforceCapacity: false });
+    if (!evaluation) continue;
+    const reasons: string[] = [];
+    if (!evaluation.gates.termFits) {
+      reasons.push(
+        `срок ${evaluation.termMin}–${evaluation.termMax} > горизонта ${evaluation.horizonYears}`,
+      );
     }
+    if (!evaluation.gates.plotsFit) {
+      reasons.push(
+        `дефицит ${evaluation.capacity.deficit} делянок (нужно ${evaluation.capacity.required}, свободно ${evaluation.capacity.free})`,
+      );
+    }
+    if (!evaluation.gates.budgetFits) {
+      reasons.push(
+        `геномный анализ ${evaluation.genomicCostMln} млн > свободный бюджет ${profile.freeCycleBudgetMln} млн`,
+      );
+    }
+    if (evaluation.occupied) {
+      reasons.push(
+        `ниша занята: ${evaluation.competition
+          .map((item) => `${item.variety} (${item.applicant}, ${item.admissionYear})`)
+          .join('; ')}`,
+      );
+    }
+    out.push({
+      regionCode,
+      effect: row.effect,
+      interpretation: row.interpretation,
+      available: reasons.length === 0,
+      reasons,
+      occupied: evaluation.occupied,
+    });
   }
-  return out;
+  return out.sort((a, b) => Number(b.available) - Number(a.available) || b.effect - a.effect);
 }
 
 /** Сценарий «знаю, чего хочу»: приоритизация заявленного портфеля. */
@@ -151,7 +194,7 @@ export function prioritizePortfolio(
       : null;
     const alternatives =
       traitId && evaluation && evaluation.status !== 'recommend'
-        ? alternativesFor(traitId, order.targetRegionCode, profileRegions)
+        ? alternativesFor(traitId, order.targetRegionCode, profile, profileRegions)
         : [];
     return { order, traitId, evaluation, alternatives, final: deriveFinal(evaluation, alternatives) };
   });

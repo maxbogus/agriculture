@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { respond } from '@/ml/assistant';
 import type { AssistantContext } from '@/ml/assistant';
+import type { IntentionMatch } from '@/ml/rules';
 
 interface ChatLine {
   role: 'user' | 'bot';
@@ -11,13 +12,15 @@ interface AssistantChatProps {
   context?: AssistantContext;
   title?: string;
   intro?: string;
+  /** Колбэк при распознанном намерении (trait × регион) — для карточки направления. */
+  onMatch?: (match: IntentionMatch) => void;
 }
 
 const DEFAULT_INTRO =
   'Здравствуйте! Опишите намерение словами — например: «пшеница пораньше на Юге». Напишите «что умеешь?» для подсказки.';
 
 /** Чат-эмуляция: детерминированный диалог поверх T0-правил (без сети и LLM). */
-export function AssistantChat({ context = {}, title, intro = DEFAULT_INTRO }: AssistantChatProps) {
+export function AssistantChat({ context = {}, title, intro = DEFAULT_INTRO, onMatch }: AssistantChatProps) {
   const [messages, setMessages] = useState<ChatLine[]>([{ role: 'bot', text: intro }]);
   const [input, setInput] = useState('');
   const [suggestions, setSuggestions] = useState<string[]>([]);
@@ -26,6 +29,7 @@ export function AssistantChat({ context = {}, title, intro = DEFAULT_INTRO }: As
     const text = raw.trim();
     if (text.length === 0) return;
     const reply = respond(text, context);
+    if (onMatch && reply.match) onMatch(reply.match);
     setMessages((prev) => [...prev, { role: 'user', text }, { role: 'bot', text: reply.text }]);
     setSuggestions(reply.suggestions);
     setInput('');

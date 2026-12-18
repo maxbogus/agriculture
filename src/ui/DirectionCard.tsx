@@ -1,6 +1,8 @@
 import { yearsRangeLabel } from '@/engine/format';
 import { confidenceLabel, effectScaleLabel, scoreBreakdownLabel, SCORE_FORMULA } from '@/engine/legends';
 import type { DirectionEvaluation } from '@/engine/ranking';
+import { decisionReason } from '@/engine/reason';
+import type { ReasonAlternative } from '@/engine/reason';
 
 const STATUS_LABEL: Record<DirectionEvaluation['status'], string> = {
   recommend: 'Рекомендовано',
@@ -9,7 +11,13 @@ const STATUS_LABEL: Record<DirectionEvaluation['status'], string> = {
 };
 
 /** Карточка направления: решение, причина, вклад факторов (итоговый балл). */
-export function DirectionCard({ evaluation }: { evaluation: DirectionEvaluation }) {
+export function DirectionCard({
+  evaluation,
+  alternative,
+}: {
+  evaluation: DirectionEvaluation;
+  alternative?: ReasonAlternative | undefined;
+}) {
   return (
     <article className={`card card--${evaluation.status}`}>
       <header className="card__head">
@@ -27,6 +35,10 @@ export function DirectionCard({ evaluation }: { evaluation: DirectionEvaluation 
           </span>
         )}
       </header>
+
+      <p className={`why why--${evaluation.status}`}>
+        <strong>Почему такое решение.</strong> {decisionReason(evaluation, alternative)}
+      </p>
 
       <dl className="metrics">
         <div>

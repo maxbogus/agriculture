@@ -43,6 +43,7 @@ export const DEMAND_META = {
   source: 'лист 06 «Рынок и спрос»',
   period: 'тренд за 3 года',
   scale: '0–1',
+  trendNote: 'справочно, в балл не входит',
 } as const;
 
 /** Формула итогового балла (веса факторов; занятая ниша — штраф −0.2). */
@@ -56,6 +57,10 @@ export const STATUS_GATE_ORDER = [
   'Σ бюджет ≤ свободно',
   'ранг по итоговому баллу',
 ] as const;
+
+/** Правило занятой ниши: понижение в балле и блок для переадресации. */
+export const NICHE_RULE =
+  'занятая ниша: понижение балла на 0.2; цель переадресации в занятую нишу недоступна (блок).';
 
 /** Пример «статус не равен порогу балла» (T004×ЦЧР и T023×ПВЛ). */
 export const SCORE_EXAMPLE = {
@@ -98,5 +103,5 @@ export function scoreBreakdownLabel(factors: readonly { contribution: number }[]
 
 /** Примечание спроса: источник, период и тренд. */
 export function demandNote(trend: string): string {
-  return `${DEMAND_META.source}, ${DEMAND_META.period}: ${trend}`;
+  return `${DEMAND_META.source}, ${DEMAND_META.period} (${DEMAND_META.trendNote}): ${trend}`;
 }

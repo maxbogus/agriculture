@@ -109,9 +109,13 @@ async def click_step(page: Any, label: str) -> None:
 
 
 async def set_view(page: Any, view_label: str) -> None:
-    select = page.locator("nav.controls select").first
-    await select.select_option(label=view_label)
+    await page.locator(".scenario-tabs").get_by_role("button", name=view_label).click()
     await page.wait_for_timeout(150)
+
+
+async def click_tab(page: Any, label: str) -> None:
+    await page.locator("nav.tabs").get_by_role("button", name=label).first.click()
+    await page.wait_for_timeout(250)
 
 
 async def capture_screen(page: Any, meta: dict[str, Any]) -> dict[str, Any]:
@@ -138,7 +142,6 @@ async def capture_account(page: Any, account: dict[str, Any], cfg: dict[str, Any
         views = step.get("views") or [None]
         for view in views:
             if view is not None:
-                await click_step(page, steps_by_id["scenario"]["label"])
                 await set_view(page, view)
             await click_step(page, step["label"])
             meta = {
@@ -150,6 +153,20 @@ async def capture_account(page: Any, account: dict[str, Any], cfg: dict[str, Any
                 "user_story": step["user_story"],
             }
             results.append(await capture_screen(page, meta))
+
+    tabs_by_id = {t["id"]: t for t in cfg.get("tabs", [])}
+    for tab_id in cfg.get("role_tabs", {}).get(account["role"], []):
+        tab = tabs_by_id[tab_id]
+        await click_tab(page, tab["label"])
+        meta = {
+            "account": account,
+            "step": tab_id,
+            "step_label": tab["label"],
+            "view": None,
+            "cjm": tab["cjm"],
+            "user_story": tab["user_story"],
+        }
+        results.append(await capture_screen(page, meta))
     return results
 
 

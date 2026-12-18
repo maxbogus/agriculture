@@ -464,13 +464,6 @@ button.active {
   margin: 0;
 }
 
-.trace__final {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--accent);
-  margin: 4px 0;
-}
-
 .chat__log {
   list-style: none;
   padding: 0;
@@ -591,4 +584,94 @@ caption.sr-only {
   font-size: 13px;
   margin: 4px 0 6px;
   padding-left: 18px;
+}
+
+/* Блок «Почему такое решение» (UX-8). */
+.why {
+  border-left: 3px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 8px 0;
+  font-size: 13px;
+  background: #eef1f4;
+}
+
+.why--recommend {
+  border-left-color: var(--accent);
+  background: #e5f4ec;
+}
+
+.why--defer {
+  border-left-color: var(--defer);
+  background: #fbf3df;
+}
+
+.why--exclude {
+  border-left-color: var(--warn);
+  background: #fbe9e4;
+}
+
+/* Верхние вкладки разделов (UX-26). */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  background: #eef1f4;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tab--active {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.scenario-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+/* Плоская навигация шагов CJM (без мастера). */
+.stepper--flat .stepper__list {
+  margin-bottom: 0;
+}
+
+/* Глобальный ассистент: оверлей (UX-26). */
+.assistant-overlay {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  padding: 12px;
+}
+
+.assistant-overlay__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+/* Результат намерения: карточка направления. */
+.intent-result h4 {
+  margin: 16px 0 6px;
+  font-size: 13px;
+  color: var(--muted);
 }
