@@ -62,11 +62,14 @@ src/storage/                          IndexedDB-журнал
 src/ui/                               интерфейс личного кабинета
 ```
 
-## Публикация (GitLab Pages)
+## Публикация (GitHub Pages)
 
-Репозиторий на GitLab, деплой — job `pages` в `.gitlab-ci.yml` по пушу в `main`:
-`VITE_BASE_PATH=/agriculture/ yarn build` → `dist/` → `public/` (артефакт Pages).
-Сайт: `https://maxbogus.gitlab.io/agriculture/`.
+Деплой — `.github/workflows/deploy.yml` по пушу в `main`:
+`VITE_BASE_PATH=/agriculture/ yarn build` → `dist/` → GitHub Pages (project-site).
+Сайт: `https://maxbogus.github.io/agriculture/`.
+
+Репозиторий-источник — GitLab (`origin`, там SAST/Secret-Detection в `.gitlab-ci.yml`);
+GitHub (`github`) — публичный mirror для Pages.
 
 ## Что вне MVP (нужен пилот)
 
