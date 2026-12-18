@@ -1,7 +1,14 @@
 import type { DiscoverResult } from '@/engine/scenarios';
-import { DirectionCard } from './DirectionCard';
+import { deriveFinal } from '@/engine/scenarios';
+import { TraceCard } from './TraceCard';
 
+/** Сценарий «не знаю, какие признаки»: карточка-трейс на направление каталога. */
 export function DiscoverView({ result }: { result: DiscoverResult }) {
+  const ordered = [...result.candidates].sort((a, b) => {
+    if (a.status !== b.status) return a.status === 'recommend' ? -1 : 1;
+    return b.transparentScore - a.transparentScore;
+  });
+
   return (
     <section className="view">
       <h2>Сценарий «не знаю, какие признаки» — подбор по каталогу</h2>
@@ -14,22 +21,23 @@ export function DiscoverView({ result }: { result: DiscoverResult }) {
         </p>
       )}
 
-      {result.recommended.length > 0 && (
-        <div className="group">
-          <h3>Рекомендовано ({result.recommended.length})</h3>
-          {result.recommended.map((item) => (
-            <DirectionCard key={`${item.traitId}:${item.regionCode}`} evaluation={item} />
-          ))}
-        </div>
-      )}
-      {result.deferred.length > 0 && (
-        <div className="group">
-          <h3>Отложено — дефицит мощностей ({result.deferred.length})</h3>
-          {result.deferred.map((item) => (
-            <DirectionCard key={`${item.traitId}:${item.regionCode}`} evaluation={item} />
-          ))}
-        </div>
-      )}
+      <div className="group">
+        <h3>Карточки направлений ({ordered.length})</h3>
+        {ordered.map((item) => (
+          <TraceCard
+            key={`${item.traitId}:${item.regionCode}`}
+            requested={{
+              culture: item.culture,
+              trait: item.trait,
+              regionCode: item.regionCode,
+              plotsPerCycle: item.plotsPerCycle,
+            }}
+            evaluation={item}
+            alternatives={[]}
+            final={deriveFinal(item, [])}
+          />
+        ))}
+      </div>
     </section>
   );
 }

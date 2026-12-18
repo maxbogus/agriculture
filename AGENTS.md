@@ -33,7 +33,7 @@ src/engine/   слои 0–3 + журнал (детерминированный 
 src/ml/       слой 4: T0-правила (rules.ts), лестница (ladder.ts), client.ts
 src/storage/  журнал и сессия/аудит в IndexedDB (journalStore, authStore)
 src/auth/     RBAC: роли, демо-аккаунты, матрица разрешений, аудит, AuthContext, схемы (zod)
-src/ui/       личный кабинет (React), вход по ролям и гард секций
+src/ui/       личный кабинет (React): вход по ролям, гард секций, CJM-stepper (journey.ts, JourneyStepper)
 src/data/     производные JSON из data.xlsx (коммитятся)
 scripts/extract_case_data.py   data.xlsx → src/data/*.json
 models.manifest.json           описание ML-пака (веса в git не хранятся)

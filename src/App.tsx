@@ -12,7 +12,7 @@ import { discoverDirections, getProfile, prioritizePortfolio } from '@/engine/sc
 import { detectMlTier, loadInBrowserMl } from '@/ml/client';
 import type { MlAvailability } from '@/ml/client';
 import { classifyObjection } from '@/ml/rules';
-import { listDecisions, saveDecision } from '@/storage/journalStore';
+import { listDecisions, loadDecision, saveDecision } from '@/storage/journalStore';
 import { AccessMatrixPanel } from '@/ui/AccessMatrixPanel';
 import { AssistantPanel } from '@/ui/AssistantPanel';
 import { AuditLogPanel } from '@/ui/AuditLogPanel';
@@ -22,8 +22,11 @@ import { DependenciesPanel } from '@/ui/DependenciesPanel';
 import { DiscoverView } from '@/ui/DiscoverView';
 import { EconomicsPanel } from '@/ui/EconomicsPanel';
 import { JournalPanel } from '@/ui/JournalPanel';
+import { JourneyStepper } from '@/ui/JourneyStepper';
 import { PortfolioView } from '@/ui/PortfolioView';
 import { RequireSection } from '@/ui/RequireSection';
+import { visibleSteps } from '@/ui/journey';
+import type { JourneyStepId } from '@/ui/journey';
 
 const PROFILE_KEYS = ['АгроГен', 'Сибирь'] as const;
 type ProfileKey = (typeof PROFILE_KEYS)[number];
@@ -33,6 +36,7 @@ export default function App() {
   const { user, role, signOut, recordAudit } = useAuth();
   const [profileKey, setProfileKey] = useState<ProfileKey>('АгроГен');
   const [view, setView] = useState<ViewKey>('portfolio');
+  const [stepId, setStepId] = useState<JourneyStepId>('scenario');
   const [ml, setMl] = useState<MlAvailability | null>(null);
   const [decisions, setDecisions] = useState<DecisionRecord[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -46,6 +50,7 @@ export default function App() {
   );
   const dependencies = useMemo(() => transparentDependencies(), []);
   const defects = useMemo(() => collectDataDefects(), []);
+  const journeySteps = useMemo(() => visibleSteps(role), [role]);
 
   useEffect(() => {
     let cancelled = false;
@@ -85,13 +90,28 @@ export default function App() {
     [decisions, activeId],
   );
 
-  const handleSave = useCallback(async () => {
+  const canAutoSave = role !== null && canAccess(role, SECTIONS.JOURNAL_SAVE);
+
+  // Авто-версионирование журнала (без кнопки «Сохранить»): каждое изменение сценария
+  // фиксируется версией со снапшотом; одинаковое состояние не дублируется.
+  useEffect(() => {
+    if (!canAutoSave || candidate.evaluations.length === 0) return;
+    let cancelled = false;
     const record = buildDecision({ profile, ...candidate, now: new Date().toISOString() });
-    await saveDecision(record);
-    setDecisions(await listDecisions());
-    setActiveId(record.id);
-    void recordAudit('save', `решение ${record.id}`);
-  }, [profile, candidate, recordAudit]);
+    void (async () => {
+      const existing = await loadDecision(record.id);
+      if (cancelled || existing) return;
+      await saveDecision(record);
+      const list = await listDecisions();
+      if (cancelled) return;
+      setDecisions(list);
+      setActiveId(record.id);
+      void recordAudit('save', `решение ${record.id}`);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [canAutoSave, profile, candidate, recordAudit]);
 
   const handleAddObjection = useCallback(
     async (text: string) => {
@@ -157,6 +177,9 @@ export default function App() {
           ? 'portfolio'
           : null;
   const canLoadMl = role !== null && canAccess(role, SECTIONS.ML_LOAD);
+  const activeStepId: JourneyStepId = journeySteps.some((step) => step.id === stepId)
+    ? stepId
+    : (journeySteps[0]?.id ?? 'scenario');
 
   return (
     <div className="app">
@@ -185,86 +208,103 @@ export default function App() {
         )}
       </header>
 
-      <nav className="controls">
-        <label>
-          Профиль
-          <select
-            value={profileKey}
-            onChange={(event) => setProfileKey(event.target.value as ProfileKey)}
-          >
-            {PROFILE_KEYS.map((key) => (
-              <option key={key} value={key}>
-                {key}
-              </option>
-            ))}
-          </select>
-        </label>
-        {(canPortfolio || canDiscover) && (
-          <label>
-            Сценарий
-            <select
-              value={effectiveView ?? view}
-              onChange={(event) => setView(event.target.value as ViewKey)}
-            >
-              {canPortfolio && <option value="portfolio">Портфель</option>}
-              {canDiscover && <option value="discover">Подбор</option>}
-            </select>
-          </label>
+      <JourneyStepper steps={journeySteps} currentId={activeStepId} onSelect={setStepId} />
+
+      <div className="step" key={activeStepId}>
+        {activeStepId === 'scenario' && (
+          <nav className="controls">
+            <label>
+              Профиль
+              <select
+                value={profileKey}
+                onChange={(event) => setProfileKey(event.target.value as ProfileKey)}
+              >
+                {PROFILE_KEYS.map((key) => (
+                  <option key={key} value={key}>
+                    {key}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {(canPortfolio || canDiscover) && (
+              <label>
+                Сценарий
+                <select
+                  value={effectiveView ?? view}
+                  onChange={(event) => setView(event.target.value as ViewKey)}
+                >
+                  {canPortfolio && <option value="portfolio">Портфель</option>}
+                  {canDiscover && <option value="discover">Подбор</option>}
+                </select>
+              </label>
+            )}
+            <div className="profile-summary">
+              <span>Свободно делянок: {profile.freePlots}</span>
+              <span>Бюджет: {profile.freeCycleBudgetMln} млн ₽</span>
+              <span>Горизонт: {profile.planningHorizonYears} лет</span>
+            </div>
+          </nav>
         )}
-        <div className="profile-summary">
-          <span>Свободно делянок: {profile.freePlots}</span>
-          <span>Бюджет: {profile.freeCycleBudgetMln} млн ₽</span>
-          <span>Горизонт: {profile.planningHorizonYears} лет</span>
-        </div>
-      </nav>
 
-      {effectiveView === 'portfolio' && (
-        <RequireSection section={SECTIONS.PORTFOLIO}>
-          <PortfolioView result={portfolioResult} />
-        </RequireSection>
-      )}
-      {effectiveView === 'discover' && (
-        <RequireSection section={SECTIONS.DISCOVER}>
-          <DiscoverView result={discoverResult} />
-        </RequireSection>
-      )}
+        {activeStepId === 'prioritize' && (
+          <>
+            {effectiveView === 'portfolio' && (
+              <RequireSection section={SECTIONS.PORTFOLIO}>
+                <PortfolioView result={portfolioResult} />
+              </RequireSection>
+            )}
+            {effectiveView === 'discover' && (
+              <RequireSection section={SECTIONS.DISCOVER}>
+                <DiscoverView result={discoverResult} />
+              </RequireSection>
+            )}
+          </>
+        )}
 
-      <RequireSection section={SECTIONS.ECONOMICS}>
-        <EconomicsPanel report={economics} />
-      </RequireSection>
+        {activeStepId === 'justify' && (
+          <>
+            <RequireSection section={SECTIONS.DEPENDENCIES}>
+              <DependenciesPanel dependencies={dependencies} />
+            </RequireSection>
+            <RequireSection section={SECTIONS.ECONOMICS}>
+              <EconomicsPanel report={economics} />
+            </RequireSection>
+          </>
+        )}
 
-      <RequireSection section={SECTIONS.DEPENDENCIES}>
-        <DependenciesPanel dependencies={dependencies} />
-      </RequireSection>
+        {activeStepId === 'intent' && (
+          <RequireSection section={SECTIONS.ASSISTANT}>
+            <AssistantPanel />
+          </RequireSection>
+        )}
 
-      <RequireSection section={SECTIONS.ASSISTANT}>
-        <AssistantPanel />
-      </RequireSection>
+        {activeStepId === 'decision' && (
+          <RequireSection section={SECTIONS.JOURNAL_SAVE}>
+            <JournalPanel
+              decisions={decisions}
+              activeDecision={activeDecision}
+              onAddObjection={(text) => void handleAddObjection(text)}
+              onSelect={setActiveId}
+              onExport={handleExport}
+              onExportMarkdown={handleExportMarkdown}
+            />
+          </RequireSection>
+        )}
 
-      <RequireSection section={SECTIONS.JOURNAL_SAVE}>
-        <JournalPanel
-          decisions={decisions}
-          activeDecision={activeDecision}
-          canSave={candidate.evaluations.length > 0}
-          onSave={() => void handleSave()}
-          onAddObjection={(text) => void handleAddObjection(text)}
-          onSelect={setActiveId}
-          onExport={handleExport}
-          onExportMarkdown={handleExportMarkdown}
-        />
-      </RequireSection>
-
-      <RequireSection section={SECTIONS.DEFECTS}>
-        <DataDefectsPanel defects={defects} />
-      </RequireSection>
-
-      <RequireSection section={SECTIONS.ACCESS}>
-        <AccessMatrixPanel />
-      </RequireSection>
-
-      <RequireSection section={SECTIONS.AUDIT}>
-        <AuditLogPanel />
-      </RequireSection>
+        {activeStepId === 'data' && (
+          <>
+            <RequireSection section={SECTIONS.DEFECTS}>
+              <DataDefectsPanel defects={defects} />
+            </RequireSection>
+            <RequireSection section={SECTIONS.ACCESS}>
+              <AccessMatrixPanel />
+            </RequireSection>
+            <RequireSection section={SECTIONS.AUDIT}>
+              <AuditLogPanel />
+            </RequireSection>
+          </>
+        )}
+      </div>
     </div>
   );
 }

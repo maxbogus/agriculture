@@ -12,11 +12,50 @@ export interface AlternativeRegion {
   interpretation: string;
 }
 
+export type FinalOutcome =
+  | { kind: 'included' }
+  | { kind: 'redirected'; regionCode: string; effect: number }
+  | { kind: 'deferred'; deficit: number }
+  | { kind: 'rejected' }
+  | { kind: 'unrecognized' };
+
+/** Итог направления «в заказ»: следует рекомендации автоматически, без ручного действия. */
+export function deriveFinal(
+  evaluation: DirectionEvaluation | null,
+  alternatives: AlternativeRegion[] = [],
+): FinalOutcome {
+  if (!evaluation) return { kind: 'unrecognized' };
+  if (evaluation.status === 'recommend') return { kind: 'included' };
+  if (evaluation.status === 'defer') {
+    return { kind: 'deferred', deficit: evaluation.capacity.deficit };
+  }
+  const alt = alternatives[0];
+  if (alt) return { kind: 'redirected', regionCode: alt.regionCode, effect: alt.effect };
+  return { kind: 'rejected' };
+}
+
+/** Человекочитаемая подпись итога для карточки-трейса. */
+export function finalLabel(finalOutcome: FinalOutcome): string {
+  switch (finalOutcome.kind) {
+    case 'included':
+      return 'включено в заказ';
+    case 'redirected':
+      return `переадресовано в ${finalOutcome.regionCode} (${finalOutcome.effect.toFixed(2)})`;
+    case 'deferred':
+      return `отложено: вернётся при высвобождении ${finalOutcome.deficit} делянок`;
+    case 'rejected':
+      return 'отклонено';
+    case 'unrecognized':
+      return 'не распознано';
+  }
+}
+
 export interface OrderAnalysis {
   order: PortfolioOrder;
   traitId: string | null;
   evaluation: DirectionEvaluation | null;
   alternatives: AlternativeRegion[];
+  final: FinalOutcome;
 }
 
 export interface PrioritizeResult {
@@ -73,7 +112,7 @@ export function prioritizePortfolio(
       traitId && evaluation && evaluation.status !== 'recommend'
         ? alternativesFor(traitId, order.targetRegionCode, profileRegions)
         : [];
-    return { order, traitId, evaluation, alternatives };
+    return { order, traitId, evaluation, alternatives, final: deriveFinal(evaluation, alternatives) };
   });
 
   const declared = portfolio.filter((order) => order.status === 'заявлен');

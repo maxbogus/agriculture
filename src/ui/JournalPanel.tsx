@@ -1,23 +1,20 @@
 import { useState } from 'react';
 import type { DecisionRecord } from '@/engine/journal';
+import { AssistantChat } from './AssistantChat';
 
 interface JournalPanelProps {
   decisions: DecisionRecord[];
   activeDecision: DecisionRecord | null;
-  canSave: boolean;
-  onSave: () => void;
   onAddObjection: (text: string) => void;
   onSelect: (id: string) => void;
   onExport: () => void;
   onExportMarkdown: () => void;
 }
 
-/** Журнал решений: сохранение, возражения, экспорт протокола со снапшотом. */
+/** Журнал решений: авто-версии со снапшотом, возражения, экспорт, толкование. */
 export function JournalPanel({
   decisions,
   activeDecision,
-  canSave,
-  onSave,
   onAddObjection,
   onSelect,
   onExport,
@@ -28,10 +25,11 @@ export function JournalPanel({
   return (
     <section className="panel">
       <h3>Журнал решений (слой 5)</h3>
+      <p className="muted">
+        Журнал заполняется автоматически: каждое изменение сценария сохраняется версией со
+        снапшотом данных. Кнопка не нужна — расчёт не меняется, фиксируется основание.
+      </p>
       <div className="row">
-        <button type="button" onClick={onSave} disabled={!canSave}>
-          Сохранить решение
-        </button>
         <button type="button" onClick={onExport} disabled={!activeDecision}>
           Экспорт JSON
         </button>
@@ -117,8 +115,14 @@ export function JournalPanel({
       )}
 
       {!activeDecision && decisions.length === 0 && (
-        <p className="muted">Решений пока нет — сохраните первое.</p>
+        <p className="muted">Решений пока нет — они появятся автоматически при расчёте сценария.</p>
       )}
+
+      <AssistantChat
+        title="Толкование решения"
+        intro="Спросите «объясни решение» или «почему T006 отклонён?»."
+        context={{ decision: activeDecision }}
+      />
     </section>
   );
 }

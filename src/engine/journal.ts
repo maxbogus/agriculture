@@ -75,6 +75,21 @@ export interface BuildDecisionParams {
   now?: string;
 }
 
+/** Стабильная подпись логического состояния решения (без времени) для авто-версий. */
+export function decisionSignature(params: BuildDecisionParams): string {
+  const positions = params.evaluations
+    .map((e) => `${e.traitId}:${e.regionCode}:${e.status}:${e.effect ?? 'null'}`)
+    .join('|');
+  const payload = [
+    params.profile.name,
+    params.regions.join(','),
+    (params.portfolioOrderIds ?? []).join(','),
+    snapshotToken(),
+    positions,
+  ].join('#');
+  return djb2(payload);
+}
+
 /** Собрать запись решения по оценкам направлений (снапшот фиксируется токеном). */
 export function buildDecision(params: BuildDecisionParams): DecisionRecord {
   const now = params.now ?? new Date().toISOString();
@@ -93,7 +108,7 @@ export function buildDecision(params: BuildDecisionParams): DecisionRecord {
   }));
 
   const snapshot = snapshotToken();
-  const id = `dec-${djb2(`${params.profile.name}|${now}|${snapshot}|${positions.length}`)}`;
+  const id = `dec-${decisionSignature(params)}`;
 
   return {
     id,

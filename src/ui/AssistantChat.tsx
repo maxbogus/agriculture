@@ -1,0 +1,71 @@
+import { useState } from 'react';
+import { respond } from '@/ml/assistant';
+import type { AssistantContext } from '@/ml/assistant';
+
+interface ChatLine {
+  role: 'user' | 'bot';
+  text: string;
+}
+
+interface AssistantChatProps {
+  context?: AssistantContext;
+  title?: string;
+  intro?: string;
+}
+
+const DEFAULT_INTRO =
+  'Здравствуйте! Опишите намерение словами — например: «пшеница пораньше на Юге». Напишите «что умеешь?» для подсказки.';
+
+/** Чат-эмуляция: детерминированный диалог поверх T0-правил (без сети и LLM). */
+export function AssistantChat({ context = {}, title, intro = DEFAULT_INTRO }: AssistantChatProps) {
+  const [messages, setMessages] = useState<ChatLine[]>([{ role: 'bot', text: intro }]);
+  const [input, setInput] = useState('');
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+
+  const send = (raw: string) => {
+    const text = raw.trim();
+    if (text.length === 0) return;
+    const reply = respond(text, context);
+    setMessages((prev) => [...prev, { role: 'user', text }, { role: 'bot', text: reply.text }]);
+    setSuggestions(reply.suggestions);
+    setInput('');
+  };
+
+  return (
+    <section className="panel chat">
+      {title && <h3>{title}</h3>}
+      <ul className="chat__log">
+        {messages.map((line, index) => (
+          <li key={index} className={`chat__line chat__line--${line.role}`}>
+            {line.text}
+          </li>
+        ))}
+      </ul>
+      {suggestions.length > 0 && (
+        <div className="row chat__suggestions">
+          {suggestions.map((suggestion) => (
+            <button key={suggestion} type="button" onClick={() => send(suggestion)}>
+              {suggestion}
+            </button>
+          ))}
+        </div>
+      )}
+      <form
+        className="row"
+        onSubmit={(event) => {
+          event.preventDefault();
+          send(input);
+        }}
+      >
+        <input
+          value={input}
+          onChange={(event) => setInput(event.target.value)}
+          placeholder="например: пшеница пораньше на Юге"
+        />
+        <button type="submit" disabled={input.trim().length === 0}>
+          Отправить
+        </button>
+      </form>
+    </section>
+  );
+}
