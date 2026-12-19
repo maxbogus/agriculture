@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Selection algorithm · 16:9</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --ink: #1c2430;
+    --muted: #6b7686;
+    --line: #d8dee7;
+    --accent: #2f6f4f;
+    --ai: #6d28d9;
+    --aibg: #f1eafe;
+    --ml: #1d4ed8;
+    --mlbg: #e7eefc;
+    --alg: #2f6f4f;
+    --algbg: #e6f2eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DejaVu Sans', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+
+  .title-block { position: absolute; left: 64px; top: 30px; }
+  .eyebrow { font-size: 19px; font-weight: 700; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+  h1 { margin-top: 6px; font-size: 42px; line-height: 1.1; letter-spacing: -0.5px; }
+  .subtitle { margin-top: 8px; font-size: 21px; color: var(--muted); }
+
+  .badge { display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .badge--ai { color: var(--ai); background: var(--aibg); }
+  .badge--ml { color: var(--ml); background: var(--mlbg); }
+  .badge--alg { color: var(--alg); background: var(--algbg); }
+
+  .legend { position: absolute; right: 64px; top: 38px; display: flex; flex-direction: column; gap: 7px; }
+  .legend__row { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--muted); }
+
+  .boundary { position: absolute; left: 64px; width: 1792px; padding: 16px 26px; background: var(--surface); border: 1px solid var(--line); border-left: 8px solid var(--ai); border-radius: 22px; box-shadow: 0 1px 2px rgba(16,24,32,.06); }
+  .boundary--1 { top: 170px; height: 214px; }
+  .boundary--2 { top: 836px; height: 204px; }
+  .boundary__head { display: flex; align-items: center; gap: 14px; }
+  .boundary__title { font-size: 24px; font-weight: 700; white-space: nowrap; }
+  .boundary__ml { margin-left: auto; font-size: 15px; font-weight: 600; color: var(--ml); background: var(--mlbg); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+
+  .flow { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  .flow__chip { font-size: 16px; font-weight: 600; color: var(--ink); background: #f1f4f7; border-radius: 999px; padding: 6px 13px; white-space: nowrap; }
+  .flow__chip--alg { color: var(--alg); background: var(--algbg); }
+  .flow__chip--ml { color: var(--ml); background: var(--mlbg); }
+  .flow__chip--ai { color: var(--ai); background: var(--aibg); }
+  .flow__arrow { color: #9aa9b5; font-size: 19px; font-weight: 700; }
+  .boundary__note { margin-top: 12px; font-size: 17px; line-height: 1.25; color: var(--muted); }
+
+  .core-head { position: absolute; left: 64px; top: 400px; display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; color: var(--accent); }
+  .core-row { position: absolute; left: 64px; top: 438px; width: 1792px; height: 376px; display: flex; gap: 14px; }
+
+  .acard { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px 14px; background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--alg); border-radius: 14px; box-shadow: 0 1px 2px rgba(16,24,32,.05); }
+  .acard:not(:last-child)::after { content: ''; position: absolute; right: -12px; top: 50%; width: 8px; height: 8px; border-top: 2px solid #9aa9b5; border-right: 2px solid #9aa9b5; transform: translateY(-50%) rotate(45deg); }
+  .acard__top { display: flex; align-items: center; gap: 8px; }
+  .acard__num { width: 30px; height: 30px; border-radius: 50%; background: var(--alg); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex: 0 0 auto; }
+  .acard__layer { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--alg); }
+  .acard__title { font-size: 21px; font-weight: 700; line-height: 1.15; }
+  .acard__desc { font-size: 16px; line-height: 1.3; color: var(--muted); }
+  .acard__desc code { font-family: 'DejaVu Sans Mono', ui-monospace, monospace; font-size: 13.5px; color: var(--ink); background: #f1f4f7; border-radius: 4px; padding: 1px 4px; }
+  .acard__foot { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); font-family: 'DejaVu Sans Mono', ui-monospace, monospace; font-size: 12.5px; color: #8a97a6; }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <div class="title-block">
+    <div class="eyebrow">Selection algorithm</div>
+    <h1>Алгоритм выбора: от намерения до решения</h1>
+    <div class="subtitle">Детерминированное ядро считает · ML — эскалация в браузере · AI — две открытые границы</div>
+  </div>
+
+  <div class="legend">
+    <div class="legend__row"><span class="badge badge--ai">AI</span><span>открытая граница: свободный текст</span></div>
+    <div class="legend__row"><span class="badge badge--ml">ML</span><span>модель в браузере · WebGPU → WASM → T0</span></div>
+    <div class="legend__row"><span class="badge badge--alg">ALGORITHM</span><span>детерминированный код: слои 0–3, 5</span></div>
+  </div>
+
+  <div class="boundary boundary--1">
+    <div class="boundary__head">
+      <span class="badge badge--ai">AI</span>
+      <span class="boundary__title">Граница 1 · Намерение агронома → пара каталога</span>
+      <span class="boundary__ml">ML: transformers.js · WebGPU → WASM → T0</span>
+    </div>
+    <div class="flow">
+      <span class="flow__chip">свободный текст</span>
+      <span class="flow__arrow">→</span>
+      <span class="flow__chip flow__chip--alg">T0-правила</span>
+      <span class="flow__arrow">→</span>
+      <span class="flow__chip flow__chip--ml">ML-эскалация</span>
+      <span class="flow__arrow">→</span>
+      <span class="flow__chip">подтверждение человека</span>
+      <span class="flow__arrow">→</span>
+      <span class="flow__chip flow__chip--ai">пара trait_id × регион</span>
+    </div>
+    <div class="boundary__note">«пшеница пораньше на Юге» → T006 × ЮГ, эффект −0.89: модуль показывает конфликт намерения и регионального эффекта, а не выполняет молча. После подтверждения расчёт детерминированный.</div>
+  </div>
+
+
+  <div class="core-head">
+    <span class="badge badge--alg">ALGORITHM</span>
+    <span>Ядро выбора · детерминированный расчёт · слои 0–3, 5</span>
+  </div>
+
+  <div class="core-row">
+    <div class="acard">
+      <div class="acard__top"><span class="acard__num">1</span><span class="badge badge--alg">ALGORITHM</span></div>
+      <div class="acard__layer">Слой 0</div>
+      <div class="acard__title">Справочники</div>
+      <div class="acard__desc">Джойн по <code>trait_id</code> · 126 валидных пар из 150 · словарь названий и регионы профиля</div>
+      <div class="acard__foot">src/engine/references.ts</div>
+    </div>
+    <div class="acard">
+      <div class="acard__top"><span class="acard__num">2</span><span class="badge badge--alg">ALGORITHM</span></div>
+      <div class="acard__layer">Слой 1</div>
+      <div class="acard__title">Ядро расчёта</div>
+      <div class="acard__desc">Эффект в регионе, срок, стоимость цикла, дефицит делянок, уровень уверенности · lookup по листам 01–02</div>
+      <div class="acard__foot">src/engine/core.ts</div>
+    </div>
+    <div class="acard">
+      <div class="acard__top"><span class="acard__num">3</span><span class="badge badge--alg">ALGORITHM</span></div>
+      <div class="acard__layer">Слой 2 · ворота</div>
+      <div class="acard__title">Ворота решения</div>
+      <div class="acard__desc">Возделывается? эффект &gt; 0? срок ≤ горизонт? бюджет? мощности? → recommend / defer / exclude</div>
+      <div class="acard__foot">src/engine/ranking.ts</div>
+    </div>
+    <div class="acard">
+      <div class="acard__top"><span class="acard__num">4</span><span class="badge badge--alg">ALGORITHM</span></div>
+      <div class="acard__layer">Слой 2 · балл</div>
+      <div class="acard__title">Ранжирование</div>
+      <div class="acard__desc">Прозрачная формула с вкладом факторов: effect×1 + demand×0.5 + speed×0.5 − niche×0.2</div>
+      <div class="acard__foot">src/engine/ranking.ts</div>
+    </div>
+    <div class="acard">
+      <div class="acard__top"><span class="acard__num">5</span><span class="badge badge--alg">ALGORITHM</span></div>
+      <div class="acard__layer">Слои 2.5–2.6</div>
+      <div class="acard__title">Аллокация и план</div>
+      <div class="acard__desc">Бегущий остаток делянок и бюджета: include / exclude / override · override не пробивает лимит</div>
+      <div class="acard__foot">allocation.ts · plan.ts</div>
+    </div>
+    <div class="acard">
+      <div class="acard__top"><span class="acard__num">6</span><span class="badge badge--alg">ALGORITHM</span></div>
+      <div class="acard__layer">Слой 3</div>
+      <div class="acard__title">Агрегат</div>
+      <div class="acard__desc">Наружу — только уверенность и срок min–max · сырые h² и число маркеров не проходят</div>
+      <div class="acard__foot">src/engine/core.ts</div>
+    </div>
+    <div class="acard">
+      <div class="acard__top"><span class="acard__num">7</span><span class="badge badge--alg">ALGORITHM</span></div>
+      <div class="acard__layer">Слой 5</div>
+      <div class="acard__title">Журнал</div>
+      <div class="acard__desc">Решение + снапшот, автор и причина · экспорт протокола · основания восстанавливаются через сезон</div>
+      <div class="acard__foot">src/engine/journal.ts</div>
+    </div>
+  </div>
+
+
+  <div class="boundary boundary--2">
+    <div class="boundary__head">
+      <span class="badge badge--ai">AI</span>
+      <span class="boundary__title">Граница 2 · Возражение руководителя → переопределение</span>
+      <span class="boundary__ml">ML: transformers.js · WebGPU → WASM → T0</span>
+    </div>
+    <div class="flow">
+      <span class="flow__chip">свободный текст</span>
+      <span class="flow__arrow">→</span>
+      <span class="flow__chip flow__chip--alg">T0-правила</span>
+      <span class="flow__arrow">→</span>
+      <span class="flow__chip flow__chip--ml">ML-эскалация</span>
+      <span class="flow__arrow">→</span>
+      <span class="flow__chip">параметр переопределения</span>
+      <span class="flow__arrow">→</span>
+      <span class="flow__chip flow__chip--alg">числа меняет ядро</span>
+      <span class="flow__arrow">→</span>
+      <span class="flow__chip flow__chip--ai">журнал: автор + дата</span>
+    </div>
+    <div class="boundary__note">«Освободим 100 делянок к весне» → переопределение ресурсного ограничения. Модель классифицирует возражение и предлагает параметр; числа меняет детерминированное ядро. Автор и дата — в журнале.</div>
+  </div>
+</div>
+</body>
+</html>
+
