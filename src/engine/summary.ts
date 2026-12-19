@@ -13,15 +13,13 @@ export interface ManagerSummaryInput {
 
 export function managerSummaryMarkdown(input: ManagerSummaryInput): string {
   const { clientLabel, economics, defectsCount, dependenciesCount } = input;
-  const savedGenomicMln = economics.savings.reduce((sum, item) => sum + item.savedGenomicMln, 0);
-  const freedPlots = economics.savings.reduce((sum, item) => sum + item.freedPlots, 0);
   return [
     '# Сводка для менеджера платформы',
     '',
     `Клиент: ${clientLabel} (демо)`,
     '',
     '## Экономика (агрегаты)',
-    `- Высвобождается отказами: ${economics.savings.length} (делянок: ${freedPlots}, геномный анализ: ${savedGenomicMln.toFixed(2)} млн ₽)`,
+    `- Не потребуется при отказе (нетто): делянок ${economics.net.freedPlotsNet}, геномный анализ ${economics.net.freedGenomicNetMln.toFixed(2)} млн ₽ (высвобождено ${economics.net.freedPlotsGross}, использовано переносом ${economics.net.usedPlots})`,
     `- Переадресации без роста затрат: ${economics.transfers.length}`,
     `- Незанятые ниши (замена): ${economics.replacements.length}`,
     '',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatLocalDateTime, formatWhen, relativeTime, yearsLabel, yearsRangeLabel, yearsWord } from './format';
+import { formatLocalDateTime, formatWhen, multipleLabel, relativeTime, yearsLabel, yearsRangeLabel, yearsWord } from './format';
 
 describe('склонение «год» (UX-14)', () => {
   it('1 год, 2–4 года, 5–20 лет (учёт 11–14)', () => {
@@ -55,5 +55,15 @@ describe('локальное время и relative (UX-21)', () => {
     expect(out).toContain('(5 мин назад)');
     expect(out).not.toContain('T');
     expect(out).not.toContain('Z');
+  });
+});
+
+
+describe('кратность «делянок/свободных» (UX-20)', () => {
+  it('целое → 1 знак + «×», дробное → без лишних нулей', () => {
+    expect(multipleLabel(3)).toBe('3,0×');
+    expect(multipleLabel(1.25)).toBe('1,25×');
+    expect(multipleLabel(0.95)).toBe('0,95×');
+    expect(multipleLabel(0.3947)).toBe('0,39×');
   });
 });

@@ -8,13 +8,31 @@ const discover = discoverDirections(agrohen);
 const report = economicsReport(portfolio, discover);
 
 describe('экономика для клиента (reqs.md §6)', () => {
-  it('P03: освобождает 360 делянок (94.7% свободных) и экономит 0.9 млн', () => {
+  it('P03: освобождает 360 делянок (0.95× свободных) и экономит 0.9 млн', () => {
     const p03 = report.savings.find((item) => item.orderId === 'P03');
     expect(p03).toMatchObject({
       traitId: 'T006',
       freedPlots: 360,
-      freedPlotsShareOfFreePct: 94.7,
+      freedPlotsMultiple: 0.95,
       savedGenomicMln: 0.9,
+    });
+  });
+
+  it('UX-20: кратность × вместо % (P04 — 0.39×, поля процента нет)', () => {
+    const p04 = report.savings.find((item) => item.orderId === 'P04');
+    expect(p04?.freedPlotsMultiple).toBe(0.39);
+    expect(p04).not.toHaveProperty('freedPlotsShareOfFreePct');
+  });
+
+  it('UX-20: нетто «высвобождено − использовано» убирает двойной счёт 1.32 млн', () => {
+    // savings (P03+P04) и transfers (P03+P04) — одни и те же ресурсы
+    expect(report.net).toEqual({
+      freedPlotsGross: 510,
+      freedGenomicGrossMln: 1.32,
+      usedPlots: 510,
+      usedGenomicMln: 1.32,
+      freedPlotsNet: 0,
+      freedGenomicNetMln: 0,
     });
   });
 

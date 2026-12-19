@@ -1,4 +1,5 @@
 import type { EconomicsReport } from '@/engine/economics';
+import { multipleLabel } from '@/engine/format';
 
 export function EconomicsPanel({ report }: { report: EconomicsReport }) {
   const hasAnything =
@@ -14,14 +15,14 @@ export function EconomicsPanel({ report }: { report: EconomicsReport }) {
 
       {report.savings.length > 0 && (
         <>
-          <h4>Высвобождается отказами</h4>
+          <h4>Не потребуется при отказе</h4>
           <table className="economics">
             <thead>
               <tr>
                 <th>Заказ</th>
                 <th>Направление</th>
                 <th>Делянок</th>
-                <th>% свободных</th>
+                <th>Делянок/свободных (×)</th>
                 <th>Экономия, млн ₽</th>
                 <th>Причина</th>
               </tr>
@@ -34,11 +35,49 @@ export function EconomicsPanel({ report }: { report: EconomicsReport }) {
                     {item.traitId} × {item.regionCode}
                   </td>
                   <td>{item.freedPlots}</td>
-                  <td>{item.freedPlotsShareOfFreePct}%</td>
+                  <td>{multipleLabel(item.freedPlotsMultiple)}</td>
                   <td>{item.savedGenomicMln}</td>
                   <td>{item.reason}</td>
                 </tr>
               ))}
+            </tbody>
+          </table>
+
+          <h4>Нетто: высвобождено − использовано</h4>
+          <p className="muted">
+            Переадресация переиспользует те же делянки и геномный анализ — в нетто они вычтены
+            как использованные, без двойного счёта.
+          </p>
+          <table className="economics">
+            <thead>
+              <tr>
+                <th>Показатель</th>
+                <th>Делянок</th>
+                <th>Геномный анализ, млн ₽</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Высвобождено при отказе</td>
+                <td>{report.net.freedPlotsGross}</td>
+                <td>{report.net.freedGenomicGrossMln.toFixed(2)}</td>
+              </tr>
+              <tr>
+                <td>Использовано переадресацией</td>
+                <td>{report.net.usedPlots}</td>
+                <td>{report.net.usedGenomicMln.toFixed(2)}</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Нетто</strong>
+                </td>
+                <td>
+                  <strong>{report.net.freedPlotsNet}</strong>
+                </td>
+                <td>
+                  <strong>{report.net.freedGenomicNetMln.toFixed(2)}</strong>
+                </td>
+              </tr>
             </tbody>
           </table>
         </>

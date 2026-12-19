@@ -335,3 +335,33 @@
 **Верификация.** make type-check OK; make test — 28 файлов / 153 теста; make build OK.
 
 **Задачи.** UX-27, UX-13, UX-16, UX-23 → review.
+
+
+## 2026-12-19 — UX-20: экономика — нетто «высвобождено − использовано» и кратность ×
+
+**Контекст.** F-09/F-10: колонка «% свободных» показывала >100% (300%/125% на малом центре),
+а «высвобождается» и «без роста затрат» считали один и тот же ресурс — двойной счёт 1.32 млн
+(P03 0.9 + P04 0.42 совпадал с переадресациями тех же заказов).
+
+**Доработки.**
+- `src/engine/economics.ts`: `EconomicsSavings.freedPlotsShareOfFreePct` → `freedPlotsMultiple`
+  (делянок/свободных); новый `EconomicsNet` (`freedPlotsGross`, `freedGenomicGrossMln`,
+  `usedPlots`, `usedGenomicMln`, `freedPlotsNet`, `freedGenomicNetMln`) + `EconomicsReport.net`;
+  нетто = брутто − переиспользованное переадресацией (пересечение `orderId` savings∩transfers);
+  убран неиспользуемый `round1`.
+- `src/engine/format.ts`: `multipleLabel` («3,0×», «1,25×»).
+- `src/ui/EconomicsPanel.tsx`: заголовок «Не потребуется при отказе»; колонка
+  «Делянок/свободных (×)»; нетто-таблица «Нетто: высвобождено − использовано» с пояснением,
+  что переадресация переиспользует те же ресурсы.
+- `src/engine/summary.ts`: агрегаты менеджера → нетто.
+- Тесты: `economics.test.ts` (+2: кратность 0.95/0.39; нетто 510−510=0 / 1.32−1.32=0),
+  `format.test.ts` (+1: multipleLabel), `ui/economicsPanel.test.tsx` (рендер: заголовок,
+  колонка ×, нетто, 0,95×).
+
+**Решения.** Двойной счёт снят нетто-вычитанием переиспользованных переадресацией ресурсов
+(один `orderId` в savings и transfers → `used`). Кратность вместо процента: `plots/freePlots`
+(3,0× = 300%, 1,25× = 125%), чтобы не было метрики >100%.
+
+**Верификация.** make type-check OK; make test — 32 файла / 180 тестов; make build OK.
+
+**Задачи.** UX-20 → review.

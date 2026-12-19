@@ -53,3 +53,10 @@ export function formatWhen(iso: string, now: Date = new Date()): string {
   const rel = relativeTime(iso, now);
   return rel.length > 0 ? `${local} (${rel})` : local;
 }
+
+/** Кратность «делянок / свободных» (×): 3 → «3,0×», 1.25 → «1,25×» (UX-20). */
+export function multipleLabel(value: number): string {
+  const rounded = Math.round(value * 100) / 100;
+  const text = Number.isInteger(rounded) ? rounded.toFixed(1) : String(rounded);
+  return `${text.replace('.', ',')}×`;
+}

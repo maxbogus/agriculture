@@ -14,7 +14,8 @@ export interface EconomicsSavings {
   regionCode: string;
   reason: string;
   freedPlots: number;
-  freedPlotsShareOfFreePct: number;
+  /** Делянок / свободных (×): во сколько раз высвобождаемое больше фонда свободных (UX-20). */
+  freedPlotsMultiple: number;
   savedGenomicMln: number;
 }
 
@@ -41,16 +42,26 @@ export interface Transfer {
   note: string;
 }
 
+/** Нетто «высвобождено − использовано»: убирает двойной счёт отказа и переадресации (UX-20). */
+export interface EconomicsNet {
+  /** Высвобождено при отказе (брутто). */
+  freedPlotsGross: number;
+  freedGenomicGrossMln: number;
+  /** Использовано переадресацией тех же заказов — те же делянки/анализ, не новая экономия. */
+  usedPlots: number;
+  usedGenomicMln: number;
+  /** Нетто = высвобождено − использовано. */
+  freedPlotsNet: number;
+  freedGenomicNetMln: number;
+}
+
 export interface EconomicsReport {
   freePlots: number;
   freeBudgetMln: number;
   savings: EconomicsSavings[];
   replacements: Replacement[];
   transfers: Transfer[];
-}
-
-function round1(value: number): number {
-  return Math.round(value * 10) / 10;
+  net: EconomicsNet;
 }
 
 function round2(value: number): number {
@@ -80,8 +91,7 @@ export function economicsReport(
         regionCode: evaluation.regionCode,
         reason: evaluation.reasons.join('; '),
         freedPlots: evaluation.plotsPerCycle,
-        freedPlotsShareOfFreePct:
-          freePlots > 0 ? round1((evaluation.plotsPerCycle / freePlots) * 100) : 0,
+        freedPlotsMultiple: freePlots > 0 ? round2(evaluation.plotsPerCycle / freePlots) : 0,
         savedGenomicMln: evaluation.genomicCostMln,
       });
     }
@@ -134,11 +144,29 @@ export function economicsReport(
     (a, b) => b.plotsTotal - a.plotsTotal || a.traitId.localeCompare(b.traitId),
   );
 
+  // Нетто убирает двойной счёт: заказ, попавший и в отказ, и в переадресацию,
+  // учитывается как использованный, а не как новая экономия (UX-20).
+  const savingsOrderIds = new Set(savings.map((item) => item.orderId));
+  const usedTransfers = transfers.filter((item) => savingsOrderIds.has(item.orderId));
+  const freedPlotsGross = savings.reduce((sum, item) => sum + item.freedPlots, 0);
+  const freedGenomicGrossMln = round2(savings.reduce((sum, item) => sum + item.savedGenomicMln, 0));
+  const usedPlots = usedTransfers.reduce((sum, item) => sum + item.plots, 0);
+  const usedGenomicMln = round2(usedTransfers.reduce((sum, item) => sum + item.genomicCostMln, 0));
+  const net: EconomicsNet = {
+    freedPlotsGross,
+    freedGenomicGrossMln,
+    usedPlots,
+    usedGenomicMln,
+    freedPlotsNet: freedPlotsGross - usedPlots,
+    freedGenomicNetMln: round2(freedGenomicGrossMln - usedGenomicMln),
+  };
+
   return {
     freePlots,
     freeBudgetMln: portfolio.profile.freeCycleBudgetMln,
     savings,
     replacements,
     transfers,
+    net,
   };
 }
