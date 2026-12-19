@@ -1,6 +1,6 @@
 import { useState } from 'react';
+import { formatWhen } from '@/engine/format';
 import type { DecisionRecord } from '@/engine/journal';
-import { AssistantChat } from './AssistantChat';
 
 interface JournalPanelProps {
   decisions: DecisionRecord[];
@@ -10,6 +10,8 @@ interface JournalPanelProps {
   onExport: () => void;
   onExportMarkdown: () => void;
 }
+
+const POSITION_STATUSES = ['в работе', 'включён', 'отложен', 'отклонён'] as const;
 
 /** Журнал решений: авто-версии со снапшотом, возражения, экспорт, толкование. */
 export function JournalPanel({
@@ -21,6 +23,11 @@ export function JournalPanel({
   onExportMarkdown,
 }: JournalPanelProps) {
   const [objection, setObjection] = useState('');
+  const statusSummary = activeDecision
+    ? POSITION_STATUSES.map(
+        (status) => `${status}: ${activeDecision.positions.filter((p) => p.status === status).length}`,
+      ).join(' · ')
+    : '';
 
   return (
     <section className="panel">
@@ -47,7 +54,8 @@ export function JournalPanel({
                 className={decision.id === activeDecision?.id ? 'active' : ''}
                 onClick={() => onSelect(decision.id)}
               >
-                {decision.createdAt} · {decision.profileName} · {decision.positions.length} позиций
+                {formatWhen(decision.createdAt)} · {decision.profileName} ·{' '}
+                {decision.positions.length} позиций
               </button>
             </li>
           ))}
@@ -58,6 +66,9 @@ export function JournalPanel({
         <div className="decision">
           <p>
             Снапшот: <code>{activeDecision.snapshot}</code>
+          </p>
+          <p className="muted">
+            Позиций: {activeDecision.positions.length} — {statusSummary}
           </p>
           <table className="positions">
             <thead>
@@ -117,12 +128,6 @@ export function JournalPanel({
       {!activeDecision && decisions.length === 0 && (
         <p className="muted">Решений пока нет — они появятся автоматически при расчёте сценария.</p>
       )}
-
-      <AssistantChat
-        title="Толкование решения"
-        intro="Спросите «объясни решение» или «почему T006 отклонён?»."
-        context={{ decision: activeDecision }}
-      />
     </section>
   );
 }

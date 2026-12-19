@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { yearsLabel, yearsRangeLabel, yearsWord } from './format';
+import { formatLocalDateTime, formatWhen, relativeTime, yearsLabel, yearsRangeLabel, yearsWord } from './format';
 
 describe('склонение «год» (UX-14)', () => {
   it('1 год, 2–4 года, 5–20 лет (учёт 11–14)', () => {
@@ -24,5 +24,36 @@ describe('склонение «год» (UX-14)', () => {
     expect(yearsRangeLabel(8, 12)).toBe('8–12 лет');
     expect(yearsRangeLabel(6, 8)).toBe('6–8 лет');
     expect(yearsRangeLabel(4, 5)).toBe('4–5 лет');
+  });
+});
+
+
+describe('локальное время и relative (UX-21)', () => {
+  const iso = '2026-12-18T19:38:18.137Z';
+  const date = new Date(iso);
+
+  it('formatLocalDateTime: ДД.ММ.ГГГГ ЧЧ:ММ локально, без ISO UTC', () => {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const expected = `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()}, ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    expect(formatLocalDateTime(iso)).toBe(expected);
+    const out = formatLocalDateTime(iso);
+    expect(out).not.toContain('T');
+    expect(out).not.toContain('Z');
+    expect(out).not.toContain('.137');
+  });
+
+  it('relativeTime: только что / минуты / часы / дни / будущее', () => {
+    expect(relativeTime(iso, date)).toBe('только что');
+    expect(relativeTime(iso, new Date(date.getTime() + 5 * 60000))).toBe('5 мин назад');
+    expect(relativeTime(iso, new Date(date.getTime() + 2 * 3600000))).toBe('2 ч назад');
+    expect(relativeTime(iso, new Date(date.getTime() + 3 * 86400000))).toBe('3 дн назад');
+    expect(relativeTime(iso, new Date(date.getTime() - 5 * 60000))).toBe('через 5 мин');
+  });
+
+  it('formatWhen: локальное время + relative в скобках', () => {
+    const out = formatWhen(iso, new Date(date.getTime() + 5 * 60000));
+    expect(out).toContain('(5 мин назад)');
+    expect(out).not.toContain('T');
+    expect(out).not.toContain('Z');
   });
 });

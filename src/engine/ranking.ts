@@ -58,6 +58,10 @@ export interface DirectionEvaluation {
   plotsPerCycle: number;
   capacity: CapacityResult;
   confidence: AggregateTraitView['confidence'];
+  /** Маркеры признака известны? (бейдж «маркеры неизвестны», UX-25). */
+  markersKnown: boolean;
+  /** Флаг низкой уверенности (UX-25). */
+  confidenceFlag: boolean;
   aggregate: AggregateTraitView;
   factors: FactorContribution[];
   transparentScore: number;
@@ -203,6 +207,7 @@ export function evaluateDirection(
     });
   }
   const transparentScore = round2(factors.reduce((sum, f) => sum + f.contribution, 0));
+  const aggregateView = aggregateTrait(trait);
 
   return {
     traitId,
@@ -224,8 +229,10 @@ export function evaluateDirection(
     cycleCostMln: cycleCostMln(trait),
     plotsPerCycle: trait.plotsPerCycle,
     capacity,
-    confidence: aggregateTrait(trait).confidence,
-    aggregate: aggregateTrait(trait),
+    confidence: aggregateView.confidence,
+    markersKnown: trait.markersKnown,
+    confidenceFlag: aggregateView.confidence === 'низкий',
+    aggregate: aggregateView,
     factors,
     transparentScore,
     competition,

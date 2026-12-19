@@ -5,6 +5,12 @@
 import { CATALOG, EFFECTS } from './data';
 import { getRegion } from './references';
 
+export interface CorrelationPoint {
+  regionCode: string;
+  x: number;
+  effect: number;
+}
+
 export interface CorrelationResult {
   key: string;
   label: string;
@@ -12,6 +18,12 @@ export interface CorrelationResult {
   pairs: number;
   correlation: number;
   detail: string;
+  /** Подпись оси X (шкала из листа 05). */
+  xLabel: string;
+  /** Ссылка на листы-источники (UX-25: «ссылка на лист»). */
+  sheetRef: string;
+  /** Точки для мини-scatter: пара «x региона ↔ эффект». */
+  points: CorrelationPoint[];
 }
 
 function pearson(xs: number[], ys: number[]): number {
@@ -48,12 +60,14 @@ interface Pair {
 function correlationBy(
   traitMatcher: (trait: string) => boolean,
   xOf: (regionCode: string) => number | undefined,
+  regionFilter: Set<string> | null,
 ): { traitIds: string[]; pairs: Pair[]; correlation: number } {
   const matched = CATALOG.filter((trait) => traitMatcher(trait.trait));
   const ids = new Set(matched.map((trait) => trait.traitId));
   const pairs: Pair[] = [];
   for (const row of EFFECTS) {
     if (!ids.has(row.traitId) || !row.cultivated || row.effect === null) continue;
+    if (regionFilter && !regionFilter.has(row.regionCode)) continue;
     const x = xOf(row.regionCode);
     if (x === undefined) continue;
     pairs.push({ effect: row.effect, x, regionCode: row.regionCode });
@@ -79,16 +93,25 @@ function extremes(pairs: Pair[]): { min: Pair; max: Pair } | null {
   return { min, max };
 }
 
-export function transparentDependencies(): CorrelationResult[] {
+const SHEET_REF = 'лист 02 «Эффект признак×регион» × лист 05 «Климат»';
+
+/**
+ * Прозрачные зависимости. Передайте `regions`, чтобы примеры и точки брались
+ * из регионов профиля (UX-25), а не со всего справочника.
+ */
+export function transparentDependencies(regions?: string[]): CorrelationResult[] {
+  const regionFilter = regions && regions.length > 0 ? new Set(regions) : null;
   const maturity = correlationBy(
     (trait) => /скороспел/i.test(trait) || /фао/i.test(trait),
     (regionCode) => getRegion(regionCode)?.seasonLengthDays,
+    regionFilter,
   );
   const maturityExtremes = extremes(maturity.pairs);
 
   const drought = correlationBy(
     (trait) => /засух/i.test(trait),
     (regionCode) => getRegion(regionCode)?.droughtIndex,
+    regionFilter,
   );
   const droughtExtremes = extremes(drought.pairs);
 
@@ -102,6 +125,13 @@ export function transparentDependencies(): CorrelationResult[] {
       detail: maturityExtremes
         ? `Сезон короче → эффект выше: ${maturityExtremes.min.regionCode} (${maturityExtremes.min.x} дн) → ${maturityExtremes.min.effect}; ${maturityExtremes.max.regionCode} (${maturityExtremes.max.x} дн) → ${maturityExtremes.max.effect}.`
         : 'нет пар',
+      xLabel: 'Длина сезона, дн',
+      sheetRef: SHEET_REF,
+      points: maturity.pairs.map((pair) => ({
+        regionCode: pair.regionCode,
+        x: pair.x,
+        effect: pair.effect,
+      })),
     },
     {
       key: 'drought-index',
@@ -112,6 +142,13 @@ export function transparentDependencies(): CorrelationResult[] {
       detail: droughtExtremes
         ? `Расчёт: ${droughtExtremes.min.regionCode} (индекс ${droughtExtremes.min.x}) → ${droughtExtremes.min.effect}; ${droughtExtremes.max.regionCode} (индекс ${droughtExtremes.max.x}) → ${droughtExtremes.max.effect}.`
         : 'нет пар',
+      xLabel: 'Индекс засухи',
+      sheetRef: SHEET_REF,
+      points: drought.pairs.map((pair) => ({
+        regionCode: pair.regionCode,
+        x: pair.x,
+        effect: pair.effect,
+      })),
     },
   ];
 }

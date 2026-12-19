@@ -289,6 +289,8 @@ export interface DiscoverResult {
   candidates: DirectionEvaluation[];
   recommended: DirectionEvaluation[];
   deferred: DirectionEvaluation[];
+  /** Все оценённые направления, включая отклонённые (полнота журнала, UX-21). */
+  evaluated: DirectionEvaluation[];
   /** Направления, уже занятые портфелем: «в работе» и цели переадресаций (UX-3). */
   committed: CommittedDirection[];
 }
@@ -303,23 +305,30 @@ export function discoverDirections(
   const committed = committedDirections(profile, portfolio);
   const committedKeys = new Set(committed.map((item) => `${item.traitId}:${item.regionCode}`));
   const candidates: DirectionEvaluation[] = [];
+  const evaluated: DirectionEvaluation[] = [];
   for (const regionCode of targetRegions) {
     for (const trait of CATALOG) {
       if (committedKeys.has(`${trait.traitId}:${regionCode}`)) continue;
       const evaluation = evaluateDirection(trait.traitId, regionCode, profile);
-      if (evaluation && evaluation.gates.effectPositive) {
+      if (!evaluation) continue;
+      evaluated.push(evaluation);
+      if (evaluation.gates.effectPositive) {
         candidates.push(evaluation);
       }
     }
   }
+  const confidenceRank = (level: DirectionEvaluation['confidence']): number =>
+    level === 'высокий' ? 3 : level === 'средний' ? 2 : 1;
   const byScore = (a: DirectionEvaluation, b: DirectionEvaluation): number =>
-    b.transparentScore - a.transparentScore;
+    b.transparentScore - a.transparentScore ||
+    confidenceRank(b.confidence) - confidenceRank(a.confidence);
   return {
     profile,
     regions: targetRegions,
     candidates,
     recommended: candidates.filter((item) => item.status === 'recommend').sort(byScore),
     deferred: candidates.filter((item) => item.status === 'defer').sort(byScore),
+    evaluated,
     committed,
   };
 }

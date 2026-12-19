@@ -49,3 +49,25 @@ describe('изоляция журнала по компании (reqs.md §8)', 
     expect(decisionsForProfile(all, sibir.name)).toEqual([record]);
   });
 });
+
+
+describe('UX-21 — полнота статусов журнала (позиций = оценённых направлений)', () => {
+  it('Discover: evaluated включает отклонённые; журнал фиксирует «отклонён» с причиной', () => {
+    const agrohen = getProfile('АгроГен');
+    const discoverAgro = discoverDirections(agrohen);
+    expect(discoverAgro.evaluated.length).toBeGreaterThan(discoverAgro.candidates.length);
+    expect(discoverAgro.evaluated.some((item) => item.status === 'exclude')).toBe(true);
+
+    const decision = buildDecision({
+      profile: agrohen,
+      evaluations: discoverAgro.evaluated,
+      declaredCapacity: { required: 0, free: agrohen.freePlots, fits: true, deficit: 0 },
+      regions: discoverAgro.regions,
+      now: '2026-12-18T00:00:00.000Z',
+    });
+    expect(decision.positions).toHaveLength(discoverAgro.evaluated.length);
+    const rejected = decision.positions.filter((position) => position.status === 'отклонён');
+    expect(rejected.length).toBeGreaterThan(0);
+    expect(rejected.every((position) => position.reason.length > 0)).toBe(true);
+  });
+});

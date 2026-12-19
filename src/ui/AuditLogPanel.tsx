@@ -6,6 +6,7 @@
  */
 import { useMemo, useState } from 'react';
 import { AUDIT_ACTION_LABELS } from '@/auth/audit';
+import { formatWhen } from '@/engine/format';
 import { useAuth } from '@/auth/AuthContext';
 import type { AuditAction, UserRole } from '@/auth/schema';
 
@@ -74,7 +75,7 @@ export function AuditLogPanel() {
           <tbody>
             {filtered.map((event) => (
               <tr key={event.id}>
-                <td>{event.at}</td>
+                <td>{formatWhen(event.at)}</td>
                 <td>{event.userId}</td>
                 <td>{ROLE_LABELS[event.role]}</td>
                 <td>{AUDIT_ACTION_LABELS[event.action]}</td>

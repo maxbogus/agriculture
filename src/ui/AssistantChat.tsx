@@ -14,13 +14,24 @@ interface AssistantChatProps {
   intro?: string;
   /** Колбэк при распознанном намерении (trait × регион) — для карточки направления. */
   onMatch?: (match: IntentionMatch) => void;
+  /** Общий вопрос-подсказка (одинаков для всех окон). */
+  generalSuggestion?: string;
+  /** Вопрос-подсказка, привязанный к окну, из которого запущен ассистент. */
+  contextualSuggestion?: string;
 }
 
 const DEFAULT_INTRO =
   'Здравствуйте! Опишите намерение словами — например: «пшеница пораньше на Юге». Напишите «что умеешь?» для подсказки.';
 
 /** Чат-эмуляция: детерминированный диалог поверх T0-правил (без сети и LLM). */
-export function AssistantChat({ context = {}, title, intro = DEFAULT_INTRO, onMatch }: AssistantChatProps) {
+export function AssistantChat({
+  context = {},
+  title,
+  intro = DEFAULT_INTRO,
+  onMatch,
+  generalSuggestion,
+  contextualSuggestion,
+}: AssistantChatProps) {
   const [messages, setMessages] = useState<ChatLine[]>([{ role: 'bot', text: intro }]);
   const [input, setInput] = useState('');
   const [suggestions, setSuggestions] = useState<string[]>([]);
@@ -52,6 +63,20 @@ export function AssistantChat({ context = {}, title, intro = DEFAULT_INTRO, onMa
               {suggestion}
             </button>
           ))}
+        </div>
+      )}
+      {(generalSuggestion || contextualSuggestion) && (
+        <div className="row chat__hints">
+          {generalSuggestion && (
+            <button type="button" onClick={() => send(generalSuggestion)}>
+              {generalSuggestion}
+            </button>
+          )}
+          {contextualSuggestion && (
+            <button type="button" onClick={() => send(contextualSuggestion)}>
+              {contextualSuggestion}
+            </button>
+          )}
         </div>
       )}
       <form

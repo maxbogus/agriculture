@@ -2,11 +2,11 @@
   --bg: #f6f7f9;
   --surface: #ffffff;
   --ink: #1c2430;
-  --muted: #6b7686;
+  --muted: #5a6673;
   --line: #d8dee7;
   --accent: #2f6f4f;
   --warn: #b4452b;
-  --defer: #a5771a;
+  --defer: #7f5a13;
   --radius: 10px;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   color: var(--ink);
@@ -490,7 +490,8 @@ button.active {
   align-self: flex-end;
 }
 
-.chat__suggestions {
+.chat__suggestions,
+.chat__hints {
   margin: 6px 0;
 }
 
@@ -677,7 +678,7 @@ caption.sr-only {
   margin-bottom: 0;
 }
 
-/* Глобальный ассистент: оверлей (UX-26). */
+/* Глобальный ассистент: плавающее перетаскиваемое окно (UX-26, единый запуск). */
 .assistant-overlay {
   position: fixed;
   top: 16px;
@@ -697,7 +698,27 @@ caption.sr-only {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   margin-bottom: 8px;
+}
+
+.assistant-overlay__handle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.assistant-overlay__handle:active {
+  cursor: grabbing;
+}
+
+.assistant-overlay__context {
+  font-size: 12px;
+  color: var(--muted);
 }
 
 /* Результат намерения: карточка направления. */
@@ -760,4 +781,157 @@ caption.sr-only {
   border-radius: 999px;
   background: #fbf3df;
   color: var(--defer);
+}
+
+
+/* UX-17: видимый фокус, skip-link, адаптивность. */
+:focus-visible {
+  outline: 3px solid #1a4f8b;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+main:focus {
+  outline: none;
+}
+
+@media (max-width: 720px) {
+  .app {
+    padding: 16px 10px 48px;
+  }
+
+  .app__head h1 {
+    font-size: 20px;
+  }
+
+  .tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .stepper__list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stepper__step {
+    justify-content: flex-start;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .status {
+    margin-left: 0;
+  }
+
+  .plan-summary {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step {
+    animation: none;
+  }
+}
+
+/* UX-10: фильтры, сегменты и пагинация списков. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+  padding: 10px 12px;
+  margin: 12px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+}
+
+.filters select {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.filters label.filters__check {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.segmented button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: #e5f4ec;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* UX-25: мини-scatter зависимостей и ссылка на лист. */
+.scatter {
+  display: block;
+  margin: 6px 0;
+  max-width: 100%;
+}
+
+.sheet-ref {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.defect-cards {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
 }

@@ -37,6 +37,12 @@ export function DirectionCard({
             риск: до {evaluation.termMax} при горизонте {evaluation.horizonYears}
           </span>
         )}
+        {!evaluation.markersKnown && (
+          <span className="status status--warn">маркеры неизвестны</span>
+        )}
+        {evaluation.confidenceFlag && (
+          <span className="status status--warn">низкая уверенность</span>
+        )}
       </header>
 
       <p className={`why why--${evaluation.status}`}>

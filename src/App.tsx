@@ -19,8 +19,8 @@ import type { MlAvailability } from '@/ml/client';
 import { classifyObjection } from '@/ml/rules';
 import { listDecisions, loadDecision, saveDecision } from '@/storage/journalStore';
 import { AccessMatrixPanel } from '@/ui/AccessMatrixPanel';
-import { AssistantChat } from '@/ui/AssistantChat';
-import { AssistantPanel } from '@/ui/AssistantPanel';
+import { AssistantWindow } from '@/ui/AssistantWindow';
+import { GENERAL_HINT, assistantWindowConfig } from '@/ui/assistantWindow';
 import { AuditLogPanel } from '@/ui/AuditLogPanel';
 import { AuthPanel } from '@/ui/AuthPanel';
 import { DataDefectsPanel } from '@/ui/DataDefectsPanel';
@@ -69,8 +69,11 @@ export default function App() {
     () => economicsReport(portfolioResult, discoverResult),
     [portfolioResult, discoverResult],
   );
-  const dependencies = useMemo(() => transparentDependencies(), []);
-  const defects = useMemo(() => collectDataDefects(), []);
+  const dependencies = useMemo(
+    () => transparentDependencies(discoverResult.regions),
+    [discoverResult.regions],
+  );
+  const defects = useMemo(() => collectDataDefects(discoverResult.regions), [discoverResult.regions]);
 
   // Рычаг решения сбрасывается при смене компании (контур изолирован).
   useEffect(() => {
@@ -103,7 +106,7 @@ export default function App() {
       };
     }
     return {
-      evaluations: [...discoverResult.recommended, ...discoverResult.deferred],
+      evaluations: discoverResult.evaluated,
       declaredCapacity: capacityCheck(0, profile.freePlots),
       regions: discoverResult.regions,
       portfolioOrderIds: [] as string[],
@@ -307,9 +310,14 @@ export default function App() {
     ? stepId
     : (journeySteps[0]?.id ?? 'prioritize');
   const activeStepLabel = journeySteps.find((step) => step.id === activeStepId)?.label ?? '';
+  // Ассистент один; окно задаёт режим, подпись и вопрос-подсказку.
+  const assistantConfig = assistantWindowConfig(effectiveTab, effectiveView, activeStepId);
 
   return (
     <div className="app">
+      <a className="skip-link" href="#main-content">
+        Перейти к содержанию
+      </a>
       <header className="app__head">
         <h1>Приоритизация признаков · геномная селекция</h1>
         <p>
@@ -355,6 +363,7 @@ export default function App() {
         )}
       </header>
 
+      <main id="main-content" tabIndex={-1}>
       <nav className="tabs" aria-label="Разделы">
         {tabs.map((item) => (
           <button
@@ -370,17 +379,16 @@ export default function App() {
       </nav>
 
       {assistantOpen && canAssistant && (
-        <div className="assistant-overlay" role="dialog" aria-label="Ассистент">
-          <div className="assistant-overlay__bar">
-            <strong>Ассистент</strong>
-            <button type="button" onClick={() => setAssistantOpen(false)}>
-              Закрыть
-            </button>
-          </div>
-          <AssistantChat
-            context={{ decision: activeDecision, regions: discoverResult.regions }}
-          />
-        </div>
+        <AssistantWindow
+          profile={profile}
+          mode={assistantConfig.mode}
+          context={{ decision: activeDecision, regions: discoverResult.regions }}
+          intro={assistantConfig.intro}
+          contextLabel={assistantConfig.contextLabel}
+          generalHint={GENERAL_HINT}
+          contextualHint={assistantConfig.contextualHint}
+          onClose={() => setAssistantOpen(false)}
+        />
       )}
 
       {effectiveTab === 'cjm' && (
@@ -434,7 +442,16 @@ export default function App() {
               <>
                 <h2 tabIndex={-1}>{activeStepLabel}</h2>
                 <RequireSection section={SECTIONS.ASSISTANT}>
-                  <AssistantPanel profile={profile} />
+                  <div className="panel">
+                    <p className="muted">
+                      Опишите намерение агронома словами — ассистент переведёт его в пару каталога
+                      и покажет региональный эффект и конфликт. Текст только поясняет, числа
+                      считает ядро.
+                    </p>
+                    <button type="button" onClick={() => setAssistantOpen(true)}>
+                      Спросить ассистента
+                    </button>
+                  </div>
                 </RequireSection>
               </>
             )}
@@ -481,7 +498,7 @@ export default function App() {
               <>
                 <h2 tabIndex={-1}>{activeStepLabel}</h2>
                 <RequireSection section={SECTIONS.DEFECTS}>
-                  <DataDefectsPanel defects={defects} />
+                  <DataDefectsPanel defects={defects} cards={planCandidates} />
                 </RequireSection>
                 <RequireSection section={SECTIONS.GLOSSARY}>
                   <GlossaryPanel />
@@ -515,6 +532,7 @@ export default function App() {
           </RequireSection>
         </>
       )}
+      </main>
     </div>
   );
 }
