@@ -12,8 +12,9 @@ import type { DirectionEvaluation } from '@/engine/ranking';
 import { buildPlan } from '@/engine/plan';
 import type { UserDecision } from '@/engine/plan';
 import { discoverDirections, getProfile, portfolioCommitments, prioritizePortfolio } from '@/engine/scenarios';
+import { managerSummaryMarkdown } from '@/engine/summary';
 import { validatePortfolio } from '@/engine/validation';
-import { detectMlTier, loadInBrowserMl, mlStatusLabel } from '@/ml/client';
+import { detectMlTier, loadInBrowserMl } from '@/ml/client';
 import type { MlAvailability } from '@/ml/client';
 import { classifyObjection } from '@/ml/rules';
 import { listDecisions, loadDecision, saveDecision } from '@/storage/journalStore';
@@ -29,6 +30,8 @@ import { EconomicsPanel } from '@/ui/EconomicsPanel';
 import { GlossaryPanel } from '@/ui/GlossaryPanel';
 import { JournalPanel } from '@/ui/JournalPanel';
 import { JourneyStepper } from '@/ui/JourneyStepper';
+import { LandingScreen } from '@/ui/LandingScreen';
+import { MlStatus } from '@/ui/MlStatus';
 import { PortfolioView } from '@/ui/PortfolioView';
 import { RequireSection } from '@/ui/RequireSection';
 import { visibleSteps, visibleTabs } from '@/ui/journey';
@@ -43,11 +46,14 @@ type ViewKey = 'portfolio' | 'discover';
 
 export default function App() {
   const { user, role, signOut, recordAudit } = useAuth();
+  const [landingDone, setLandingDone] = useState(false);
   const [tab, setTab] = useState<AppTabId>('cjm');
   const [view, setView] = useState<ViewKey>('portfolio');
   const [stepId, setStepId] = useState<JourneyStepId>('prioritize');
   const [assistantOpen, setAssistantOpen] = useState(false);
-  const [ml, setMl] = useState<MlAvailability | null>(null);
+  const [ml, setMl] = useState<MlAvailability>(() => detectMlTier());
+  const [mlLoading, setMlLoading] = useState(false);
+  const [mlError, setMlError] = useState<string | null>(null);
   const [decisions, setDecisions] = useState<DecisionRecord[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [planDecisions, setPlanDecisions] = useState<Record<string, UserDecision>>({});
@@ -65,10 +71,6 @@ export default function App() {
   );
   const dependencies = useMemo(() => transparentDependencies(), []);
   const defects = useMemo(() => collectDataDefects(), []);
-
-  useEffect(() => {
-    setMl(detectMlTier());
-  }, []);
 
   // Рычаг решения сбрасывается при смене компании (контур изолирован).
   useEffect(() => {
@@ -238,7 +240,44 @@ export default function App() {
     void recordAudit('export', `протокол ${active.id} (Markdown)`);
   }, [decisions, activeId, recordAudit]);
 
+  const handleLoadMl = useCallback(async () => {
+    setMlLoading(true);
+    setMlError(null);
+    try {
+      const result = await loadInBrowserMl();
+      setMl(result);
+      if (!result.available) {
+        setMlError(result.note);
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      setMlError(`Не удалось загрузить ML-модель: ${message}`);
+    } finally {
+      setMlLoading(false);
+    }
+  }, []);
+
+  const handleExportSummary = useCallback(() => {
+    const markdown = managerSummaryMarkdown({
+      clientLabel: COMPANY_PROFILE_KEY[company],
+      economics,
+      defectsCount: defects.length,
+      dependenciesCount: dependencies.length,
+    });
+    const blob = new Blob([markdown], { type: 'text/markdown' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `summary-${company}.md`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+    void recordAudit('export', 'сводка менеджера (Markdown)');
+  }, [company, economics, defects, dependencies, recordAudit]);
+
   if (user === null) {
+    if (!landingDone) {
+      return <LandingScreen onDone={() => setLandingDone(true)} />;
+    }
     return <AuthPanel />;
   }
 
@@ -258,6 +297,8 @@ export default function App() {
           : null;
   const canLoadMl = role !== null && canAccess(role, SECTIONS.ML_LOAD);
   const canAssistant = role !== null && canAccess(role, SECTIONS.ASSISTANT);
+  const showMoney = role !== null && canAccess(role, SECTIONS.ECONOMICS);
+  const canSummaryExport = role !== null && canAccess(role, SECTIONS.SUMMARY_EXPORT);
 
   const tabs = visibleTabs(role);
   const effectiveTab: AppTabId = tabs.some((item) => item.id === tab) ? tab : 'cjm';
@@ -271,6 +312,9 @@ export default function App() {
     <div className="app">
       <header className="app__head">
         <h1>Приоритизация признаков · геномная селекция</h1>
+        <p>
+          <span className="badge">Демо-режим, данные вымышлены</span>
+        </p>
         <p className="muted">
           Детерминированное ядро считает, ИИ-оболочка объясняет. Данные и модель остаются в
           браузере.
@@ -286,23 +330,27 @@ export default function App() {
             Ассистент
           </button>
         )}
-        <p className="ml">Режим: {mlStatusLabel(ml)}</p>
-        {ml && (
-          <details className="ml-details">
-            <summary>Технические детали</summary>
-            <p className="muted">
-              ступень {ml.tier} · {ml.note}
-            </p>
-          </details>
+        {canSummaryExport && (
+          <button type="button" onClick={handleExportSummary}>
+            Экспорт сводки
+          </button>
         )}
+        <MlStatus ml={ml} loading={mlLoading} error={mlError} />
+        <details className="ml-details">
+          <summary>Технические детали</summary>
+          <p className="muted">
+            ступень {ml.tier} · {ml.note}
+          </p>
+        </details>
         {canLoadMl && (
           <button
             type="button"
+            disabled={mlLoading}
             onClick={() => {
-              void loadInBrowserMl().then(setMl);
+              void handleLoadMl();
             }}
           >
-            Загрузить ML-модель в браузере
+            {mlLoading ? 'Загрузка…' : 'Загрузить ML-модель в браузере'}
           </button>
         )}
       </header>
@@ -367,10 +415,14 @@ export default function App() {
               <span>Регионы профиля: {discoverResult.regions.join(', ')}</span>
               <span>Свободно делянок: {profile.freePlots}</span>
               <span>Занято в работе: {commitments.inWorkPlots}</span>
-              <span>
-                Бюджет: использовано {commitments.inWorkBudgetMln} из{' '}
-                {profile.freeCycleBudgetMln} млн ₽
-              </span>
+              {showMoney ? (
+                <span>
+                  Бюджет: использовано {commitments.inWorkBudgetMln} из{' '}
+                  {profile.freeCycleBudgetMln} млн ₽
+                </span>
+              ) : (
+                <span>Бюджет: скрыто</span>
+              )}
               <span>Горизонт: {profile.planningHorizonYears} лет</span>
             </div>
           </nav>
@@ -391,12 +443,23 @@ export default function App() {
               <>
                 {effectiveView === 'portfolio' && (
                   <RequireSection section={SECTIONS.PORTFOLIO}>
-                    <PortfolioView result={portfolioResult} plan={plan} validation={validation} onDecide={handleDecide} />
+                    <PortfolioView
+                      result={portfolioResult}
+                      plan={plan}
+                      validation={validation}
+                      onDecide={handleDecide}
+                      showMoney={showMoney}
+                    />
                   </RequireSection>
                 )}
                 {effectiveView === 'discover' && (
                   <RequireSection section={SECTIONS.DISCOVER}>
-                    <DiscoverView result={discoverResult} plan={plan} onDecide={handleDecide} />
+                    <DiscoverView
+                      result={discoverResult}
+                      plan={plan}
+                      onDecide={handleDecide}
+                      showMoney={showMoney}
+                    />
                   </RequireSection>
                 )}
               </>

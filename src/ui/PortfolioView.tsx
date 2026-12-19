@@ -13,11 +13,13 @@ export function PortfolioView({
   plan,
   validation,
   onDecide,
+  showMoney = true,
 }: {
   result: PrioritizeResult;
   plan: PlanResult;
   validation: PortfolioValidation;
   onDecide: (key: string, decision: UserDecision) => void;
+  showMoney?: boolean;
 }) {
   const capacity = result.declaredCapacity;
   const newOrderIds = result.orders
@@ -28,7 +30,7 @@ export function PortfolioView({
   return (
     <section className="view">
       <h2 tabIndex={-1}>Сценарий «знаю, чего хочу» — приоритизация портфеля</h2>
-      <PlanSummaryBar summary={plan.summary} />
+      <PlanSummaryBar summary={plan.summary} showMoney={showMoney} />
       <p className={`capacity ${capacity.fits ? 'capacity--ok' : 'capacity--bad'}`}>
         Новые заявки {newOrderIds}: нужно {capacity.required} делянок, свободно {capacity.free},{' '}
         {capacity.fits ? 'влезает' : `дефицит ${capacity.deficit}`}
@@ -58,6 +60,7 @@ export function PortfolioView({
               final={item.final}
               planDecision={planDecision}
               onDecide={key && planDecision ? (decision) => onDecide(key, decision) : undefined}
+              showMoney={showMoney}
             />
           );
         })}

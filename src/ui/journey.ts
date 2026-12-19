@@ -22,7 +22,7 @@ export interface AppTab {
 }
 
 export const APP_TABS: readonly AppTab[] = [
-  { id: 'cjm', label: 'CJM', sections: [] },
+  { id: 'cjm', label: 'Путь решения', sections: [] },
   {
     id: 'journal',
     label: 'Журнал',

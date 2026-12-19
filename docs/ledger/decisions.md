@@ -319,3 +319,19 @@
 **Верификация.** make type-check OK; make test — 24 файла / 143 теста; make build OK (node 24.22.0).
 
 **Задачи.** UX-12 → review.
+
+
+## 2026-12-19 — UX-27/13/16/23: лендинг с видео, жаргон, ML-состояния, RBAC ₽
+
+**Контекст.** Закрытие хвостов бэклога: видео-лендинг перед входом, замена оставшегося жаргона, состояния загрузки ML, консистентность ₽ и демо-бейдж.
+
+**Доработки.**
+- UX-27: `src/ui/LandingScreen.tsx` (видео `public/videos/agrotech-wow.mp4`, autoPlay muted playsInline, кнопка «Пропустить», офлайн-фолбэк); `App.tsx` ветка `user === null` → лендинг → `AuthPanel`; стили `.landing*`; тест `landing.test.tsx`.
+- UX-13: `journey.ts` label «CJM» → «Путь решения»; `JourneyStepper` aria-label «Шаги пути решения»; `mlStatusLabel` без «(T0)»/«WASM/WebGPU».
+- UX-16: `src/ui/MlStatus.tsx` (role=status при загрузке, role=alert при ошибке); `ml` инициализируется `detectMlTier()` (без «проверка…»); кнопка disabled + «Загрузка…»; тест `mlStatus.test.tsx`.
+- UX-23: `showMoney` (по `SECTIONS.ECONOMICS`) проброшен в `DirectionCard`/`PlanSummaryBar`/`TraceCard`/`PortfolioView`/`DiscoverView` — ₽ маскируется «скрыто» (включая `decisionReason`); демо-бейдж «Демо-режим, данные вымышлены»; `SECTIONS.SUMMARY_EXPORT` + `engine/summary.ts` (экспорт сводки менеджеру «Клиент: … (демо)»); доки: разделены UX-гейт и контроль доступа (`permissions.ts`).
+- Тесты: `landing`, `mlStatus`, `money`, `summary`, `permissions` (SUMMARY_EXPORT); обновлены `client.test.ts`, `journey.test.ts`.
+
+**Верификация.** make type-check OK; make test — 28 файлов / 153 теста; make build OK.
+
+**Задачи.** UX-27, UX-13, UX-16, UX-23 → review.

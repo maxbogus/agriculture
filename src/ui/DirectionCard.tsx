@@ -14,9 +14,11 @@ const STATUS_LABEL: Record<DirectionEvaluation['status'], string> = {
 export function DirectionCard({
   evaluation,
   alternative,
+  showMoney = true,
 }: {
   evaluation: DirectionEvaluation;
   alternative?: ReasonAlternative | undefined;
+  showMoney?: boolean;
 }) {
   const headingId = `direction-${evaluation.traitId}-${evaluation.regionCode}`;
   return (
@@ -38,7 +40,7 @@ export function DirectionCard({
       </header>
 
       <p className={`why why--${evaluation.status}`}>
-        <strong>Почему такое решение.</strong> {decisionReason(evaluation, alternative)}
+        <strong>Почему такое решение.</strong> {decisionReason(evaluation, alternative, showMoney)}
       </p>
 
       <dl className="metrics">
@@ -60,7 +62,7 @@ export function DirectionCard({
         </div>
         <div>
           <dt>Геномный анализ</dt>
-          <dd>{evaluation.genomicCostMln} млн ₽</dd>
+          <dd>{showMoney ? `${evaluation.genomicCostMln} млн ₽` : 'скрыто'}</dd>
         </div>
         <div>
           <dt>Делянок</dt>

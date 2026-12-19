@@ -706,3 +706,58 @@ caption.sr-only {
   font-size: 13px;
   color: var(--muted);
 }
+
+/* Лендинг с видео перед входом (UX-27). */
+.landing {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.landing__head h1 {
+  font-size: 24px;
+  margin: 0 0 4px;
+}
+
+.landing__video {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #000;
+}
+
+.landing__actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.landing__actions button {
+  font-size: 15px;
+  padding: 10px 20px;
+  border-color: var(--accent);
+  background: #e5f4ec;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.landing__fallback {
+  padding: 24px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+/* Демо-бейдж (UX-23). */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fbf3df;
+  color: var(--defer);
+}

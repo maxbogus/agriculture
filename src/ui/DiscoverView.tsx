@@ -11,10 +11,12 @@ export function DiscoverView({
   result,
   plan,
   onDecide,
+  showMoney = true,
 }: {
   result: DiscoverResult;
   plan: PlanResult;
   onDecide: (key: string, decision: UserDecision) => void;
+  showMoney?: boolean;
 }) {
   const ordered = [...result.candidates].sort((a, b) => {
     if (a.status !== b.status) return a.status === 'recommend' ? -1 : 1;
@@ -25,7 +27,7 @@ export function DiscoverView({
   return (
     <section className="view">
       <h2 tabIndex={-1}>Сценарий «не знаю, какие признаки» — подбор по каталогу</h2>
-      <PlanSummaryBar summary={plan.summary} />
+      <PlanSummaryBar summary={plan.summary} showMoney={showMoney} />
       <p className="regions">Регионы профиля: {result.regions.join(', ')}</p>
       {result.committed.length > 0 && (
         <p className="muted">
@@ -63,6 +65,7 @@ export function DiscoverView({
               final={deriveFinal(item, [])}
               planDecision={planDecision}
               onDecide={planDecision ? (decision) => onDecide(key, decision) : undefined}
+              showMoney={showMoney}
             />
           );
         })}

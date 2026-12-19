@@ -28,6 +28,7 @@ const SECTION_LABELS: Record<SectionKey, string> = {
   [SECTIONS.ACCESS]: 'Матрица доступа',
   [SECTIONS.AUDIT]: 'Журнал доступа',
   [SECTIONS.GLOSSARY]: 'Глоссарий',
+  [SECTIONS.SUMMARY_EXPORT]: 'Экспорт сводки (менеджер)',
 };
 
 export function AccessMatrixPanel() {

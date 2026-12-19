@@ -28,6 +28,7 @@ export function signedEffect(value: number): string {
 export function decisionReason(
   evaluation: DirectionEvaluation,
   alternative?: ReasonAlternative,
+  showMoney = true,
 ): string {
   const effectText = evaluation.effect === null ? '—' : signedEffect(evaluation.effect);
   const confidence = confidenceLabel(evaluation.confidence);
@@ -36,7 +37,8 @@ export function decisionReason(
   const horizon = evaluation.horizonYears;
 
   if (evaluation.status === 'recommend') {
-    return `Рекомендовано: эффект ${effectText}, уверенность ${confidence}, ниша ${niche}, влезает в ${evaluation.plotsPerCycle} делянок и ${ruNumber(evaluation.genomicCostMln)} млн ₽, срок ${term} в горизонте ${horizon} лет`;
+    const budget = showMoney ? ` и ${ruNumber(evaluation.genomicCostMln)} млн ₽` : '';
+    return `Рекомендовано: эффект ${effectText}, уверенность ${confidence}, ниша ${niche}, влезает в ${evaluation.plotsPerCycle} делянок${budget}, срок ${term} в горизонте ${horizon} лет`;
   }
 
   if (evaluation.status === 'exclude') {

@@ -4,6 +4,11 @@
  * В `agriculture` нет роутера — секции переключаются состоянием, поэтому
  * матрица гейтит секции и действия (`SECTIONS`), а не маршруты. Это
  * единственный источник правды для фильтрации UI и гарда секций.
+ *
+ * Разделение понятий (UX-23): «UX-гейт» — что скрыто/замаскировано в
+ * интерфейсе (например, ₽ без секции ECONOMICS); «контроль доступа» — сама
+ * матрица `ROLE_PERMISSIONS` и гард `RequireSection`, определяющие, что роли
+ * разрешено. Оба опираются на один источник правды `canAccess(role, section)`.
  */
 import type { UserRole } from './schema';
 
@@ -22,6 +27,7 @@ export const SECTIONS = {
   ACCESS: 'access',
   AUDIT: 'audit',
   GLOSSARY: 'glossary',
+  SUMMARY_EXPORT: 'summary.export',
 } as const;
 
 export type SectionKey = (typeof SECTIONS)[keyof typeof SECTIONS];
@@ -47,6 +53,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, readonly SectionKey[]> = {
     SECTIONS.ACCESS,
     SECTIONS.AUDIT,
     SECTIONS.GLOSSARY,
+    SECTIONS.SUMMARY_EXPORT,
   ],
   breeder: [
     SECTIONS.PORTFOLIO,
@@ -63,6 +70,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, readonly SectionKey[]> = {
     SECTIONS.ACCESS,
     SECTIONS.AUDIT,
     SECTIONS.GLOSSARY,
+    SECTIONS.SUMMARY_EXPORT,
   ],
 };
 

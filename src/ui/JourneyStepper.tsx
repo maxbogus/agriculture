@@ -12,7 +12,7 @@ export interface JourneyStepperProps {
 
 export function JourneyStepper({ steps, currentId, onSelect }: JourneyStepperProps) {
   return (
-    <nav className="stepper stepper--flat" aria-label="Задачи CJM">
+    <nav className="stepper stepper--flat" aria-label="Шаги пути решения">
       <ol className="stepper__list">
         {steps.map((step, index) => (
           <li key={step.id}>

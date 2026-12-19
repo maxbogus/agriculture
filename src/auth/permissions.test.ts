@@ -39,4 +39,10 @@ describe('RBAC permissions', () => {
       ['breeder', 'director', 'platform-manager'].sort(),
     );
   });
+
+  it('экспорт сводки — у менеджера и директора, не у агронома', () => {
+    expect(canAccess('platform-manager', SECTIONS.SUMMARY_EXPORT)).toBe(true);
+    expect(canAccess('director', SECTIONS.SUMMARY_EXPORT)).toBe(true);
+    expect(canAccess('breeder', SECTIONS.SUMMARY_EXPORT)).toBe(false);
+  });
 });

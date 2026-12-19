@@ -27,6 +27,7 @@ export interface TraceCardProps {
   /** Вердикт аллокации (UX-2). Если задан — «Решение» и рычаг берутся из него. */
   planDecision?: PlanDecision | undefined;
   onDecide?: ((decision: UserDecision) => void) | undefined;
+  showMoney?: boolean;
 }
 
 /** Карточка-трейс: что запросили → что рекомендовано → с чем идём в итоговый заказ. */
@@ -39,6 +40,7 @@ export function TraceCard({
   final,
   planDecision,
   onDecide,
+  showMoney = true,
 }: TraceCardProps) {
   const availableAlternative = alternatives.find((item) => item.available);
   const alternative = availableAlternative ?? alternatives[0];
@@ -84,7 +86,11 @@ export function TraceCard({
       <div className="trace__stage">
         <h4>2. Рекомендация</h4>
         {evaluation ? (
-          <DirectionCard evaluation={evaluation} alternative={availableAlternative} />
+          <DirectionCard
+            evaluation={evaluation}
+            alternative={availableAlternative}
+            showMoney={showMoney}
+          />
         ) : (
           <p className="muted">Направление не распознано в каталоге.</p>
         )}

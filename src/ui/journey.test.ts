@@ -8,8 +8,11 @@ const stepIds = (role: UserRole | null, branch?: ScenarioBranch): string[] =>
 const tabIds = (role: UserRole | null): string[] => visibleTabs(role).map((tab) => tab.id);
 
 describe('UX-26 — вкладки и плоские шаги CJM', () => {
-  it('верхние вкладки: CJM, Журнал, Доступы', () => {
+  it('верхние вкладки: путь решения, Журнал, Доступы', () => {
     expect(APP_TABS.map((tab) => tab.id)).toEqual(['cjm', 'journal', 'access']);
+    const pathTab = APP_TABS.find((tab) => tab.id === 'cjm');
+    expect(pathTab?.label).toBe('Путь решения');
+    expect(pathTab?.label).not.toBe('CJM');
   });
 
   it('шаги CJM: намерение (вход Подбора), приоритизация, обоснование, данные', () => {

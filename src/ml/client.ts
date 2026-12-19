@@ -17,12 +17,11 @@ export interface MlAvailability {
 
 /** Человекочитаемый статус ML-режима для шапки (UX-6). */
 export function mlStatusLabel(ml: MlAvailability | null): string {
-  if (!ml) return 'проверка…';
+  if (!ml) return 'базовые правила. ML-модель не загружена';
   if (ml.available) {
-    const backend = ml.tier === 'T2' ? 'WebGPU' : ml.tier === 'T1' ? 'WASM' : 'правила';
-    return `ML загружена (${backend})`;
+    return 'ML-модель загружена в браузере';
   }
-  return 'базовые правила (T0). ML-модель не загружена';
+  return 'базовые правила. ML-модель не загружена';
 }
 
 function deviceSignals(): DeviceSignals {
