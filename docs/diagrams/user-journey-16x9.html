@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>User journey map · 16:9</title>
+<!-- Slide asset 1920x1080 (16:9). Render: google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1920,1080 --screenshot=user-journey-16x9.png file://.../user-journey-16x9.html -->
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #1c2430;
+    --muted: #6b7686;
+    --line: #d8dee7;
+    --accent: #2f6f4f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DejaVu Sans', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+
+  .title-block { position: absolute; left: 64px; top: 34px; }
+  .eyebrow { font-size: 19px; font-weight: 700; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+  h1 { margin-top: 6px; font-size: 44px; line-height: 1.1; letter-spacing: -0.5px; }
+  .subtitle { margin-top: 8px; font-size: 21px; color: var(--muted); }
+
+  .lanes { position: absolute; left: 64px; top: 180px; width: 1792px; height: 860px; display: flex; flex-direction: column; gap: 24px; }
+  .lane { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 16px 26px; background: var(--surface); border: 1px solid var(--line); border-left: 8px solid var(--lc); border-radius: 22px; box-shadow: 0 1px 2px rgba(16,24,32,.06); }
+  .lane__head { display: flex; align-items: center; gap: 16px; }
+  .lane__title { font-size: 24px; font-weight: 700; white-space: nowrap; }
+  .lane__tag { font-size: 15px; font-weight: 600; color: var(--muted); background: #eef2f5; border-radius: 999px; padding: 3px 10px; margin-left: 2px; }
+  .lane__meta { font-size: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lane__goal { margin-left: auto; font-size: 17px; font-weight: 700; color: var(--lc); background: var(--lcbg); border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
+
+  .steps { flex: 1; min-height: 0; display: flex; gap: 16px; margin-top: 14px; }
+  .step { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 16px 14px; background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 14px; }
+  .step__top { display: flex; align-items: center; gap: 8px; }
+  .step__num { width: 32px; height: 32px; border-radius: 50%; background: var(--c); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; flex: 0 0 auto; }
+  .step__stage { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--c); line-height: 1.1; }
+  .step__text { font-size: 19px; font-weight: 700; line-height: 1.22; color: var(--ink); }
+  .step__note { font-size: 15px; line-height: 1.25; color: var(--muted); }
+  .step:not(:last-child)::after { content: ''; position: absolute; right: -12px; top: 50%; width: 8px; height: 8px; border-top: 2px solid #9aa9b5; border-right: 2px solid #9aa9b5; transform: translateY(-50%) rotate(45deg); }
+
+  .lane__foot { margin-top: auto; padding: 9px 16px; border-radius: 12px; background: var(--lcbg); color: var(--lc); font-size: 17px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="title-block">
+    <div class="eyebrow">User journey map</div>
+    <h1>Путь пользователя: два профиля, два сценария</h1>
+    <div class="subtitle">АгроГен-Поволжье — выбрать из избытка · Сибирь-Агро — понять, что запускаемо · от триггера до возврата</div>
+  </div>
+
+  <div class="lanes">
+    <div class="lane" style="--lc:#2f6f4f; --lcbg:#eaf4ef;">
+      <div class="lane__head">
+        <div class="lane__title">АгроГен-Поволжье <span class="lane__tag">крупный центр</span></div>
+        <div class="lane__meta">12 программ · 380 / 1400 делянок · бюджет 12 млн ₽ · горизонт 10 лет · 2 сезона истории</div>
+        <div class="lane__goal">Цель · выбрать из избытка</div>
+      </div>
+      <div class="steps">
+        <div class="step" style="--c:#6b7686">
+          <div class="step__top"><span class="step__num">1</span><span class="step__stage">Триггер</span></div>
+          <div class="step__text">Новый цикл</div>
+          <div class="step__note">планирование следующего цикла</div>
+        </div>
+        <div class="step" style="--c:#6b7686">
+          <div class="step__top"><span class="step__num">2</span><span class="step__stage">Вход</span></div>
+          <div class="step__text">Профиль центра</div>
+          <div class="step__note">380 из 1400 делянок · 3 региона</div>
+        </div>
+        <div class="step" style="--c:#2563eb">
+          <div class="step__top"><span class="step__num">3</span><span class="step__stage">Портфель</span></div>
+          <div class="step__text">Заявленные заказы</div>
+          <div class="step__note">P01…P05 · 510 делянок заявлено</div>
+        </div>
+        <div class="step" style="--c:#b4452b">
+          <div class="step__top"><span class="step__num">4</span><span class="step__stage">Инсайт</span></div>
+          <div class="step__text">P03 −0.89 — потеря</div>
+          <div class="step__note">дефицит 130 делянок</div>
+        </div>
+        <div class="step" style="--c:#2f6f4f">
+          <div class="step__top"><span class="step__num">5</span><span class="step__stage">Проверка</span></div>
+          <div class="step__text">Вклад факторов</div>
+          <div class="step__note">корреляции и зависимости раскрыты</div>
+        </div>
+        <div class="step" style="--c:#a5771a">
+          <div class="step__top"><span class="step__num">6</span><span class="step__stage">Возражение</span></div>
+          <div class="step__text">«Освободим 100»</div>
+          <div class="step__note">переопределение пишется в журнал</div>
+        </div>
+        <div class="step" style="--c:#2f6f4f">
+          <div class="step__top"><span class="step__num">7</span><span class="step__stage">Решение</span></div>
+          <div class="step__text">Решение + снапшот</div>
+          <div class="step__note">причина и автор фиксируются</div>
+        </div>
+        <div class="step" style="--c:#2f6f4f">
+          <div class="step__top"><span class="step__num">8</span><span class="step__stage">Экспорт</span></div>
+          <div class="step__text">Протокол</div>
+          <div class="step__note">для защиты перед руководством</div>
+        </div>
+        <div class="step" style="--c:#7c3aed">
+          <div class="step__top"><span class="step__num">9</span><span class="step__stage">Возврат</span></div>
+          <div class="step__text">Через сезон</div>
+          <div class="step__note">основания восстанавливаются</div>
+        </div>
+      </div>
+      <div class="lane__foot">Итог: обоснованный выбор + снапшот · через сезон основания восстанавливаются из журнала.</div>
+    </div>
+
+    <div class="lane" style="--lc:#2563eb; --lcbg:#eaf1fb;">
+      <div class="lane__head">
+        <div class="lane__title">Сибирь-Агро <span class="lane__tag">малый центр</span></div>
+        <div class="lane__meta">3 программы · 120 / 260 делянок · бюджет 4 млн ₽ · горизонт 6 лет · истории нет</div>
+        <div class="lane__goal">Цель · понять, что запускаемо</div>
+      </div>
+      <div class="steps">
+        <div class="step" style="--c:#6b7686">
+          <div class="step__top"><span class="step__num">1</span><span class="step__stage">Триггер</span></div>
+          <div class="step__text">Первый цикл</div>
+          <div class="step__note">выход на платформу без истории</div>
+        </div>
+        <div class="step" style="--c:#6b7686">
+          <div class="step__top"><span class="step__num">2</span><span class="step__stage">Вход</span></div>
+          <div class="step__text">Профиль центра</div>
+          <div class="step__note">120 из 260 делянок · ЗСБ, УРЛ</div>
+        </div>
+        <div class="step" style="--c:#2563eb">
+          <div class="step__top"><span class="step__num">3</span><span class="step__stage">Подбор</span></div>
+          <div class="step__text">Каталог × регионы</div>
+          <div class="step__note">22 пары с положительным эффектом</div>
+        </div>
+        <div class="step" style="--c:#b4452b">
+          <div class="step__top"><span class="step__num">4</span><span class="step__stage">Реальность</span></div>
+          <div class="step__text">Ни одна не влезает</div>
+          <div class="step__note">минимум 200 делянок при 120 свободных</div>
+        </div>
+        <div class="step" style="--c:#a5771a">
+          <div class="step__top"><span class="step__num">5</span><span class="step__stage">Дефицит</span></div>
+          <div class="step__text">Точный расчёт</div>
+          <div class="step__note">T020 −90 · T011 −80 делянок</div>
+        </div>
+        <div class="step" style="--c:#a5771a">
+          <div class="step__top"><span class="step__num">6</span><span class="step__stage">Отложено</span></div>
+          <div class="step__text">Условие возврата</div>
+          <div class="step__note">вернётся при освобождении мощностей</div>
+        </div>
+        <div class="step" style="--c:#7c3aed">
+          <div class="step__top"><span class="step__num">7</span><span class="step__stage">Возврат</span></div>
+          <div class="step__text">При освобождении</div>
+          <div class="step__note">возврат, когда появятся мощности</div>
+        </div>
+      </div>
+      <div class="lane__foot">Итог: не 22 отказа, а точный дефицит и условие возврата (T020 −90, T011 −80).</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
+

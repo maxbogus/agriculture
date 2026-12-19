@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Use cases · 16:9</title>
+<!-- Slide 16:9 (1920x1080). Render with headless Chrome; command in the commit/report. -->
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #1c2430;
+    --muted: #6b7686;
+    --line: #d8dee7;
+    --accent: #2f6f4f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DejaVu Sans', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+
+  .title-block { position: absolute; left: 64px; top: 34px; }
+  .eyebrow { font-size: 19px; font-weight: 700; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+  h1 { margin-top: 6px; font-size: 44px; line-height: 1.1; letter-spacing: -0.5px; }
+  .subtitle { margin-top: 8px; font-size: 21px; color: var(--muted); }
+
+  .actors { position: absolute; left: 64px; top: 180px; width: 350px; height: 860px; display: flex; flex-direction: column; gap: 20px; }
+  .actor {
+    position: relative; z-index: 3; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    padding: 16px 20px; background: var(--surface); border: 1px solid var(--line);
+    border-left: 7px solid var(--c); border-radius: 16px; box-shadow: 0 1px 2px rgba(16,24,32,.06);
+  }
+  .actor__top { display: flex; align-items: center; gap: 10px; }
+  .actor__id { font-size: 20px; font-weight: 700; color: var(--c); }
+  .actor__role { font-size: 14px; font-weight: 600; color: var(--muted); background: #f1f4f7; border-radius: 6px; padding: 3px 8px; font-family: 'DejaVu Sans Mono', ui-monospace, monospace; }
+  .actor__name { font-size: 24px; font-weight: 700; line-height: 1.15; }
+  .actor__desc { font-size: 18px; line-height: 1.25; color: var(--muted); }
+
+  .boundary { position: absolute; left: 470px; top: 180px; width: 1386px; height: 860px; z-index: 0;
+    border: 2px solid #a9c6b6; border-radius: 26px; background: rgba(255,255,255,.62); }
+  .boundary__label { position: absolute; left: 44px; top: -15px; padding: 0 14px; background: var(--bg);
+    font-size: 20px; font-weight: 700; color: var(--accent); }
+
+  .ucs { position: absolute; left: 534px; top: 242px; width: 1282px; height: 762px; z-index: 3;
+    display: flex; flex-direction: column; gap: 12px; }
+  .uc { flex: 1; display: flex; align-items: center; gap: 20px; padding: 0 22px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(16,24,32,.05); }
+  .uc__id { flex: 0 0 auto; min-width: 92px; text-align: center; font-size: 20px; font-weight: 700; color: var(--accent);
+    background: #eaf2ee; border-radius: 999px; padding: 8px 12px; }
+  .uc__body { flex: 1 1 auto; min-width: 0; }
+  .uc__title { font-size: 26px; font-weight: 700; line-height: 1.12; }
+  .uc__sub { margin-top: 4px; font-size: 18px; line-height: 1.2; color: var(--muted); }
+  .uc__actors { flex: 0 0 auto; display: flex; gap: 8px; }
+  .chip { font-size: 17px; font-weight: 700; color: #fff; background: var(--c); border-radius: 999px; padding: 5px 12px; }
+
+  svg.edges { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 2; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="title-block">
+    <div class="eyebrow">Use cases</div>
+    <h1>Модуль приоритизации: сценарии и акторы</h1>
+    <div class="subtitle">4 актора · 7 сценариев · личный кабинет local-first · цвет связи = актор</div>
+  </div>
+
+  <div class="actors">
+    <div class="actor" data-actor="P-1" style="--c:#2f6f4f">
+      <div class="actor__top"><span class="actor__id">P-1</span><span class="actor__role">director</span></div>
+      <div class="actor__name">Руководитель программы</div>
+      <div class="actor__desc">ЛПР: финальный выбор и причина за ним</div>
+    </div>
+    <div class="actor" data-actor="P-4" style="--c:#7c3aed">
+      <div class="actor__top"><span class="actor__id">P-4</span><span class="actor__role">platform-manager</span></div>
+      <div class="actor__name">Менеджер платформы «Пластилин»</div>
+      <div class="actor__desc">Внутренний стейкхолдер: объяснить ценность клиенту</div>
+    </div>
+    <div class="actor" data-actor="P-2" style="--c:#2563eb">
+      <div class="actor__top"><span class="actor__id">P-2</span><span class="actor__role">breeder</span></div>
+      <div class="actor__name">Агроном / селекционер</div>
+      <div class="actor__desc">Поставщик входа: намерение → пара, не ЛПР</div>
+    </div>
+    <div class="actor" data-actor="P-3" style="--c:#a5771a">
+      <div class="actor__top"><span class="actor__id">P-3</span><span class="actor__role">director · Сибирь</span></div>
+      <div class="actor__name">Новый клиент (малый центр)</div>
+      <div class="actor__desc">Профиль «Сибирь-Агро»: понять, что запускаемо</div>
+    </div>
+  </div>
+
+  <div class="boundary">
+    <div class="boundary__label">Модуль приоритизации · личный кабинет (local-first)</div>
+  </div>
+
+  <div class="ucs">
+    <div class="uc" data-uc="UC-1">
+      <div class="uc__id">UC-1</div>
+      <div class="uc__body">
+        <div class="uc__title">Приоритизация портфеля</div>
+        <div class="uc__sub">«Знаю, чего хочу»: культура, признаки, регион, срок · основной сценарий АгроГен</div>
+      </div>
+      <div class="uc__actors"><span class="chip" style="--c:#2f6f4f">P-1</span></div>
+    </div>
+    <div class="uc" data-uc="UC-3">
+      <div class="uc__id">UC-3</div>
+      <div class="uc__body">
+        <div class="uc__title">Обоснование и возражение</div>
+        <div class="uc__sub">Вклад факторов прозрачен · возражение → переопределение</div>
+      </div>
+      <div class="uc__actors"><span class="chip" style="--c:#2f6f4f">P-1</span><span class="chip" style="--c:#7c3aed">P-4</span></div>
+    </div>
+    <div class="uc" data-uc="UC-6">
+      <div class="uc__id">UC-6</div>
+      <div class="uc__body">
+        <div class="uc__title">Фиксация решения со снапшотом</div>
+        <div class="uc__sub">Журнал решений, снапшот, экспорт протокола</div>
+      </div>
+      <div class="uc__actors"><span class="chip" style="--c:#2f6f4f">P-1</span></div>
+    </div>
+    <div class="uc" data-uc="UC-4">
+      <div class="uc__id">UC-4</div>
+      <div class="uc__body">
+        <div class="uc__title">Агрегированная достижимость</div>
+        <div class="uc__sub">Наружу — только агрегат: уверенность, срок min–max</div>
+      </div>
+      <div class="uc__actors"><span class="chip" style="--c:#2563eb">P-2</span></div>
+    </div>
+    <div class="uc" data-uc="UC-7">
+      <div class="uc__id">UC-7</div>
+      <div class="uc__body">
+        <div class="uc__title">Намерение агронома → пара каталога</div>
+        <div class="uc__sub">Свободная формулировка → trait_id + регион</div>
+      </div>
+      <div class="uc__actors"><span class="chip" style="--c:#2563eb">P-2</span></div>
+    </div>
+    <div class="uc" data-uc="UC-2">
+      <div class="uc__id">UC-2</div>
+      <div class="uc__body">
+        <div class="uc__title">Подбор по каталогу</div>
+        <div class="uc__sub">«Не знаю признаки»: по региону и стратегии · основной сценарий нового клиента</div>
+      </div>
+      <div class="uc__actors"><span class="chip" style="--c:#a5771a">P-3</span></div>
+    </div>
+    <div class="uc" data-uc="UC-5">
+      <div class="uc__id">UC-5</div>
+      <div class="uc__body">
+        <div class="uc__title">Стартовая рекомендация без истории</div>
+        <div class="uc__sub">Ответ малому клиенту без данных прошлых сезонов</div>
+      </div>
+      <div class="uc__actors"><span class="chip" style="--c:#a5771a">P-3</span></div>
+    </div>
+  </div>
+
+  <svg class="edges" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+<script>
+  const COLORS = { 'P-1': '#2f6f4f', 'P-4': '#7c3aed', 'P-2': '#2563eb', 'P-3': '#a5771a' };
+  const LINKS = [
+    ['P-1', 'UC-1'], ['P-1', 'UC-3'], ['P-1', 'UC-6'],
+    ['P-2', 'UC-4'], ['P-2', 'UC-7'],
+    ['P-3', 'UC-2'], ['P-3', 'UC-5'],
+    ['P-4', 'UC-3'],
+  ];
+  function drawEdges() {
+    const stage = document.querySelector('.stage');
+    const svg = document.querySelector('svg.edges');
+    const s = stage.getBoundingClientRect();
+    const ns = 'http://www.w3.org/2000/svg';
+    svg.innerHTML = '';
+    const defs = document.createElementNS(ns, 'defs');
+    for (const [id, color] of Object.entries(COLORS)) {
+      const m = document.createElementNS(ns, 'marker');
+      m.setAttribute('id', 'arrow-' + id);
+      m.setAttribute('viewBox', '0 0 10 10');
+      m.setAttribute('refX', '8.5');
+      m.setAttribute('refY', '5');
+      m.setAttribute('markerWidth', '7');
+      m.setAttribute('markerHeight', '7');
+      m.setAttribute('orient', 'auto');
+      const p = document.createElementNS(ns, 'path');
+      p.setAttribute('d', 'M0,0 L10,5 L0,10 Z');
+      p.setAttribute('fill', color);
+      m.appendChild(p);
+      defs.appendChild(m);
+    }
+    svg.appendChild(defs);
+    for (const [actor, uc] of LINKS) {
+      const a = document.querySelector('[data-actor="' + actor + '"]');
+      const u = document.querySelector('[data-uc="' + uc + '"]');
+      if (!a || !u) continue;
+      const ar = a.getBoundingClientRect();
+      const ur = u.getBoundingClientRect();
+      const x1 = ar.right - s.left;
+      const y1 = ar.top + ar.height / 2 - s.top;
+      const x2 = ur.left - s.left - 3;
+      const y2 = ur.top + ur.height / 2 - s.top;
+      const mid = (x1 + x2) / 2;
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' C ' + mid + ' ' + y1 + ', ' + mid + ' ' + y2 + ', ' + x2 + ' ' + y2);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', COLORS[actor]);
+      path.setAttribute('stroke-width', '2.6');
+      path.setAttribute('stroke-linecap', 'round');
+      path.setAttribute('opacity', '0.9');
+      path.setAttribute('marker-end', 'url(#arrow-' + actor + ')');
+      svg.appendChild(path);
+      const dot = document.createElementNS(ns, 'circle');
+      dot.setAttribute('cx', x1);
+      dot.setAttribute('cy', y1);
+      dot.setAttribute('r', '4.5');
+      dot.setAttribute('fill', COLORS[actor]);
+      svg.appendChild(dot);
+    }
+  }
+  drawEdges();
+  window.addEventListener('load', drawEdges);
+  window.addEventListener('resize', drawEdges);
+</script>
+</body>
+</html>
