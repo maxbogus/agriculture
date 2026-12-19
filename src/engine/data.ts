@@ -32,3 +32,8 @@ export const PHYTOSANITARY = phytosanitaryJson as unknown as PhytoRow[];
 export const GOSREGISTER = gosregisterJson as unknown as GosregisterRow[];
 export const IMPORTS = importsJson as unknown as ImportRow[];
 export const SOWN_YIELD = sownYieldJson as unknown as SownYieldRow[];
+
+/** Портфель компании: заказы, привязанные к компании (изоляция контуров, reqs.md §8). */
+export function portfolioForCompany(company: string): PortfolioOrder[] {
+  return PORTFOLIO.filter((order) => order.company === company);
+}

@@ -24,6 +24,15 @@ OUT_DIR = ROOT / "src" / "data"
 #: Пустая интерпретация эффекта = культура в регионе не возделывается.
 NOT_CULTIVATED = "культура не возделывается"
 
+#: Компания-владелец профиля (лист 03 не содержит колонки компании — по названию).
+_COMPANY_BY_NAME = {
+    "Селекционный центр «АгроГен-Поволжье»": "agrogen",
+    "Селекционный центр «Сибирь-Агро»": "sibir",
+}
+
+#: Портфель кейса (лист 04) принадлежит АгроГен-Поволжью.
+_PORTFOLIO_COMPANY = "agrogen"
+
 
 def _is_empty(value: Any) -> bool:
     return value is None or (isinstance(value, str) and value.strip() == "")
@@ -198,6 +207,8 @@ def extract_profiles(ws) -> list[dict[str, Any]]:
         current[mapped] = _num(value) if mapped in _PROFILE_NUMERIC else _s(value)
     if current:
         profiles.append(current)
+    for profile in profiles:
+        profile["company"] = _COMPANY_BY_NAME.get(profile.get("name", ""), "")
     return profiles
 
 
@@ -217,6 +228,7 @@ def extract_portfolio(ws) -> list[dict[str, Any]]:
                 "cycleYears": _num(row[5]),
                 "costRelative": _s(row[6]),
                 "comment": _s(row[7]),
+                "company": _PORTFOLIO_COMPANY,
             }
         )
     return out

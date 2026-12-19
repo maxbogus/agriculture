@@ -1,5 +1,8 @@
 /** Типы данных кейса (см. `data.xlsx`, лист `00_README`). */
 
+/** Компания-клиент (изоляция контуров, reqs.md §8). */
+export type ClientCompany = 'agrogen' | 'sibir';
+
 /** Смысл регионального эффекта признака (лист 02). */
 export type Interpretation =
   | 'прибавка'
@@ -46,6 +49,8 @@ export interface EffectRow {
 /** Профиль клиента (лист 03). */
 export interface ClientProfile {
   name: string;
+  /** Компания-владелец профиля (изоляция контуров). */
+  company: ClientCompany;
   orgType: string;
   scale: string;
   annualGenomicBudgetMln: number;
@@ -65,6 +70,8 @@ export interface ClientProfile {
 /** Заказ в портфеле (лист 04). */
 export interface PortfolioOrder {
   orderId: string;
+  /** Компания-владелец заказа (изоляция контуров). */
+  company: ClientCompany;
   culture: string;
   traitName: string;
   status: string;

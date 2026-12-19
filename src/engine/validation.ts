@@ -1,5 +1,5 @@
 /** Валидация данных компании: регион∈профиль, Σ«в работе»≤ёмкость, баланс (UX-19). */
-import { PORTFOLIO } from './data';
+import { portfolioForCompany } from './data';
 import {
   getCatalogTrait,
   resolveProfileRegions,
@@ -73,7 +73,7 @@ function orderPlots(traitId: string | null): number {
  */
 export function validatePortfolio(
   profile: ClientProfile,
-  portfolio: PortfolioOrder[] = PORTFOLIO,
+  portfolio: PortfolioOrder[] = portfolioForCompany(profile.company),
 ): PortfolioValidation {
   const regions = resolveProfileRegions(profile);
   const orders: OrderValidation[] = portfolio.map((order) => {

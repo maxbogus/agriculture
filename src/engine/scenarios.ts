@@ -1,5 +1,5 @@
 /** Сценарии входа: «знаю, чего хочу» (портфель) и «не знаю, какие признаки» (каталог). */
-import { CATALOG, PORTFOLIO, PROFILES } from './data';
+import { CATALOG, PROFILES, portfolioForCompany } from './data';
 import { capacityCheck, round2 } from './core';
 import { evaluateDirection } from './ranking';
 import type { DirectionEvaluation } from './ranking';
@@ -197,7 +197,7 @@ export interface CommittedDirection {
  */
 export function committedDirections(
   profile: ClientProfile,
-  portfolio: PortfolioOrder[] = PORTFOLIO,
+  portfolio: PortfolioOrder[] = portfolioForCompany(profile.company),
 ): CommittedDirection[] {
   const profileRegions = resolveProfileRegions(profile);
   const out: CommittedDirection[] = [];
@@ -205,9 +205,11 @@ export function committedDirections(
     const traitId = resolveTraitId(order.culture, order.traitName);
     if (!traitId) continue;
     if (order.status === 'в работе') {
+      const regionCode = resolveRegionCode(order.targetRegionCode) ?? order.targetRegionCode;
+      if (!profileRegions.includes(regionCode)) continue;
       out.push({
         traitId,
-        regionCode: order.targetRegionCode,
+        regionCode,
         kind: 'inWork',
         sourceOrderId: order.orderId,
       });
@@ -236,7 +238,7 @@ export function commitmentLabel(commitment: CommittedDirection): string {
 /** Сценарий «знаю, чего хочу»: приоритизация заявленного портфеля. */
 export function prioritizePortfolio(
   profile: ClientProfile,
-  portfolio: PortfolioOrder[] = PORTFOLIO,
+  portfolio: PortfolioOrder[] = portfolioForCompany(profile.company),
 ): PrioritizeResult {
   const profileRegions = resolveProfileRegions(profile);
   const validPortfolio = portfolio.filter((order) =>
@@ -299,7 +301,7 @@ export interface DiscoverResult {
 export function discoverDirections(
   profile: ClientProfile,
   regions?: string[],
-  portfolio: PortfolioOrder[] = PORTFOLIO,
+  portfolio: PortfolioOrder[] = portfolioForCompany(profile.company),
 ): DiscoverResult {
   const targetRegions = regions ?? resolveProfileRegions(profile);
   const committed = committedDirections(profile, portfolio);

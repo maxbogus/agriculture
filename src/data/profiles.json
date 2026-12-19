@@ -14,7 +14,8 @@
     "growthChambers": 18,
     "breeders": 21,
     "freePlots": 380,
-    "freeGrowthChambers": 5
+    "freeGrowthChambers": 5,
+    "company": "agrogen"
   },
   {
     "name": "Селекционный центр «Сибирь-Агро»",
@@ -31,6 +32,7 @@
     "growthChambers": 4,
     "breeders": 6,
     "freePlots": 120,
-    "freeGrowthChambers": 2
+    "freeGrowthChambers": 2,
+    "company": "sibir"
   }
 ]

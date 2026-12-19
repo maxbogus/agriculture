@@ -7,7 +7,8 @@
     "targetRegionCode": "ЦЧР",
     "cycleYears": 3,
     "costRelative": "низкая",
-    "comment": "Быстрый результат, уже почти завершён"
+    "comment": "Быстрый результат, уже почти завершён",
+    "company": "agrogen"
   },
   {
     "orderId": "P02",
@@ -17,7 +18,8 @@
     "targetRegionCode": "ЮГ",
     "cycleYears": 5,
     "costRelative": "средняя",
-    "comment": "Экспортная премия"
+    "comment": "Экспортная премия",
+    "company": "agrogen"
   },
   {
     "orderId": "P03",
@@ -27,7 +29,8 @@
     "targetRegionCode": "ЮГ",
     "cycleYears": 5,
     "costRelative": "низкая",
-    "comment": "СПОРНЫЙ: на Юге скороспелость даёт потерю потенциала (см. эффект по региону)"
+    "comment": "СПОРНЫЙ: на Юге скороспелость даёт потерю потенциала (см. эффект по региону)",
+    "company": "agrogen"
   },
   {
     "orderId": "P04",
@@ -37,7 +40,8 @@
     "targetRegionCode": "ПВЛ",
     "cycleYears": 4,
     "costRelative": "низкая",
-    "comment": "СПОРНЫЙ: вредитель в Поволжье слабо распространён"
+    "comment": "СПОРНЫЙ: вредитель в Поволжье слабо распространён",
+    "company": "agrogen"
   },
   {
     "orderId": "P05",
@@ -47,6 +51,7 @@
     "targetRegionCode": "ЦЧР",
     "cycleYears": 7,
     "costRelative": "высокая",
-    "comment": "Базовый флагман"
+    "comment": "Базовый флагман",
+    "company": "agrogen"
   }
 ]

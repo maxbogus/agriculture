@@ -314,3 +314,15 @@ describe('UX-3 — разделение «в работе» и «новые за
     expect(discover.committed).toHaveLength(5);
   });
 });
+
+
+describe('изоляция данных по компании (company-scoped)', () => {
+  it('Сибирь: committedDirections пуст — никаких чужих «в работе»/переадресаций', () => {
+    expect(committedDirections(sibir)).toEqual([]);
+  });
+
+  it('Сибирь: discoverDirections.committed пуст (нет утечки портфеля АгроГен)', () => {
+    const discover = discoverDirections(sibir);
+    expect(discover.committed).toEqual([]);
+  });
+});

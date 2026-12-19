@@ -365,3 +365,34 @@
 **Верификация.** make type-check OK; make test — 32 файла / 180 тестов; make build OK.
 
 **Задачи.** UX-20 → review.
+
+
+## 2026-12-19 — Изоляция портфеля по компании (company-scoped данные)
+
+**Контекст.** После UX-19 `validatePortfolio` читал общий `PORTFOLIO` без фильтра: на экране
+«Сибирь-Агро» (ёмкость 260) показывалось «Невозможно: „в работе“ 1040 > 260» и «заявлено 510»
+— это данные АгроГен. А `committedDirections` для «в работе» не проверял регион → в «Подбор»
+Сибири попадали чужие «занято» (T004×ЦЧР, T007×ЮГ, T013×ЦЧР).
+
+**Доработки (TDD: сначала тесты, потом данные/код).**
+- `src/engine/types.ts`: `ClientCompany = 'agrogen' | 'sibir'`; `ClientProfile.company`,
+  `PortfolioOrder.company`.
+- `src/data/profiles.json`, `src/data/portfolio.json`: поле `company`;
+  `scripts/extract_case_data.py` добавляет `company` (профиль — по названию, портфель — `agrogen`).
+- `src/engine/data.ts`: `portfolioForCompany(company)`.
+- `src/engine/scenarios.ts`: дефолты `prioritizePortfolio`/`discoverDirections`/
+  `committedDirections` → `portfolioForCompany(profile.company)`; в `committedDirections`
+  «в работе» проверяет регион профиля.
+- `src/engine/validation.ts`: дефолт `validatePortfolio` → `portfolioForCompany(profile.company)`.
+- Тесты: `src/engine/data.test.ts` (новый: company-поля, `portfolioForCompany`),
+  `validation.test.ts` (Сибирь — пустой портфель, без «невозможно 1040»; АгроГен — свои 1040/510/130),
+  `scenarios.test.ts` (+2: `committedDirections(Сибирь)`/`discover.committed` пусты).
+
+**Решения.** Компания определяется аккаунтом (`user.company` → профиль с `company`), портфель
+и всё производное (приоритизация, подбор, валидация, экономика, журнал, шапка) — по
+`profile.company`. Сибирь-Агро — новый клиент без портфеля → `portfolioForCompany('sibir') = []`.
+Глобальные справочники (каталог, эффекты, рынок, госреестр, климат, импорт, фито) — общие.
+
+**Верификация.** make type-check OK; make test — 33 файла / 185 тестов; make build OK.
+
+**Задачи.** Новая задача TaskHub (изоляция портфеля по компании) → done.
