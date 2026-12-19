@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Hypotheses · 16:9</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --ink: #1c2430;
+    --muted: #6b7686;
+    --line: #d8dee7;
+    --accent: #2f6f4f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DejaVu Sans', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+
+  .title-block { position: absolute; left: 64px; top: 30px; }
+  .eyebrow { font-size: 19px; font-weight: 700; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+  h1 { margin-top: 6px; font-size: 42px; line-height: 1.1; letter-spacing: -0.5px; }
+  .subtitle { margin-top: 8px; font-size: 21px; color: var(--muted); }
+
+  .hyps { position: absolute; left: 64px; top: 170px; width: 1792px; height: 285px; display: flex; gap: 20px; }
+  .hcard { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 18px; box-shadow: 0 1px 2px rgba(16,24,32,.05); }
+  .hcard--pick { --c: #2f6f4f; --cbg: #e6f2eb; }
+  .hcard--frozen { --c: #a5771a; --cbg: #f7efdd; }
+  .hcard--reject { --c: #b4452b; --cbg: #f9ebe7; }
+  .hcard__top { display: flex; align-items: center; gap: 10px; }
+  .hcard__code { font-size: 26px; font-weight: 700; color: var(--c); }
+  .hcard__status { margin-left: auto; font-size: 12.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--c); background: var(--cbg); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+  .hcard__title { font-size: 22px; font-weight: 700; line-height: 1.15; }
+  .hcard__text { font-size: 16.5px; line-height: 1.3; color: var(--muted); }
+  .hcard__foot { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 14px; color: #8a97a6; }
+
+  .duo { position: absolute; left: 64px; top: 480px; width: 1792px; height: 280px; display: flex; gap: 20px; }
+  .panel2 { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 16px 22px; background: var(--surface); border: 1px solid var(--line); border-left: 8px solid var(--c); border-radius: 20px; box-shadow: 0 1px 2px rgba(16,24,32,.06); }
+  .panel2--kill { --c: #b4452b; --cbg: #f9ebe7; }
+  .panel2--unfreeze { --c: #a5771a; --cbg: #f7efdd; }
+  .panel2__head { display: flex; align-items: center; gap: 12px; }
+  .panel2__badge { font-size: 14px; font-weight: 700; letter-spacing: 1px; color: #fff; background: var(--c); border-radius: 999px; padding: 4px 12px; }
+  .panel2__title { font-size: 21px; font-weight: 700; }
+  .rule { display: grid; grid-template-columns: 150px 1fr; gap: 6px 14px; align-items: baseline; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 16px; line-height: 1.25; }
+  .rule:last-of-type { border-bottom: none; }
+  .rule__m { font-family: 'DejaVu Sans Mono', ui-monospace, monospace; font-size: 14px; font-weight: 700; color: var(--c); white-space: nowrap; }
+  .rule__t { color: var(--ink); }
+  .rule__t b { font-weight: 700; }
+  .panel2__note { margin-top: auto; font-size: 14px; color: var(--muted); }
+
+  .key { position: absolute; left: 64px; top: 785px; width: 1792px; height: 255px; display: flex; gap: 24px; padding: 16px 26px; background: var(--surface); border: 1px solid var(--line); border-left: 8px solid var(--accent); border-radius: 20px; box-shadow: 0 1px 2px rgba(16,24,32,.06); }
+  .key__left { flex: 0 0 700px; display: flex; flex-direction: column; gap: 5px; padding-right: 22px; border-right: 1px dashed var(--line); }
+  .key__eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1px; color: var(--accent); text-transform: uppercase; }
+  .key__name { font-size: 34px; font-weight: 700; line-height: 1.05; }
+  .key__desc { font-size: 16px; line-height: 1.3; color: var(--muted); }
+  .key__meta { margin-top: auto; font-size: 13px; color: #8a97a6; }
+  .key__right { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .keytile { display: flex; flex-direction: column; gap: 4px; padding: 11px 13px; background: #fbfcfd; border: 1px solid var(--line); border-radius: 12px; }
+  .keytile__id { font-family: 'DejaVu Sans Mono', ui-monospace, monospace; font-size: 12.5px; font-weight: 700; color: var(--accent); }
+  .keytile__val { font-size: 27px; font-weight: 700; line-height: 1.05; }
+  .keytile__lbl { font-size: 14px; line-height: 1.2; color: var(--ink); }
+  .keytile__base { margin-top: auto; font-size: 12.5px; line-height: 1.2; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <div class="title-block">
+    <div class="eyebrow">Hypotheses</div>
+    <h1>Гипотезы: выбор, kill и unfreeze по метрикам</h1>
+    <div class="subtitle">H-A — первая проверка · H-B и H-C заморожены с условием возврата · ключевой показатель привязан к планированию цикла</div>
+  </div>
+
+  <div class="hyps">
+    <div class="hcard hcard--pick">
+      <div class="hcard__top">
+        <span class="hcard__code">H-A</span>
+        <span class="hcard__status">выбрана · первая проверка</span>
+      </div>
+      <div class="hcard__title">Подбор направлений, которые можно запустить вместе</div>
+      <div class="hcard__text">Если до заказа показать набор, проходящий по эффекту, сроку и мощностям, с вкладом факторов → обоснованный план быстрее и без «потери потенциала», потому что расчёт виден до заказа.</div>
+      <div class="hcard__foot">M1–M3 · Этап 1: арифметическая проверка на данных кейса</div>
+    </div>
+    <div class="hcard hcard--frozen">
+      <div class="hcard__top">
+        <span class="hcard__code">H-B</span>
+        <span class="hcard__status">заморожена · условие входа</span>
+      </div>
+      <div class="hcard__title">Оценка шансов на успех по прошлым испытаниям</div>
+      <div class="hcard__text">Если показать, какие направления по прошлым испытаниям чаще давали результат в срок → доля достигших цели вырастет, потому что выбор опирается на фактические исходы.</div>
+      <div class="hcard__foot">Нет разметки «цель — срок — факт» → проверять не на чем</div>
+    </div>
+    <div class="hcard hcard--reject">
+      <div class="hcard__top">
+        <span class="hcard__code">H-C</span>
+        <span class="hcard__status">отклонена · с условием возврата</span>
+      </div>
+      <div class="hcard__title">Сравнение направлений по единым экспертным критериям</div>
+      <div class="hcard__text">Если дать единый чек-лист с обоснованием оценки → руководитель сравнивает последовательнее и восстанавливает основания, потому что критерии зафиксированы.</div>
+      <div class="hcard__foot">Против: один балл скрывает вклад · 18 из 30 меняют знак по регионам</div>
+    </div>
+  </div>
+
+
+  <div class="duo">
+    <div class="panel2 panel2--kill">
+      <div class="panel2__head">
+        <span class="panel2__badge">KILL</span>
+        <span class="panel2__title">Когда останавливаем гипотезу — метрика и порог</span>
+      </div>
+      <div class="rule"><span class="rule__m">M1 &lt; 100%</span><span class="rule__t">набор не укладывается в подтверждённые мощности → <b>kill</b></span></div>
+      <div class="rule"><span class="rule__m">M2 &gt; 0</span><span class="rule__t">в рекомендованном наборе есть метка «потеря потенциала» → <b>kill</b></span></div>
+      <div class="rule"><span class="rule__m">M3 = пусто</span><span class="rule__t">малому клиенту пустой набор без объяснения и условия возврата → <b>kill</b></span></div>
+      <div class="rule"><span class="rule__m">AI ≥ 90%</span><span class="rule__t">≥90% входов или возражений покрыты шаблонами → <b>убрать ИИ</b> на этой границе</span></div>
+      <div class="panel2__note">H-A фальсифицирована, если руководитель не может назвать причину исключения направления без подсказки.</div>
+    </div>
+    <div class="panel2 panel2--unfreeze">
+      <div class="panel2__head">
+        <span class="panel2__badge">UNFREEZE</span>
+        <span class="panel2__title">Когда возвращаем гипотезу — метрика или условие</span>
+      </div>
+      <div class="rule"><span class="rule__m">H-B</span><span class="rule__t">вернуть, когда появились размеченные пары «цель — срок — фактический результат»; минимум выборки — после разметки</span></div>
+      <div class="rule"><span class="rule__m">H-C</span><span class="rule__t">вернуть, если пилот покажет: руководители применяют чек-лист согласованно и он воспроизводит региональные инверсии</span></div>
+      <div class="rule"><span class="rule__m">M4 / M5</span><span class="rule__t">базовый замер сделан → фиксируем целевой порог; до замера чисел эффекта не заявляем</span></div>
+      <div class="panel2__note">Замороженная ≠ убитая: возврат только по метрике или условию, а не по решению.</div>
+    </div>
+  </div>
+
+
+  <div class="key">
+    <div class="key__left">
+      <div class="key__eyebrow">Ключевой показатель · привязан к деятельности компании</div>
+      <div class="key__name">M4 · Время до обоснованного плана</div>
+      <div class="key__desc">Планирование нового цикла до заказа генотипирования — несколько раз в год. Сокращение относительно базового замера; целевой порог фиксируем после замера (Этап 2).</div>
+      <div class="key__meta">База: замер на первом прогоне · метод: текущий способ vs модуль на двух профилях</div>
+    </div>
+    <div class="key__right">
+      <div class="keytile">
+        <div class="keytile__id">M1 · ресурсы</div>
+        <div class="keytile__val">100%</div>
+        <div class="keytile__lbl">наборов укладываются в подтверждённые мощности</div>
+        <div class="keytile__base">база 0% · 510 &gt; 380</div>
+      </div>
+      <div class="keytile">
+        <div class="keytile__id">M2 · прозрачность</div>
+        <div class="keytile__val">0</div>
+        <div class="keytile__lbl">направлений с меткой «потеря потенциала» в наборе</div>
+        <div class="keytile__base">база 1 из 2 · P03</div>
+      </div>
+      <div class="keytile">
+        <div class="keytile__id">M3 · малый клиент</div>
+        <div class="keytile__val">≥1</div>
+        <div class="keytile__lbl">выполнимое действие или точный дефицит с условием возврата</div>
+        <div class="keytile__base">база 0 из 22 пар</div>
+      </div>
+      <div class="keytile">
+        <div class="keytile__id">M5 · память</div>
+        <div class="keytile__val">7 дней</div>
+        <div class="keytile__lbl">восстановление оснований по журналу решений</div>
+        <div class="keytile__base">порог после замера</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
+
