@@ -1,13 +1,26 @@
 /**
  * In-browser ML (transformers.js) — эскалация для непокрытых T0-входов.
  *
- * Веса моделей в git не хранятся (`models/` в .gitignore) и отдаются только со
- * своего origin (`allowRemoteModels = false`). По умолчанию работает T0-правила
- * (`rules.ts`); тяжёлая модель грузится только по явному согласию пользователя
- * (`loadInBrowserMl`), иначе честно деградируем к T0.
+ * Задача — `zero-shot-classification` (сопоставление свободного текста с нашим
+ * закрытым набором меток), а не сентимент. Веса в git не хранятся (`models/` в
+ * .gitignore) и отдаются только со своего origin (`allowRemoteModels = false`);
+ * каталог `public/models/intent/` наполняет `make ml-fetch`. По умолчанию
+ * работает T0-правила (`rules.ts`); тяжёлая модель грузится только по явному
+ * согласию пользователя (`loadInBrowserMl`), иначе честно деградируем к T0.
  */
 import { chooseTier } from './ladder';
 import type { DeviceSignals, Tier } from './ladder';
+import type { ZeroShotPipeline } from './model';
+
+/** Алиас каталога модели в `public/models/` (см. models.manifest.json). */
+export const MODEL_ID = 'intent';
+
+let zeroShotPipeline: ZeroShotPipeline | null = null;
+
+/** Загруженный zero-shot pipeline или null (модель не загружена). */
+export function getZeroShotPipeline(): ZeroShotPipeline | null {
+  return zeroShotPipeline;
+}
 
 export interface MlAvailability {
   tier: Tier;
@@ -60,10 +73,14 @@ export async function loadInBrowserMl(): Promise<MlAvailability> {
     const transformers = await import('@huggingface/transformers');
     transformers.env.allowRemoteModels = false;
     transformers.env.localModelPath = `${import.meta.env.BASE_URL}models`;
-    await transformers.pipeline('text-classification', 'mood');
+    const pipe = await transformers.pipeline('zero-shot-classification', MODEL_ID, {
+      dtype: 'q8',
+    });
+    zeroShotPipeline = pipe as unknown as ZeroShotPipeline;
     return { tier: decision.tier, available: true, note: 'модель загружена в браузере' };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
+    zeroShotPipeline = null;
     return {
       tier: 'T0',
       available: false,

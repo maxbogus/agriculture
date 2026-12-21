@@ -40,4 +40,23 @@ describe('UX-23 — маскировка ₽ для роли без ECONOMICS', 
     const shown = renderToStaticMarkup(<PlanSummaryBar summary={summary} />);
     expect(shown).toContain('млн ₽');
   });
+
+  it('PlanSummaryBar: «включено» и «запрошено» различаются; пустая сводка объясняет «не влезает»', () => {
+    const shown = renderToStaticMarkup(<PlanSummaryBar summary={summary} />);
+    expect(shown).toContain('включено 380');
+    expect(shown).toContain('запрошено 830 (суммарно)');
+    // Малый центр: ничего не влезает → «включено 0», но запрошено много.
+    const empty: PlanSummary = {
+      ...summary,
+      includedPlots: 0,
+      includedBudgetMln: 0,
+      requestedPlots: 3990,
+      deficitPlots: 3870,
+      remainingPlots: 120,
+    };
+    const html = renderToStaticMarkup(<PlanSummaryBar summary={empty} />);
+    expect(html).toContain('включено 0');
+    expect(html).toContain('запрошено 3990 (суммарно)');
+    expect(html).toContain('ни одно направление не влезает в свободные мощности');
+  });
 });

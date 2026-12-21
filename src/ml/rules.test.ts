@@ -34,6 +34,16 @@ describe('T0 / намерение → пара каталога (reqs.md §4)', 
     expect(match.candidates).toContain('T006');
     expect(match.candidates.length).toBeGreaterThan(1);
   });
+
+  it('парафраз «повалило ветром» → полегание (T012, trap-01)', () => {
+    const match = matchIntention('чтобы хлеб не повалило ветром');
+    expect(match.traitId).toBe('T012');
+  });
+
+  it('парафраз «полёг» → полегание (T012)', () => {
+    const match = matchIntention('пшеница полёг от дождя');
+    expect(match.traitId).toBe('T012');
+  });
 });
 
 describe('T0 / возражение → тип (reqs.md §7)', () => {

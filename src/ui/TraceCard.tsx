@@ -113,6 +113,9 @@ export function TraceCard({
             ))}
           </div>
         )}
+        {planDecision && !onDecide && (
+          <p className="muted">Решение принимает руководитель (роль ЛПР).</p>
+        )}
         {redirectText && alternative && (
           <p className={alternative.available ? 'note' : 'reasons'}>{redirectText}</p>
         )}

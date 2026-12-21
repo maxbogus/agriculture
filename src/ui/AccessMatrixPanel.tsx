@@ -21,6 +21,7 @@ const SECTION_LABELS: Record<SectionKey, string> = {
   [SECTIONS.DEPENDENCIES]: 'Прозрачные зависимости',
   [SECTIONS.ASSISTANT]: 'Ассистент (намерение → пара)',
   [SECTIONS.DEFECTS]: 'Дефекты данных',
+  [SECTIONS.DECIDE]: 'Решение: рычаг (включить / исключить / переопределить)',
   [SECTIONS.JOURNAL_SAVE]: 'Журнал: сохранить решение',
   [SECTIONS.JOURNAL_OBJECTION]: 'Журнал: возражение',
   [SECTIONS.JOURNAL_EXPORT]: 'Журнал: экспорт протокола',

@@ -25,12 +25,14 @@ export function PortfolioView({
   plan,
   validation,
   onDecide,
+  planMs,
   showMoney = true,
 }: {
   result: PrioritizeResult;
   plan: PlanResult;
   validation: PortfolioValidation;
-  onDecide: (key: string, decision: UserDecision) => void;
+  onDecide?: ((key: string, decision: UserDecision) => void) | undefined;
+  planMs?: number | undefined;
   showMoney?: boolean;
 }) {
   const [bucket, setBucket] = useState<PortfolioBucket>('all');
@@ -50,7 +52,7 @@ export function PortfolioView({
   return (
     <section className="view">
       <h2 tabIndex={-1}>Сценарий «знаю, чего хочу» — приоритизация портфеля</h2>
-      <PlanSummaryBar summary={plan.summary} showMoney={showMoney} />
+      <PlanSummaryBar summary={plan.summary} showMoney={showMoney} planMs={planMs} />
       <p className={`capacity ${capacity.fits ? 'capacity--ok' : 'capacity--bad'}`}>
         Новые заявки {newOrderIds}: нужно {capacity.required} делянок, свободно {capacity.free},{' '}
         {capacity.fits ? 'влезает' : `дефицит ${capacity.deficit}`}
@@ -108,7 +110,11 @@ export function PortfolioView({
               alternatives={item.alternatives}
               final={item.final}
               planDecision={planDecision}
-              onDecide={key && planDecision ? (decision) => onDecide(key, decision) : undefined}
+              onDecide={
+                key && planDecision && onDecide
+                  ? (decision) => onDecide(key, decision)
+                  : undefined
+              }
               showMoney={showMoney}
             />
           );

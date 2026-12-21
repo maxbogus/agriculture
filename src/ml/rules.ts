@@ -36,7 +36,11 @@ const REGION_HINTS: Array<{ hints: string[]; code: string }> = [
   { hints: ['урал', 'урл'], code: 'УРЛ' },
 ];
 
-/** Намерение → группа признака. Порядок важен: более специфичные группы выше. */
+/**
+ * Намерение → группа признака. Порядок важен: более специфичные группы выше.
+ * Hints — валидированные парафразы (эталон qa-golden + reqs.md §5):
+ * напр. «повалило ветром»/«полёг» → полегание (T012, trap-01).
+ */
 const TRAIT_HINTS: Array<{ hints: string[]; traitName?: string; traitId?: string }> = [
   { hints: ['скороспел', 'пораньше', 'ранн', 'убрать до', 'двойной посев', 'успеть', 'созреван'], traitName: 'Скороспелость' },
   { hints: ['нематод'], traitId: 'T023' },
@@ -47,7 +51,7 @@ const TRAIT_HINTS: Array<{ hints: string[]; traitName?: string; traitId?: string
   { hints: ['масличн'], traitId: 'T007' },
   { hints: ['гербицид'], traitId: 'T011' },
   { hints: ['мороз', 'зимостойк'], traitId: 'T003' },
-  { hints: ['полегал', 'короткостебельн'], traitId: 'T012' },
+  { hints: ['полегал', 'короткостебельн', 'повалило', 'полег'], traitId: 'T012' },
   { hints: ['церкоспор'], traitId: 'T026' },
   { hints: ['ризоман'], traitId: 'T027' },
   { hints: ['цветушн'], traitId: 'T029' },

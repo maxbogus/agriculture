@@ -6,7 +6,7 @@ SHELL := /usr/bin/env bash
 
 YARN ?= yarn
 
-.PHONY: help node-check install dev build preview test type-check data-extract check clean ux-snapshot
+.PHONY: help node-check install dev build preview test bench type-check data-extract check clean ux-snapshot ml-fetch ml-smoke llm-eval
 
 help: ## список целей
 	@printf "\n agriculture — команды\n\n"
@@ -32,11 +32,23 @@ preview: ## предпросмотр собранного бандла
 test: ## vitest (эталоны reqs.md)
 	$(YARN) test
 
+bench: ## micro-bench: время ранжирования/плана (M4, NFR-1)
+	$(YARN) vitest run src/engine/timing.test.ts
+
 type-check: ## TypeScript без эмита
 	$(YARN) type-check
 
 data-extract: ## data.xlsx → src/data/*.json
 	python3 scripts/extract_case_data.py
+
+ml-fetch: node-check ## скачать ONNX-веса ML-модели в public/models/ (в git не хранятся)
+	node scripts/fetch-model.mjs
+
+ml-smoke: node-check ## smoke: zero-shot модель на golden-примере возражения (нужен ml-fetch)
+	node scripts/ml-smoke.mjs
+
+llm-eval: ## живое сравнение (тег slow): local/local+qwen, PlusVibe при PLUSVIBE_API_KEY
+	$(YARN) vitest run src/ml/compare.live.test.ts --tags-filter=slow
 
 check: type-check test build ## type-check + тесты + сборка
 

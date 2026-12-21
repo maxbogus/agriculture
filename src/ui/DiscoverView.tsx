@@ -29,11 +29,13 @@ export function DiscoverView({
   result,
   plan,
   onDecide,
+  planMs,
   showMoney = true,
 }: {
   result: DiscoverResult;
   plan: PlanResult;
-  onDecide: (key: string, decision: UserDecision) => void;
+  onDecide?: ((key: string, decision: UserDecision) => void) | undefined;
+  planMs?: number | undefined;
   showMoney?: boolean;
 }) {
   const [filters, setFilters] = useState<DiscoverFilters>(DEFAULT_DISCOVER_FILTERS);
@@ -71,7 +73,7 @@ export function DiscoverView({
   return (
     <section className="view">
       <h2 tabIndex={-1}>Сценарий «не знаю, какие признаки» — подбор по каталогу</h2>
-      <PlanSummaryBar summary={plan.summary} showMoney={showMoney} />
+      <PlanSummaryBar summary={plan.summary} showMoney={showMoney} planMs={planMs} />
       <p className="regions">Регионы профиля: {result.regions.join(', ')}</p>
       {result.committed.length > 0 && (
         <p className="muted">
@@ -195,7 +197,9 @@ export function DiscoverView({
               alternatives={[]}
               final={deriveFinal(item, [])}
               planDecision={planDecision}
-              onDecide={planDecision ? (decision) => onDecide(key, decision) : undefined}
+              onDecide={
+                planDecision && onDecide ? (decision) => onDecide(key, decision) : undefined
+              }
               showMoney={showMoney}
             />
           );

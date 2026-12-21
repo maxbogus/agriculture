@@ -9,6 +9,7 @@ import {
   NICHE_RULE,
   SCORE_EXAMPLE,
   SCORE_FORMULA,
+  SCORE_WEIGHTS_NOTE,
   STATUS_GATE_ORDER,
   effectIndexLabel,
   scoreBreakdownLabel,
@@ -53,6 +54,10 @@ export function LegendsPanel() {
           <strong>Итоговый балл.</strong> Формула: {SCORE_FORMULA}. Раскладка:{' '}
           {scoreBreakdownLabel(EXAMPLE_FACTORS)}. Балл только ранжирует направления внутри статуса;
           статус решают ворота по порядку: {STATUS_GATE_ORDER.join(' → ')}.
+        </p>
+
+        <p>
+          <strong>Почему 1 / 0,5 / 0,5.</strong> {SCORE_WEIGHTS_NOTE}
         </p>
 
         <p className="muted">

@@ -11,12 +11,13 @@ import type { DecisionRecord } from '@/engine/journal';
 import type { DirectionEvaluation } from '@/engine/ranking';
 import { buildPlan } from '@/engine/plan';
 import type { UserDecision } from '@/engine/plan';
+import { measure } from '@/engine/timing';
 import { discoverDirections, getProfile, portfolioCommitments, prioritizePortfolio } from '@/engine/scenarios';
 import { managerSummaryMarkdown } from '@/engine/summary';
 import { validatePortfolio } from '@/engine/validation';
-import { detectMlTier, loadInBrowserMl } from '@/ml/client';
+import { detectMlTier, getZeroShotPipeline, loadInBrowserMl } from '@/ml/client';
 import type { MlAvailability } from '@/ml/client';
-import { classifyObjection } from '@/ml/rules';
+import { classifyObjectionEscalated } from '@/ml/model';
 import { listDecisions, loadDecision, saveDecision } from '@/storage/journalStore';
 import { AccessMatrixPanel } from '@/ui/AccessMatrixPanel';
 import { AssistantWindow } from '@/ui/AssistantWindow';
@@ -123,10 +124,11 @@ export default function App() {
     return [...discoverResult.recommended, ...discoverResult.deferred];
   }, [view, portfolioResult, discoverResult]);
 
-  const plan = useMemo(
-    () => buildPlan(planCandidates, profile, planDecisions),
+  const planMeasured = useMemo(
+    () => measure(() => buildPlan(planCandidates, profile, planDecisions)),
     [planCandidates, profile, planDecisions],
   );
+  const plan = planMeasured.value;
 
   const activeDecision = useMemo(
     () => decisions.find((decision) => decision.id === activeId) ?? null,
@@ -141,6 +143,7 @@ export default function App() {
   }, []);
 
   const canAutoSave = role !== null && canAccess(role, SECTIONS.JOURNAL_SAVE);
+  const canDecide = role !== null && canAccess(role, SECTIONS.DECIDE);
 
   // Авто-версионирование журнала (без кнопки «Сохранить»): каждое изменение сценария
   // фиксируется версией со снапшотом; одинаковое состояние не дублируется.
@@ -167,11 +170,15 @@ export default function App() {
     async (text: string) => {
       const active = decisions.find((decision) => decision.id === activeId) ?? null;
       if (!active || text.trim().length === 0) return;
-      const classification = classifyObjection(text);
+      const classification = await classifyObjectionEscalated(text, getZeroShotPipeline());
+      const override =
+        classification.source === 'model'
+          ? `${classification.override ?? '—'} (ML-модель, уверенность ${classification.score ?? '—'})`
+          : classification.override;
       const updated = appendObjection(active, {
         text,
         type: classification.type,
-        override: classification.override,
+        override,
         author: 'руководитель',
       });
       await saveDecision(updated);
@@ -184,6 +191,7 @@ export default function App() {
 
   const recordOverride = useCallback(
     async (key: string) => {
+      if (!canDecide) return;
       const active = decisions.find((decision) => decision.id === activeId) ?? null;
       if (!active) return;
       const updated = appendObjection(active, {
@@ -197,11 +205,12 @@ export default function App() {
       setActiveId(updated.id);
       void recordAudit('save', `переопределение ${key}`);
     },
-    [decisions, activeId, user, profile.name, recordAudit],
+    [canDecide, decisions, activeId, user, profile.name, recordAudit],
   );
 
   const handleDecide = useCallback(
     (key: string, decision: UserDecision) => {
+      if (!canDecide) return;
       setPlanDecisions((prev) => {
         if (prev[key] === decision) {
           const next = { ...prev };
@@ -214,7 +223,7 @@ export default function App() {
         void recordOverride(key);
       }
     },
-    [recordOverride],
+    [canDecide, recordOverride],
   );
 
   const handleExport = useCallback(() => {
@@ -461,7 +470,8 @@ export default function App() {
                       result={portfolioResult}
                       plan={plan}
                       validation={validation}
-                      onDecide={handleDecide}
+                      onDecide={canDecide ? handleDecide : undefined}
+                      planMs={planMeasured.ms}
                       showMoney={showMoney}
                     />
                   </RequireSection>
@@ -471,7 +481,8 @@ export default function App() {
                     <DiscoverView
                       result={discoverResult}
                       plan={plan}
-                      onDecide={handleDecide}
+                      onDecide={canDecide ? handleDecide : undefined}
+                      planMs={planMeasured.ms}
                       showMoney={showMoney}
                     />
                   </RequireSection>

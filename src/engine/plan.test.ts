@@ -15,7 +15,7 @@ function ev(traitId: string, regionCode: string, profile = agrohen): DirectionEv
 describe('UX-2 — план и рычаг решения', () => {
   const candidates = () => [ev('T008', 'ЮГ'), ev('T004', 'ЦЧР'), ev('T011', 'ЮГ'), ev('T016', 'ЮГ')];
 
-  it('сводка: свободно 380; выбрано 830; дефицит 450', () => {
+  it('сводка: свободно 380; запрошено 830; включено 270; дефицит 450', () => {
     const plan = buildPlan(candidates(), agrohen);
     expect(plan.summary.freePlots).toBe(380);
     expect(plan.summary.requestedPlots).toBe(830);

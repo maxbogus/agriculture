@@ -4,6 +4,7 @@ import {
   DEMAND_META,
   EFFECT_SCALE,
   SCORE_FORMULA,
+  SCORE_WEIGHTS_NOTE,
   STATUS_GATE_ORDER,
   confidenceLabel,
   demandNote,
@@ -11,7 +12,7 @@ import {
   effectScaleLabel,
   scoreBreakdownLabel,
 } from './legends';
-import { evaluateDirection } from './ranking';
+import { WEIGHTS, evaluateDirection } from './ranking';
 import { getProfile } from './scenarios';
 
 describe('легенды и единицы (UX-9)', () => {
@@ -52,5 +53,14 @@ describe('легенды и единицы (UX-9)', () => {
     const t023 = evaluateDirection('T023', 'ПВЛ', profile, { enforceCapacity: false });
     expect(t023?.transparentScore).toBe(0.31);
     expect(t023?.status).toBe('exclude');
+  });
+
+  it('веса 1 / 0,5 / 0,5 / 0,2 вынесены в WEIGHTS и объяснены как порядковые', () => {
+    expect(WEIGHTS.effect).toBe(1);
+    expect(WEIGHTS.demand).toBe(0.5);
+    expect(WEIGHTS.termSpeed).toBe(0.5);
+    expect(WEIGHTS.occupiedNichePenalty).toBe(0.2);
+    expect(SCORE_WEIGHTS_NOTE).toContain('порядковые');
+    expect(SCORE_WEIGHTS_NOTE).toContain('ворота');
   });
 });

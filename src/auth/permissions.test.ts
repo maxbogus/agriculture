@@ -8,11 +8,18 @@ describe('RBAC permissions', () => {
     }
   });
 
+  it('рычаг решения (decide) — только у руководителя (ЛПР)', () => {
+    expect(canAccess('director', SECTIONS.DECIDE)).toBe(true);
+    expect(canAccess('breeder', SECTIONS.DECIDE)).toBe(false);
+    expect(canAccess('platform-manager', SECTIONS.DECIDE)).toBe(false);
+  });
+
   it('breeder не фиксирует решение и не видит экономику', () => {
     expect(canAccess('breeder', SECTIONS.PORTFOLIO)).toBe(true);
     expect(canAccess('breeder', SECTIONS.DISCOVER)).toBe(true);
     expect(canAccess('breeder', SECTIONS.DEPENDENCIES)).toBe(true);
     expect(canAccess('breeder', SECTIONS.ASSISTANT)).toBe(true);
+    expect(canAccess('breeder', SECTIONS.DECIDE)).toBe(false);
     expect(canAccess('breeder', SECTIONS.JOURNAL_SAVE)).toBe(false);
     expect(canAccess('breeder', SECTIONS.JOURNAL_OBJECTION)).toBe(false);
     expect(canAccess('breeder', SECTIONS.JOURNAL_EXPORT)).toBe(false);

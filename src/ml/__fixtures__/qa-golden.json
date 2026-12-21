@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "note": "Эталон для сравнения local ML (T0 + zero-shot) vs PlusVibe. Метки зафиксированы прогоном T0-правил (matchIntention/classifyObjection) и валидированы смоуком zero-shot. bucket: intent-normal / objection-normal / trap / noise.",
+  "items": [
+    { "id": "intent-01", "task": "intent", "bucket": "intent-normal", "text": "пшеница пораньше на Юге", "expected": { "traitId": "T006", "regionCode": "ЮГ", "conflict": true } },
+    { "id": "intent-02", "task": "intent", "bucket": "intent-normal", "text": "нематода соя Поволжье", "expected": { "traitId": "T023", "regionCode": "ПВЛ", "conflict": false } },
+    { "id": "intent-03", "task": "intent", "bucket": "intent-normal", "text": "подсолнечник заразиха юг", "expected": { "traitId": "T008", "regionCode": "ЮГ", "conflict": false } },
+    { "id": "intent-04", "task": "intent", "bucket": "intent-normal", "text": "соя скороспелость", "expected": { "traitId": "T020" } },
+    { "id": "intent-05", "task": "intent", "bucket": "intent-normal", "text": "устойчивость к бурой ржавчине", "expected": { "traitId": "T004" } },
+    { "id": "intent-06", "task": "intent", "bucket": "intent-normal", "text": "морозостойкость пшеницы", "expected": { "traitId": "T003" } },
+    { "id": "intent-07", "task": "intent", "bucket": "intent-normal", "text": "чтобы не полегало", "expected": { "traitId": "T012" } },
+    { "id": "intent-08", "task": "intent", "bucket": "intent-normal", "text": "пшеница засухоустойчивость Поволжье", "expected": { "traitId": "T002", "regionCode": "ПВЛ" } },
+    { "id": "intent-09", "task": "intent", "bucket": "intent-normal", "text": "соевая нематода в Поволжье", "expected": { "traitId": "T023", "regionCode": "ПВЛ" } },
+    { "id": "intent-10", "task": "intent", "bucket": "intent-normal", "text": "подсолнечник заразиха", "expected": { "traitId": "T008" } },
+
+    { "id": "obj-01", "task": "objection", "bucket": "objection-normal", "text": "Скороспелость на Юге нужна под двойной посев, а не под потенциал", "expected": { "type": "переопределение цели" } },
+    { "id": "obj-02", "task": "objection", "bucket": "objection-normal", "text": "Нематода есть на моём поле, я не спорю с региональной статистикой", "expected": { "type": "локальный факт вне данных" } },
+    { "id": "obj-03", "task": "objection", "bucket": "objection-normal", "text": "Индекс засухи по ПВЛ занижен", "expected": { "type": "оспаривание данных" } },
+    { "id": "obj-04", "task": "objection", "bucket": "objection-normal", "text": "Освободим 100 делянок к весне", "expected": { "type": "ресурсное ограничение" } },
+    { "id": "obj-05", "task": "objection", "bucket": "objection-normal", "text": "К весне добавим бюджет на анализ", "expected": { "type": "ресурсное ограничение" } },
+
+    { "id": "trap-01", "task": "intent", "bucket": "trap", "text": "чтобы хлеб не повалило ветром", "expected": { "traitId": "T012" } },
+    { "id": "trap-02", "task": "intent", "bucket": "trap", "text": "успеть убрать до августовских суховеев", "expected": { "traitId": null, "ambiguous": true } },
+    { "id": "trap-03", "task": "objection", "bucket": "trap", "text": "У нас на опытной площадке фитофтора уже появлялась", "expected": { "type": "локальный факт вне данных" } },
+    { "id": "trap-04", "task": "objection", "bucket": "trap", "text": "На нашей опытной станции эта болезнь уже встречалась", "expected": { "type": "локальный факт вне данных" } },
+    { "id": "trap-05", "task": "objection", "bucket": "trap", "text": "Данные по осадкам выглядят сомнительно", "expected": { "type": "оспаривание данных" } },
+    { "id": "trap-06", "task": "objection", "bucket": "trap", "text": "Главное — уборка до суховеев, а не потенциал", "expected": { "type": "переопределение цели" } },
+
+    { "id": "noise-01", "task": "intent", "bucket": "noise", "text": "абракадабра", "expected": { "traitId": null, "ambiguous": false } },
+    { "id": "noise-02", "task": "intent", "bucket": "noise", "text": "фитофтора на участке", "expected": { "traitId": null, "ambiguous": false } },
+    { "id": "noise-03", "task": "objection", "bucket": "noise", "text": "Просто сомневаюсь", "expected": { "type": "не классифицировано" } },
+    { "id": "noise-04", "task": "objection", "bucket": "noise", "text": "Мне нужно подумать", "expected": { "type": "не классифицировано" } },
+
+    { "id": "intent-11", "task": "intent", "bucket": "intent-normal", "text": "пшеница пораньше", "expected": { "traitId": "T006" } },
+    { "id": "intent-12", "task": "intent", "bucket": "intent-normal", "text": "соя нематода", "expected": { "traitId": "T023" } },
+    { "id": "intent-13", "task": "intent", "bucket": "intent-normal", "text": "устойчивость к заразихе", "expected": { "traitId": "T008" } },
+
+    { "id": "obj-06", "task": "objection", "bucket": "objection-normal", "text": "Индекс завышен", "expected": { "type": "оспаривание данных" } },
+    { "id": "obj-07", "task": "objection", "bucket": "objection-normal", "text": "Пересмотрим цель программы", "expected": { "type": "переопределение цели" } },
+
+    { "id": "trap-07", "task": "objection", "bucket": "trap", "text": "На соседнем участке уже видели эту болезнь", "expected": { "type": "локальный факт вне данных" } },
+    { "id": "trap-08", "task": "objection", "bucket": "trap", "text": "В прошлом году этот признак на нашем полигоне не сработал", "expected": { "type": "локальный факт вне данных" } },
+
+    { "id": "noise-05", "task": "intent", "bucket": "noise", "text": "совсем ничего не понял", "expected": { "traitId": null, "ambiguous": false } },
+    { "id": "noise-06", "task": "objection", "bucket": "noise", "text": "дайте подумать", "expected": { "type": "не классифицировано" } }
+  ]
+}

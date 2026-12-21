@@ -22,6 +22,8 @@ models/
 *.onnx
 data/raw/
 *.tmp
+eval-cache/
+logs/
 
 # ОС и редакторы
 .DS_Store

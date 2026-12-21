@@ -15,6 +15,21 @@ import type { ClientProfile, Interpretation, MarketRow } from './types';
 
 export type DirectionStatus = 'recommend' | 'defer' | 'exclude';
 
+/**
+ * Веса прозрачного ранжирования (слой 2). Это порядковые приоритеты для
+ * сравнения направлений ВНУТРИ одного статуса, а не калиброванные
+ * коэффициенты: решение «рекомендовать / отложить / отклонить» принимают
+ * детерминированные ворота (`evaluateDirection`: эффект > 0 → срок ≤ горизонта
+ * → мощности → бюджет), балл только упорядочивает прошедших ворота. Поэтому
+ * разумное изменение весов не переворачивает статус.
+ */
+export const WEIGHTS = {
+  effect: 1,
+  demand: 0.5,
+  termSpeed: 0.5,
+  occupiedNichePenalty: 0.2,
+} as const;
+
 /** Вклад одного фактора в прозрачное сравнение направлений. */
 export interface FactorContribution {
   key: string;
@@ -172,8 +187,8 @@ export function evaluateDirection(
       key: 'effect',
       label: 'Региональный эффект',
       value: effect,
-      weight: 1,
-      contribution: round2(effect),
+      weight: WEIGHTS.effect,
+      contribution: round2(effect * WEIGHTS.effect),
       note: interpretation,
     });
   }
@@ -182,8 +197,8 @@ export function evaluateDirection(
       key: 'demand',
       label: 'Спрос (индекс 0–1)',
       value: market.demandIndex,
-      weight: 0.5,
-      contribution: round2(market.demandIndex * 0.5),
+      weight: WEIGHTS.demand,
+      contribution: round2(market.demandIndex * WEIGHTS.demand),
       note: demandNote(market.demandTrend),
     });
   }
@@ -192,8 +207,8 @@ export function evaluateDirection(
     key: 'term',
     label: 'Скорость (1/срок)',
     value: termSignal,
-    weight: 0.5,
-    contribution: round2(termSignal * 0.5),
+    weight: WEIGHTS.termSpeed,
+    contribution: round2(termSignal * WEIGHTS.termSpeed),
     note: `цикл ${yearsLabel(trait.cycleYears)}`,
   });
   if (occupied) {
@@ -201,8 +216,8 @@ export function evaluateDirection(
       key: 'niche',
       label: 'Занятая ниша (понижение)',
       value: 1,
-      weight: 0.2,
-      contribution: -0.2,
+      weight: WEIGHTS.occupiedNichePenalty,
+      contribution: -WEIGHTS.occupiedNichePenalty,
       note: 'предупреждение: возможно замещение',
     });
   }

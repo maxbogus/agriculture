@@ -1,19 +1,23 @@
 {
   "schemaVersion": 1,
-  "note": "Веса моделей в git не хранятся (models/ в .gitignore) и отдаются только со своего origin. В прототип веса не поставляются: T0-правила (src/ml/rules.ts) работают без них.",
+  "note": "Веса моделей в git не хранятся (models/ в .gitignore) и отдаются только со своего origin. Веса ставит `make ml-fetch` в public/models/intent/. Без весов работает T0-правила (src/ml/rules.ts).",
   "origin": {
     "weights": "/models",
     "policy": "allowRemoteModels=false; веса и wasm отдаются только с нашего origin"
   },
   "packs": [
     {
-      "id": "intent-ru",
-      "task": "text-classification",
-      "modelId": "seara/rubert-tiny2-russian-sentiment",
+      "id": "objection-ru",
+      "task": "zero-shot-classification",
+      "modelId": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+      "alias": "intent",
       "dtype": "q8",
       "license": "MIT",
-      "file": "mood/onnx/model_quantized.onnx",
-      "role": "T1/T2-кандидат для эскалации границ «намерение→пара» и «возражение→тип»; в прототипе не поставляется — работает T0"
+      "languages": ["ru", "en", "multilingual"],
+      "file": "intent/onnx/model_quantized.onnx",
+      "sizeBytes": 338679133,
+      "role": "T1/T2-эскалация границы «возражение→тип» (и «намерение→пара»): zero-shot по закрытому набору меток. Веса ставит `make ml-fetch`; без весов работает T0."
     }
   ]
 }
+

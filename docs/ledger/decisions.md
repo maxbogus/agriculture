@@ -396,3 +396,149 @@
 **Верификация.** make type-check OK; make test — 33 файла / 185 тестов; make build OK.
 
 **Задачи.** Новая задача TaskHub (изоляция портфеля по компании) → done.
+
+## 2026-12-22 — фидбек по прототипу: RBAC-рычаг, сводка, ML-эскалация, веса, замер
+
+**Контекст.** Ревью прототипа: агроном мог включать/исключать/переопределять направления;
+у «Сибирь-Агро» в сводке «выбрано 3990» при нулевом включении; ML-модель не показать
+(не загружена); спросят про коэффициенты 1 / 0,5 / 0,2; нужен замер времени плана.
+
+**Доработки.**
+- RBAC: новое право `decide` (только `director`, `src/auth/permissions.ts`); рычаг в
+  `TraceCard` скрыт без `onDecide`, в `App.handleDecide/recordOverride` — гейт по `canDecide`
+  (скрытие кнопки ≠ защита). У агронома карточка показывает «Решение принимает руководитель».
+  `AccessMatrixPanel` и `reqs.md §19` дополнены `decide`.
+- Сводка (`PlanSummaryBar`): «включено {includedPlots}» главным, «запрошено {requestedPlots}
+  (суммарно)», «дефицит»; при `included=0 & requested>0` — пояснение «ни одно не влезает».
+- Ранжирование: веса вынесены в `WEIGHTS` (`src/engine/ranking.ts`) с обоснованием
+  «порядковые приоритеты, статус решают ворота»; блок «Почему 1 / 0,5 / 0,5» в `LegendsPanel`
+  (`SCORE_WEIGHTS_NOTE` в `legends.ts`).
+- Замер: `src/engine/timing.ts` (`measure`, `p95`), micro-bench `timing.test.ts`
+  (p95 ранжирования/плана по обоим профилям, NFR-1), `make bench`; «расчёт плана: X мс»
+  в сводке (обёртка `buildPlan` в `measure`).
+- ML: реальная zero-shot модель `MoritzLaurer/mDeBERTa-v3-base-mnli-xnli` (ONNX q8,
+  мультиязычная, MIT) вместо сентимент-заглушки. `src/ml/model.ts` — эскалация
+  `classifyObjectionEscalated` (T0 → модель при «не классифицировано», `multi_label=true`,
+  русский `hypothesis_template`, порог `MIN_MODEL_SCORE=0.5`). `client.ts` грузит
+  `zero-shot-classification` `dtype:'q8'` и держит pipeline (`getZeroShotPipeline`).
+  `scripts/fetch-model.mjs` (`make ml-fetch`, веса в `public/models/intent/`, gitignored),
+  `scripts/ml-smoke.mjs` (`make ml-smoke`). Манифест обновлён. В `App.handleAddObjection`
+  override помечается «(ML-модель, уверенность …)».
+- Golden-пример (валидирован смоуком): «У нас на опытной площадке фитофтора уже
+  появлялась» → T0 «не классифицировано», модель → «локальный факт вне данных» (0.63).
+  Также верно: «На нашей опытной станции эта болезнь уже встречалась» (0.67),
+  «Данные по осадкам выглядят сомнительно» → оспаривание данных (0.89),
+  «Главное — уборка до суховеев, а не потенциал» → переопределение цели (0.85).
+  Честная оговорка: zero-shot шумит на коротких фразах → тип принимается только при
+  уверенности ≥ порога; для продакшена нужна дообученная модель.
+
+**Верификация.** make type-check OK; make test — 36 файлов / 197 тестов; make build OK;
+make bench — p95: АгроГен портфель 0.46 / подбор 3.02 мс, Сибирь 0 / 2.03 мс;
+make ml-fetch — 343 МБ весов (в git не идут); make ml-smoke — 4/4 golden ✓.
+
+## 2026-12-22 — сравнение local ML vs PlusVibe (офлайн-харнесс, методика mock DS)
+
+**Контекст.** Нужно сравнить две реализации ассистента (локальная ML на T0+zero-shot и
+простая AI-модель PlusVibe) и обосновать выбор метриками из mock DS №1
+(`career/mock_sobes/Богуславский Максим/Собеседование_1/`). PlusVibe — OpenAI-совместимый
+агрегатор (`https://plusvibeapi.ru/v1`, `POST /chat/completions`, `Bearer sk-pv-…`);
+ключи в `.env` у `thefeelingsdiary`, `frameworks/idea-to-spec-framework`, `books`.
+
+**Решения.** Только офлайн-харнесс (dev/CLI): ключ из env, в браузерный бандл не идёт,
+чат остаётся local-first (NFR-3/4, §8). Модель по умолчанию `:free` (0 ₽), `temperature 0`,
+`reasoning_effort=none`.
+
+**Доработки.**
+- `src/ml/rubric.ts` — шкала 0–4: двуслойка (качество 50% + операции 50%), грейды
+  Junior/Middle/Middle+/Senior, seniorGate, шкала реакции на ловушку, маппинги
+  accuracy/latency/cost → 0–4.
+- `src/ml/__fixtures__/qa-golden.json` — эталон 26 кейсов (intent-normal 10,
+  objection-normal 5, trap 6, noise 4); метки зафиксированы прогоном T0.
+- `src/ml/llm.ts` — PlusVibe-адаптер (payload, парсинг JSON/прозы, fromEnv без ключа).
+- `src/ml/backend.ts` — `ChatBackend` + `createLocalBackend` (T0 + zero-shot) +
+  `createPlusVibeBackend` (с кэшем ответов).
+- `src/ml/compare.ts` — `runBackend` / `buildReport` / `evaluateBackend` /
+  `renderCompareReport` (слои, грейд, гейт, матрица промахов).
+- Тесты: `rubric.test.ts`, `llm.test.ts`, `compare.test.ts` (офлайн, 224 теста),
+  `compare.live.test.ts` (skip без ключа, кэш `eval-cache/`).
+- `.env.example`, `make llm-eval`, `docs/llm-compare.md`, `.gitignore += eval-cache/`.
+
+**Результат (snapshot 2026-12-22, deepseek-v4-flash-0731:free).**
+local (T0+zero-shot): Слой1 2.75, Слой2 3.50, итог 3.13, грейд Senior, гейт FAIL (слой1<3);
+intent 100%, objection 100%, traps 83%, noise 50%, p95 110.7 мс, local-free.
+PlusVibe: Слой1 2.25, Слой2 1.75, итог 2.00, грейд Middle, гейт FAIL (слой1<3, слой2<3,
+приватность 0); intent 80%, objection 80%, traps 67%, noise 100%, p95 3194.8 мс, hosted-free.
+Наблюдение: zero-shot эскалация local склонна достраивать тип на шуме (нет класса
+«не классифицировано» в кандидатах) — направление улучшения.
+
+**Верификация.** make type-check OK; make test — 39 файлов + 1 skip / 223 passed + 1 skip;
+make build OK; make llm-eval — прогон 55.9 с, отчёт `docs/llm-compare.md`.
+
+## 2026-12-22 — qwen reasoning как фоллбек на высоком шуме (улучшение качества)
+
+**Контекст.** Слабое место local (T0+zero-shot): noise acc 50% (zero-shot не умеет
+«не классифицировано» и достраивает тип на шуме: «Просто сомневаюсь» → 0.70
+«оспаривание данных»). Идея — локальный reasoning `qwen3:8b` (Ollama, loopback,
+без сети/секретов) как нижняя ступень эскалации на низкой уверенности.
+
+**Доработки.**
+- `src/ml/ollama.ts` — OllamaClient (loopback 127.0.0.1:11434), промпт с явным
+  «не классифицировано», `think: true`, temperature/seed 0; `classifyObjection`,
+  `isAvailable`, `fromEnv` (OLLAMA_* в .env).
+- `src/ml/backend.ts` — `createLocalQwenBackend`: T0 → zero-shot (уверенно при
+  top ≥ 0.8 и отрыве ≥ 0.15 — `ESCALATE_SCORE/MARGIN`) → qwen reasoning на низкой
+  уверенности/шуме; `source` += `qwen`; экспортирован `OBJECTION_OVERRIDES`.
+- Тесты `src/ml/ollama.test.ts` (11): клиент/payload/доступность + сценарии фоллбека.
+- `src/ml/compare.live.test.ts` — три бэкенда (local, local+qwen, PlusVibe);
+  детерминизм и реальная latency PlusVibe/qwen меряются пробой (2 текста × 2 прогона).
+- `.env.example` — OLLAMA_BASE_URL/MODEL/THINK.
+
+**Результат (snapshot 2026-12-22).**
+local+qwen: Слой1 3.50, Слой2 3.00, итог 3.25, Senior, **гейт PASS**; intent 100%,
+objection 100%, traps 83%, noise 100%, p95 16.9 с (reasoning ~13–17 с/вызов), local-free.
+local (без qwen): 3.25, гейт FAIL (слой1 2.75), noise 50%.
+PlusVibe: 2.25, Middle+, гейт FAIL (приватность 0, слой1/2 2.25).
+Промах local+qwen — trap-01 (намерение; qwen не улучшил, фоллбек только для возражений).
+Наблюдение: qwen3 reasoning нестабилен между прогонами (trap-03 ловился/промахивался);
+`think:false` ~0.4–1.5 с, но слабее (trap-06). Варианты улучшения качества — в
+`docs/llm-compare.md`.
+
+**Верификация.** make type-check OK; make test — 40 файлов + 1 skip / 234 passed + 1 skip;
+make build OK; make llm-eval — прогон 158 с (с qwen reasoning), отчёт `docs/llm-compare.md`.
+
+
+## 2026-12-22 — ML-01…ML-06: абстенция, гибрид, лексикон, намерение, метрики, детерминизм
+
+**Контекст.** Разбор фидбека по qwen-fallback на 8 задач (ML-01…ML-08). Реализованы
+первые семь (слайд ML-08 — отдельно). Цель — закрыть слабые места local+qwen без
+потери гейта Senior=PASS и снизить p95.
+
+**Доработки.**
+- ML-01 (абстенция): `src/ml/model.ts` — `ABSTAIN_LABEL` как нулевой класс zero-shot
+  (кандидаты + обработка «модель отказалась»); `backend.ts` — абстенция без qwen.
+- ML-02 (гибрид): `backend.ts` — `LocalQwenOptions.fastReasoner` (think:false) перед
+  reasoning (think:true); reasoning только на трудных.
+- ML-03 (лексикон): `rules.ts` — парафразы `повалило`/`полег` → T012 (trap-01).
+- ML-04 (намерение): `ollama.ts` — `buildOllamaIntentPrompt`/`classifyIntent`;
+  `backend.ts` — `IntentReasoner` + эскалация намерения при T0-промахе (не на ambiguous).
+- ML-05 (метрики): `src/ml/metrics.ts` — confusion/macro-F1/`calibrateThresholds`;
+  `compare.ts` — `objectionMacroF1` в отчёте.
+- ML-06 (детерминизм + эталон): `src/ml/determinism.ts` — `measureDeterminism`/
+  `determinismScore`; `qa-golden.json` 25 → 34 кейса; live-харнесс на гибрид + намерение.
+
+**Результат.** make type-check OK; make test — 42 файла + 1 skip / 254 passed + 1 skip
+(было 234). Эталон: intent-normal 13 / objection-normal 7 / trap 8 / noise 6. ML-07 —
+ROI-оценка в `docs/ml-07-roi.md` (go после пилота). ML-08 (слайд) — отдельно.
+
+
+### Перезамер ML-01…ML-06 на расширенном эталоне (34 кейса, live 2026-12-22)
+
+`make llm-eval` (ключ из `.env`, `qwen3:8b` в Ollama), 163 с:
+- **local**: Senior 3.25, **гейт PASS** (слой1 3.00, слой2 3.50), traps 88%, noise 50%,
+  macro-F1 0.824, p95 107 мс.
+- **local+qwen**: Senior 2.88, гейт FAIL (слой2 2.00 — детерминизм 0 + p95 17.4 с), noise 100%,
+  macro-F1 0.942.
+- **PlusVibe**: Middle 1.88, гейт FAIL (слой1 1.75, приватность 0), intent 62%,
+  objection 57%, traps 50%.
+Слайд `why-not-ai-16x9.png` обновлён (колонка local+qwen, 34 кейса). live-тест расцеплен
+от ключа (`QA_EVAL_LIVE=1`, local/local+qwen без PlusVibe; PlusVibe — при ключе).

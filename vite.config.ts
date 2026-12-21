@@ -25,5 +25,8 @@ export default defineConfig({
     environment: 'node',
     restoreMocks: true,
     include: ['src/**/*.test.{ts,tsx}'],
+    // Долгие live-тесты помечаются тегом `slow` и по умолчанию исключены из `yarn test`
+    // (фильтр `--tags-filter='!slow'` в скрипте package.json); запуск — `make llm-eval`.
+    tags: [{ name: 'slow', description: 'Долгие live-замеры (Ollama / PlusVibe)' }],
   },
 });

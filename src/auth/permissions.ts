@@ -20,6 +20,7 @@ export const SECTIONS = {
   DEPENDENCIES: 'dependencies',
   ASSISTANT: 'assistant',
   DEFECTS: 'defects',
+  DECIDE: 'decide',
   JOURNAL_SAVE: 'journal.save',
   JOURNAL_OBJECTION: 'journal.objection',
   JOURNAL_EXPORT: 'journal.export',
@@ -33,10 +34,15 @@ export const SECTIONS = {
 export type SectionKey = (typeof SECTIONS)[keyof typeof SECTIONS];
 
 /**
- * Разрешения роли (reqs.md §19). `director` (ЛПР) видит всё; `breeder`
- * (поставщик входа) не фиксирует решение и не видит экономику/аудит;
- * `platform-manager` видит объяснение (экономика/зависимости/дефекты) и аудит,
- * но не данные клиента (портфель/подбор/журнал решений).
+ * Разрешения роли (reqs.md §19). `director` (ЛПР) видит всё и держит рычаг
+ * решения (`decide`); `breeder` (поставщик входа) не фиксирует решение, не
+ * переопределяет направления и не видит экономику/аудит; `platform-manager`
+ * видит объяснение (экономика/зависимости/дефекты) и аудит, но не данные
+ * клиента (портфель/подбор/журнал решений).
+ *
+ * Рычаг «Включить / Исключить / Переопределить» — отдельное право `decide`
+ * (только ЛПР): скрытие кнопки в UI недостаточно, решение дополнительно
+ * гейтится в обработчике (App.handleDecide / recordOverride).
  */
 export const ROLE_PERMISSIONS: Record<UserRole, readonly SectionKey[]> = {
   director: [
@@ -46,6 +52,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, readonly SectionKey[]> = {
     SECTIONS.DEPENDENCIES,
     SECTIONS.ASSISTANT,
     SECTIONS.DEFECTS,
+    SECTIONS.DECIDE,
     SECTIONS.JOURNAL_SAVE,
     SECTIONS.JOURNAL_OBJECTION,
     SECTIONS.JOURNAL_EXPORT,
