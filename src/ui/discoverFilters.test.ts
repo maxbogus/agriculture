@@ -5,6 +5,7 @@ import {
   ALL,
   DEFAULT_DISCOVER_FILTERS,
   DISCOVER_PAGE_SIZE,
+  defaultDiscoverFilters,
   filterDirections,
   pageCount,
   paginate,
@@ -92,4 +93,26 @@ describe('UX-10 — сортировка и пагинация подбора', 
     expect(paginate(sorted, lastPage).length).toBeLessThanOrEqual(DISCOVER_PAGE_SIZE);
     expect(paginate(sorted, 999)).toEqual([]);
   });
+
+describe('RS-1 — дефолтный фильтр «Подбора» при дефиците', () => {
+  it('M5: при дефиците по умолчанию только выполнимые (recommend)', () => {
+    const deficit = defaultDiscoverFilters(true);
+    expect(deficit.status).toBe('recommend');
+    const filtered = filterDirections(agrohen, deficit);
+    expect(filtered.length).toBeGreaterThan(0);
+    expect(filtered.every((item) => item.status === 'recommend')).toBe(true);
+  });
+
+  it('M5: без дефицита по умолчанию — все статусы (ALL)', () => {
+    const noDeficit = defaultDiscoverFilters(false);
+    expect(noDeficit.status).toBe(ALL);
+    expect(filterDirections(agrohen, noDeficit)).toHaveLength(agrohen.length);
+  });
+
+  it('M5: малый центр (Сибирь) при дефиците — 0 выполнимых (пустой список)', () => {
+    const filtered = filterDirections(sibir, defaultDiscoverFilters(true));
+    expect(filtered).toHaveLength(0);
+  });
+});
+
 });

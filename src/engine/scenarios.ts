@@ -49,7 +49,7 @@ export function finalLabel(finalOutcome: FinalOutcome): string {
     case 'redirected':
       return `переадресовано в ${finalOutcome.regionCode} (${finalOutcome.effect.toFixed(2)})`;
     case 'deferred':
-      return `Вернуть в очередь, когда свободно ≥${finalOutcome.deficit}; сейчас дефицит ${finalOutcome.deficit}`;
+      return `не имеет смысла: не влезает в мощности (дефицит ${finalOutcome.deficit})`;
     case 'rejected':
       return 'не включено';
     case 'unrecognized':
@@ -67,10 +67,22 @@ export function recommendationLabel(evaluation: DirectionEvaluation | null): str
     case 'recommend':
       return 'рекомендовано';
     case 'defer':
-      return 'отложено';
+      return 'не имеет смысла';
     case 'exclude':
       return 'отклонено';
   }
+}
+
+/**
+ * Причина «не имеет смысла» для направления, не влезающего в мощности (RS-1).
+ * `null` — направление выполнимо или отклонено по другим воротам.
+ */
+export function infeasibleReason(evaluation: DirectionEvaluation | null): string | null {
+  if (!evaluation || evaluation.status !== 'defer') return null;
+  return (
+    evaluation.reasons.find((item) => item.includes('не имеет смысла')) ??
+    `не имеет смысла: не влезает в мощности (нужно ${evaluation.capacity.required} делянок, свободно ${evaluation.capacity.free})`
+  );
 }
 
 /** Статус заявки: «заявлен» → «новая» (UX-4). */

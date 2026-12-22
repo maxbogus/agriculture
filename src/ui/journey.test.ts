@@ -29,9 +29,9 @@ describe('UX-26 — вкладки и плоские шаги CJM', () => {
     expect(stepIds('director', 'portfolio')).toEqual(['prioritize', 'justify', 'data']);
   });
 
-  it('breeder видит намерение и приоритизацию, но не Журнал', () => {
+  it('breeder видит намерение и приоритизацию, но не Журнал и не Доступы', () => {
     expect(stepIds('breeder', 'discover')).toEqual(['intent', 'prioritize', 'justify', 'data']);
-    expect(tabIds('breeder')).toEqual(['cjm', 'access']);
+    expect(tabIds('breeder')).toEqual(['cjm']);
   });
 
   it('platform-manager: только Обоснование и Данные; вкладки CJM и Доступы', () => {
@@ -39,8 +39,8 @@ describe('UX-26 — вкладки и плоские шаги CJM', () => {
     expect(tabIds('platform-manager')).toEqual(['cjm', 'access']);
   });
 
-  it('director видит все вкладки (включая Журнал)', () => {
-    expect(tabIds('director')).toEqual(['cjm', 'journal', 'access']);
+  it('director видит Путь решения и Журнал; Доступы — только менеджеру платформы (UX-32)', () => {
+    expect(tabIds('director')).toEqual(['cjm', 'journal']);
   });
 
   it('без роли — только вкладка CJM, шагов нет', () => {

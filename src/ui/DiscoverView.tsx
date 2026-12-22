@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { PlanResult, UserDecision } from '@/engine/plan';
 import { candidateKey } from '@/engine/plan';
 import type { DiscoverResult } from '@/engine/scenarios';
@@ -8,8 +8,8 @@ import { PlanSummaryBar } from './PlanSummaryBar';
 import { TraceCard } from './TraceCard';
 import {
   ALL,
-  DEFAULT_DISCOVER_FILTERS,
   DISCOVER_PAGE_SIZE,
+  defaultDiscoverFilters,
   filterDirections,
   pageCount,
   paginate,
@@ -20,7 +20,7 @@ import type { DiscoverFilters } from './discoverFilters';
 const STATUS_OPTIONS: Array<{ value: string; label: string }> = [
   { value: ALL, label: 'Все статусы' },
   { value: 'recommend', label: 'Рекомендовано' },
-  { value: 'defer', label: 'Отложено' },
+  { value: 'defer', label: 'Не имеет смысла' },
   { value: 'exclude', label: 'Отклонено' },
 ];
 
@@ -38,8 +38,20 @@ export function DiscoverView({
   planMs?: number | undefined;
   showMoney?: boolean;
 }) {
-  const [filters, setFilters] = useState<DiscoverFilters>(DEFAULT_DISCOVER_FILTERS);
+  const hasCapacityDeficit = result.deferred.length > 0;
+  const minRequiredPlots = hasCapacityDeficit
+    ? Math.min(...result.deferred.map((item) => item.plotsPerCycle))
+    : 0;
+  const [filters, setFilters] = useState<DiscoverFilters>(() =>
+    defaultDiscoverFilters(hasCapacityDeficit),
+  );
   const [page, setPage] = useState(0);
+
+  // RS-1: при смене профиля/дефицита возвращаем дефолтный фильтр (только выполнимые).
+  useEffect(() => {
+    setFilters(defaultDiscoverFilters(hasCapacityDeficit));
+    setPage(0);
+  }, [hasCapacityDeficit, result.profile.name]);
 
   const ordered = useMemo(() => sortDirections(result.candidates), [result.candidates]);
   const regions = useMemo(
@@ -87,8 +99,9 @@ export function DiscoverView({
 
       {result.recommended.length === 0 && (
         <p className="capacity capacity--bad">
-          Нет направлений, проходящих по свободным мощностям. Ниже — отложенные с точным
-          дефицитом и условием возврата.
+          {hasCapacityDeficit
+            ? `Нет выполнимых направлений: минимальная потребность — ${minRequiredPlots} делянок при ${result.profile.freePlots} свободных. Невыполнимые помечены «не имеет смысла» и скрыты из списка по умолчанию.`
+            : 'Нет направлений, проходящих по свободным мощностям.'}
         </p>
       )}
 

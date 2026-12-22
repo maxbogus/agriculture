@@ -6,7 +6,7 @@ import type { ReasonAlternative } from '@/engine/reason';
 
 const STATUS_LABEL: Record<DirectionEvaluation['status'], string> = {
   recommend: 'Рекомендовано',
-  defer: 'Отложено',
+  defer: 'Не имеет смысла',
   exclude: 'Отклонено',
 };
 

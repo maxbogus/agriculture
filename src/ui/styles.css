@@ -25,7 +25,7 @@ body {
 .app {
   max-width: 1040px;
   margin: 0 auto;
-  padding: 24px 16px 64px;
+  padding: 24px 16px 96px;
 }
 
 .app__head h1 {
@@ -721,11 +721,43 @@ caption.sr-only {
   color: var(--muted);
 }
 
+/* Глобальная плавающая кнопка ассистента (UX-28): правый нижний угол,
+   видна на всех экранах; z-index ниже окна ассистента (.assistant-overlay). */
+.assistant-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 19;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.assistant-fab:hover {
+  filter: brightness(1.06);
+}
+
+.assistant-fab:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 /* Результат намерения: карточка направления. */
 .intent-result h4 {
   margin: 16px 0 6px;
   font-size: 13px;
   color: var(--muted);
+}
+
+/* Форма явного ввода намерения в «Подборе» (UX-29). */
+.intent-form__reply {
+  margin: 8px 0 0;
 }
 
 /* Лендинг с видео перед входом (UX-27). */
@@ -813,7 +845,7 @@ main:focus {
 
 @media (max-width: 720px) {
   .app {
-    padding: 16px 10px 48px;
+    padding: 16px 10px 96px;
   }
 
   .app__head h1 {

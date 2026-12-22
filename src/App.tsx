@@ -20,6 +20,7 @@ import type { MlAvailability } from '@/ml/client';
 import { classifyObjectionEscalated } from '@/ml/model';
 import { listDecisions, loadDecision, saveDecision } from '@/storage/journalStore';
 import { AccessMatrixPanel } from '@/ui/AccessMatrixPanel';
+import { AssistantLauncher } from '@/ui/AssistantLauncher';
 import { AssistantWindow } from '@/ui/AssistantWindow';
 import { GENERAL_HINT, assistantWindowConfig } from '@/ui/assistantWindow';
 import { AuditLogPanel } from '@/ui/AuditLogPanel';
@@ -29,6 +30,7 @@ import { DependenciesPanel } from '@/ui/DependenciesPanel';
 import { DiscoverView } from '@/ui/DiscoverView';
 import { EconomicsPanel } from '@/ui/EconomicsPanel';
 import { GlossaryPanel } from '@/ui/GlossaryPanel';
+import { IntentForm } from '@/ui/IntentForm';
 import { JournalPanel } from '@/ui/JournalPanel';
 import { JourneyStepper } from '@/ui/JourneyStepper';
 import { LandingScreen } from '@/ui/LandingScreen';
@@ -342,11 +344,6 @@ export default function App() {
             Выйти
           </button>
         </p>
-        {canAssistant && (
-          <button type="button" onClick={() => setAssistantOpen((open) => !open)}>
-            Ассистент
-          </button>
-        )}
         {canSummaryExport && (
           <button type="button" onClick={handleExportSummary}>
             Экспорт сводки
@@ -451,11 +448,12 @@ export default function App() {
               <>
                 <h2 tabIndex={-1}>{activeStepLabel}</h2>
                 <RequireSection section={SECTIONS.ASSISTANT}>
+                  <IntentForm profile={profile} />
                   <div className="panel">
                     <p className="muted">
-                      Нажмите «Ассистент» в шапке — ассистент переведёт формулировку агронома в пару
-                      каталога и покажет региональный эффект и конфликт. Текст только поясняет,
-                      числа считает ядро.
+                      Тот же разбор, что у ассистента (кнопка «Ассистент» в правом нижнем углу):
+                      свободная формулировка → пара каталога, эффект и конфликт. Текст только
+                      поясняет, числа считает ядро.
                     </p>
                   </div>
                 </RequireSection>
@@ -541,6 +539,13 @@ export default function App() {
         </>
       )}
       </main>
+
+      {canAssistant && (
+        <AssistantLauncher
+          open={assistantOpen}
+          onToggle={() => setAssistantOpen((open) => !open)}
+        />
+      )}
     </div>
   );
 }

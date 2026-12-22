@@ -26,6 +26,16 @@ export const DEFAULT_DISCOVER_FILTERS: DiscoverFilters = {
   nicheFree: false,
 };
 
+/**
+ * Дефолтный набор фильтров «Подбора» (RS-1): при дефиците мощностей по
+ * умолчанию показываем только выполнимые направления (recommend), иначе — все.
+ */
+export function defaultDiscoverFilters(hasCapacityDeficit: boolean): DiscoverFilters {
+  return hasCapacityDeficit
+    ? { ...DEFAULT_DISCOVER_FILTERS, status: 'recommend' }
+    : { ...DEFAULT_DISCOVER_FILTERS };
+}
+
 export const DISCOVER_PAGE_SIZE = 10;
 
 const CONFIDENCE_RANK: Record<DirectionEvaluation['confidence'], number> = {

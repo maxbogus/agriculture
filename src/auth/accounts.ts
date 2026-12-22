@@ -91,7 +91,7 @@ export const DEMO_ACCOUNTS: readonly DemoAccount[] = [
     role: 'platform-manager',
     roleLabel: 'Менеджер платформы',
     company: 'agrogen',
-    companyLabel: 'Платформа «Пластилин» (демо-клиент АгроГен)',
+    companyLabel: 'Платформа «Пластилин»',
     hint: 'Внутренний стейкхолдер: экономика, зависимости, дефекты данных, аудит',
     passwordHash: DEMO_PASSWORD_HASH,
     demoPassword: DEMO_PASSWORD,

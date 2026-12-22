@@ -57,12 +57,12 @@
       "id": "access",
       "label": "Доступы",
       "cjm": "Доступы и аудит",
-      "user_story": "As a руководитель (P-1) / менеджер платформы (P-4) I want видеть матрицу прав и журнал доступа so that контролировать, кто что смотрит."
+      "user_story": "As a менеджер платформы (P-4) I want видеть матрицу прав и журнал доступа so that контролировать, кто что смотрит."
     }
   ],
   "role_tabs": {
-    "director": ["journal", "access"],
-    "breeder": ["access"],
+    "director": ["journal"],
+    "breeder": [],
     "platform-manager": ["access"]
   },
   "personas": [

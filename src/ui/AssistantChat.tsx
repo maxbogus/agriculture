@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { respond } from '@/ml/assistant';
+import { respondWithModel } from '@/ml/assistant';
 import type { AssistantContext } from '@/ml/assistant';
+import { getZeroShotPipeline } from '@/ml/client';
 import type { IntentionMatch } from '@/ml/rules';
 
 interface ChatLine {
@@ -39,11 +40,14 @@ export function AssistantChat({
   const send = (raw: string) => {
     const text = raw.trim();
     if (text.length === 0) return;
-    const reply = respond(text, context);
-    if (onMatch && reply.match) onMatch(reply.match);
-    setMessages((prev) => [...prev, { role: 'user', text }, { role: 'bot', text: reply.text }]);
-    setSuggestions(reply.suggestions);
-    setInput('');
+    // ML-09: тип запроса — T0-эвристики, при fallback — загруженная zero-shot модель.
+    void (async () => {
+      const reply = await respondWithModel(text, context, getZeroShotPipeline());
+      if (onMatch && reply.match) onMatch(reply.match);
+      setMessages((prev) => [...prev, { role: 'user', text }, { role: 'bot', text: reply.text }]);
+      setSuggestions(reply.suggestions);
+      setInput('');
+    })();
   };
 
   return (

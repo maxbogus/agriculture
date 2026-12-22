@@ -34,11 +34,12 @@ export const SECTIONS = {
 export type SectionKey = (typeof SECTIONS)[keyof typeof SECTIONS];
 
 /**
- * Разрешения роли (reqs.md §19). `director` (ЛПР) видит всё и держит рычаг
- * решения (`decide`); `breeder` (поставщик входа) не фиксирует решение, не
- * переопределяет направления и не видит экономику/аудит; `platform-manager`
- * видит объяснение (экономика/зависимости/дефекты) и аудит, но не данные
- * клиента (портфель/подбор/журнал решений).
+ * Разрешения роли (reqs.md §19). `director` (ЛПР) видит всё, кроме внутренних
+ * «Доступов» (матрица и журнал доступа — только у `platform-manager`, UX-32), и
+ * держит рычаг решения (`decide`); `breeder` (поставщик входа) не фиксирует
+ * решение, не переопределяет направления и не видит экономику/аудит; `platform-manager`
+ * видит объяснение (экономика/зависимости/дефекты) и «Доступы» (матрица + аудит),
+ * но не данные клиента (портфель/подбор/журнал решений).
  *
  * Рычаг «Включить / Исключить / Переопределить» — отдельное право `decide`
  * (только ЛПР): скрытие кнопки в UI недостаточно, решение дополнительно
@@ -57,8 +58,6 @@ export const ROLE_PERMISSIONS: Record<UserRole, readonly SectionKey[]> = {
     SECTIONS.JOURNAL_OBJECTION,
     SECTIONS.JOURNAL_EXPORT,
     SECTIONS.ML_LOAD,
-    SECTIONS.ACCESS,
-    SECTIONS.AUDIT,
     SECTIONS.GLOSSARY,
     SECTIONS.SUMMARY_EXPORT,
   ],
@@ -68,7 +67,6 @@ export const ROLE_PERMISSIONS: Record<UserRole, readonly SectionKey[]> = {
     SECTIONS.DEPENDENCIES,
     SECTIONS.ASSISTANT,
     SECTIONS.DEFECTS,
-    SECTIONS.ACCESS,
   ],
   'platform-manager': [
     SECTIONS.ECONOMICS,

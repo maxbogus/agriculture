@@ -8,6 +8,8 @@
  */
 import { getCatalogTrait } from '@/engine/references';
 import type { DecisionRecord, PositionRecord } from '@/engine/journal';
+import { ABSTAIN_LABEL, HYPOTHESIS_TEMPLATE, MIN_MODEL_SCORE } from './model';
+import type { ZeroShotPipeline } from './model';
 import { matchIntention } from './rules';
 import type { IntentionMatch } from './rules';
 
@@ -45,6 +47,68 @@ export function classifyMessage(text: string): MessageIntent {
     return 'intent';
   }
   return 'fallback';
+}
+
+/**
+ * Закрытый набор типов запроса (ML-09) для zero-shot: фразы-метки.
+ *
+ * T0-эвристики (`classifyMessage`) — основной классификатор; модель вызывается
+ * только когда эвристики не распознали тип (fallback) и веса загружены.
+ */
+export const MESSAGE_INTENT_LABELS: Record<Exclude<MessageIntent, 'fallback'>, string> = {
+  intent: 'намерение агронома: подобрать культуру, признак и регион',
+  explain: 'толкование решения: почему направление выбрано или отклонено',
+  help: 'помощь: что умеет ассистент',
+};
+
+type ConcreteMessageIntent = Exclude<MessageIntent, 'fallback'>;
+
+const MESSAGE_LABEL_TO_INTENT = new Map<string, ConcreteMessageIntent>(
+  (Object.entries(MESSAGE_INTENT_LABELS) as Array<[ConcreteMessageIntent, string]>).map(
+    ([intent, label]) => [label, intent],
+  ),
+);
+
+export interface EscalatedMessageIntent {
+  intent: MessageIntent;
+  /** Кто классифицировал: T0-эвристики или ML-модель. */
+  source: 'rules' | 'model';
+  /** Уверенность модели (0–1); для T0 — null. */
+  score: number | null;
+}
+
+/**
+ * Классификация типа запроса с эскалацией (ML-09): T0-эвристики → (если тип
+ * не распознан и модель загружена) zero-shot по закрытому набору типов.
+ * Ниже порога / абстенция / нет модели — честно остаёмся на T0-fallback.
+ */
+export async function classifyMessageEscalated(
+  text: string,
+  pipeline: ZeroShotPipeline | null,
+): Promise<EscalatedMessageIntent> {
+  const rulesIntent = classifyMessage(text);
+  if (rulesIntent !== 'fallback') return { intent: rulesIntent, source: 'rules', score: null };
+  if (!pipeline) return { intent: 'fallback', source: 'rules', score: null };
+
+  const candidates = [...Object.values(MESSAGE_INTENT_LABELS), ABSTAIN_LABEL];
+  const output = await pipeline(text, candidates, {
+    multi_label: true,
+    hypothesis_template: HYPOTHESIS_TEMPLATE,
+  });
+  const label = output.labels[0];
+  const rawScore = output.scores[0];
+  if (label === undefined || rawScore === undefined) {
+    return { intent: 'fallback', source: 'rules', score: null };
+  }
+  const score = Math.round(rawScore * 100) / 100;
+  if (label === ABSTAIN_LABEL) {
+    return { intent: 'fallback', source: score >= MIN_MODEL_SCORE ? 'model' : 'rules', score };
+  }
+  const mapped = MESSAGE_LABEL_TO_INTENT.get(label);
+  if (mapped === undefined || score < MIN_MODEL_SCORE) {
+    return { intent: 'fallback', source: 'rules', score };
+  }
+  return { intent: mapped, source: 'model', score };
 }
 
 function traitLabel(traitId: string): string {
@@ -184,9 +248,12 @@ function helpReply(): AssistantReply {
   };
 }
 
-/** Ответить на сообщение пользователя (единая точка входа для чата). */
-export function respond(text: string, ctx: AssistantContext = {}): AssistantReply {
-  const intent = classifyMessage(text);
+/** Ответ по уже классифицированному типу запроса (общая ветка T0 и модели). */
+function replyForMessageIntent(
+  intent: MessageIntent,
+  text: string,
+  ctx: AssistantContext,
+): AssistantReply {
   if (intent === 'help') return helpReply();
   if (intent === 'explain') return explainReply(text, ctx);
   if (intent === 'intent') return replyForIntent(text, ctx);
@@ -195,4 +262,22 @@ export function respond(text: string, ctx: AssistantContext = {}): AssistantRepl
     text: 'Не понял. Напишите намерение (например: «пшеница пораньше на Юге») или спросите «объясни решение».',
     suggestions: ['пшеница пораньше на Юге', 'Объясни решение', 'Что умеешь?'],
   };
+}
+
+/** Ответить на сообщение пользователя (единая точка входа для чата, T0). */
+export function respond(text: string, ctx: AssistantContext = {}): AssistantReply {
+  return replyForMessageIntent(classifyMessage(text), text, ctx);
+}
+
+/**
+ * Ответить с эскалацией типа запроса на модель (ML-09): T0 → zero-shot →
+ * fallback T0. Модель только выбирает тип запроса; числа по-прежнему считает ядро.
+ */
+export async function respondWithModel(
+  text: string,
+  ctx: AssistantContext = {},
+  pipeline: ZeroShotPipeline | null = null,
+): Promise<AssistantReply> {
+  const { intent } = await classifyMessageEscalated(text, pipeline);
+  return replyForMessageIntent(intent, text, ctx);
 }

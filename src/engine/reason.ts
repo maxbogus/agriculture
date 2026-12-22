@@ -54,11 +54,11 @@ export function decisionReason(
     return `${base}${alt}`;
   }
 
-  const deficit =
+  const capacityText =
     evaluation.capacity.deficit > 0
-      ? `, дефицит ${evaluation.capacity.deficit} делянок (нужно ${evaluation.capacity.required}, свободно ${evaluation.capacity.free})`
+      ? `, не влезает в мощности (нужно ${evaluation.capacity.required}, свободно ${evaluation.capacity.free}, дефицит ${evaluation.capacity.deficit})`
       : '';
-  return `Отложено: эффект ${effectText}, уверенность ${confidence}, ниша ${niche}${deficit}, срок ${term} в горизонте ${horizon} лет`;
+  return `Не имеет смысла: эффект ${effectText}, уверенность ${confidence}, ниша ${niche}${capacityText}, срок ${term} в горизонте ${horizon} лет`;
 }
 
 /** Альтернатива переадресации (из scenarios.AlternativeRegion). */

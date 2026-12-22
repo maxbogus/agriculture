@@ -26,7 +26,7 @@ describe('группировка и подписи кнопок (UX-5)', () => {
     expect(groups.map((group) => group.company)).toEqual([
       'Селекционный центр «АгроГен-Поволжье»',
       'Селекционный центр «Сибирь-Агро»',
-      'Платформа «Пластилин» (демо-клиент АгроГен)',
+      'Платформа «Пластилин»',
     ]);
     expect(groups[0]?.accounts.map((account) => account.login)).toEqual(['rukovoditel', 'agronom']);
     expect(groups[1]?.accounts.map((account) => account.login)).toEqual([

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { appendObjection, buildDecision, snapshotToken } from './journal';
 import { demandNote } from './legends';
 import type { DirectionEvaluation } from './ranking';
-import { commitmentLabel, committedDirections, discoverDirections, finalLabel, getProfile, orderStatusLabel, portfolioCommitments, prioritizePortfolio, recommendationLabel } from './scenarios';
+import { commitmentLabel, committedDirections, discoverDirections, finalLabel, getProfile, infeasibleReason, orderStatusLabel, portfolioCommitments, prioritizePortfolio, recommendationLabel } from './scenarios';
 import type { PrioritizeResult } from './scenarios';
 
 const agrohen = getProfile('АгроГен');
@@ -217,11 +217,11 @@ describe('UX-4 — подписи статуса заявки / рекоменд
     expect(orderStatusLabel(undefined)).toBe('новая');
   });
 
-  it('finalLabel: включено / не включено / возврат с дефицитом', () => {
+  it('finalLabel: включено / не включено / не имеет смысла', () => {
     expect(finalLabel({ kind: 'included' })).toBe('включено');
     expect(finalLabel({ kind: 'rejected' })).toBe('не включено');
     expect(finalLabel({ kind: 'deferred', deficit: 90 })).toBe(
-      'Вернуть в очередь, когда свободно ≥90; сейчас дефицит 90',
+      'не имеет смысла: не влезает в мощности (дефицит 90)',
     );
   });
 
@@ -326,3 +326,60 @@ describe('изоляция данных по компании (company-scoped)',
     expect(discover.committed).toEqual([]);
   });
 });
+
+describe('RS-1 — маломощные центры: только выполнимые эксперименты', () => {
+  const sibirResult = discoverDirections(sibir);
+  const agroResult = discoverDirections(agrohen);
+
+  it('G1: каждое невыполнимое (defer) помечено причиной «не имеет смысла» (100%)', () => {
+    expect(sibirResult.deferred.length).toBeGreaterThan(0);
+    expect(
+      sibirResult.deferred.every((item) =>
+        item.reasons.some((reason) => reason.includes('не имеет смысла')),
+      ),
+    ).toBe(true);
+  });
+
+  it('G2: дефицит сохранён (capacity.deficit = нужно − свободно)', () => {
+    const t020 = findDirection(sibirResult.deferred, 'T020', 'ЗСБ');
+    expect(t020?.capacity.deficit).toBe(90);
+    expect(t020?.capacity.deficit).toBe(
+      (t020?.capacity.required ?? 0) - (t020?.capacity.free ?? 0),
+    );
+  });
+
+  it('M1: выполнимых у малого центра 0, у крупного > 0', () => {
+    expect(sibirResult.recommended).toHaveLength(0);
+    expect(agroResult.recommended.length).toBeGreaterThan(0);
+  });
+
+  it('M2: минимальная потребность > свободных делянок ⇒ 0 выполнимых', () => {
+    const minRequired = Math.min(...sibirResult.deferred.map((item) => item.plotsPerCycle));
+    expect(minRequired).toBe(200);
+    expect(minRequired).toBeGreaterThan(sibir.freePlots);
+    expect(sibirResult.candidates.every((item) => !item.capacity.fits)).toBe(true);
+  });
+
+  it('M4: числа в причине «не имеет смысла» совпадают с capacity.required/free', () => {
+    const t020 = findDirection(sibirResult.deferred, 'T020', 'ЗСБ');
+    expect(t020).toBeDefined();
+    if (!t020) return;
+    const reason = infeasibleReason(t020) ?? '';
+    expect(reason).toContain('не имеет смысла');
+    expect(reason).toContain(`нужно ${t020.capacity.required} делянок`);
+    expect(reason).toContain(`свободно ${t020.capacity.free}`);
+  });
+
+  it('G4: регресс M1/M2 — рекомендации влезают в мощности и без «потери потенциала»', () => {
+    expect(agroResult.recommended.every((item) => item.capacity.fits)).toBe(true);
+    expect(
+      agroResult.recommended.every((item) => item.interpretation !== 'потеря потенциала'),
+    ).toBe(true);
+  });
+
+  it('recommendationLabel: defer → «не имеет смысла»', () => {
+    const t020 = findDirection(sibirResult.deferred, 'T020', 'ЗСБ') ?? null;
+    expect(recommendationLabel(t020)).toBe('не имеет смысла');
+  });
+});
+

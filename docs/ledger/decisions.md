@@ -542,3 +542,133 @@ ROI-оценка в `docs/ml-07-roi.md` (go после пилота). ML-08 (с�
   objection 57%, traps 50%.
 Слайд `why-not-ai-16x9.png` обновлён (колонка local+qwen, 34 кейса). live-тест расцеплен
 от ключа (`QA_EVAL_LIVE=1`, local/local+qwen без PlusVibe; PlusVibe — при ключе).
+
+## 2026-12-22 — UX-32: «Доступы» скрыты от клиентских ролей (только менеджер платформы)
+
+**Контекст.** Фидбек по прототипу (демо под ролью руководителя): «Есть доступ, который
+можно посмотреть… для этого типа роли нормально его показывать. Вообще, надо его,
+конечно, скрывать». Вкладка «Доступы» (RBAC-матрица и журнал доступа) — внутренний
+инструмент платформы; клиентским ролям её показывать не нужно.
+
+**Доработки.**
+- `src/auth/permissions.ts`: у `director` и `breeder` убраны `SECTIONS.ACCESS` и `SECTIONS.AUDIT`;
+  «Доступы» остаются только у `platform-manager`.
+- `src/ui/journey.ts`: без изменений — вкладка «Доступы» гейтится секциями ACCESS/AUDIT
+  и исчезает из навигации автоматически (`visibleTabs`).
+- `docs/reqs.md §19`: строки access/audit → только `platform-manager` + пояснение.
+- `ux-snapshot.config.json`: `role_tabs` director → `["journal"]`, breeder → `[]`.
+- `scripts/ux-screenshots.py`: скриншот «Доступы» снимается под менеджером платформы.
+- Тесты: `permissions.test.ts` (director — все секции, кроме «Доступов»; breeder ACCESS=false;
+  platform-manager ACCESS/AUDIT=true; отдельный тест «Доступы — только менеджеру»),
+  `journey.test.ts` (вкладки director/breeder без access).
+
+**Верификация.** yarn type-check OK; yarn vitest run — 43 файла / 256 тестов passed;
+yarn build OK.
+
+**Задачи.** UX-32 → review.
+
+## 2026-12-22 — UX-28: кнопка ассистента — глобальная плавающая (правый нижний угол)
+
+**Контекст.** Фидбек по демо: «Мне пока не очень нравится, как сделана вот эта вот кнопка.
+Я бы ее вынес бы сюда» — кнопка «Ассистент» тонула в шапке среди служебных элементов.
+
+**Доработки.**
+- `src/ui/AssistantLauncher.tsx` (новый): кнопка `.assistant-fab` с `aria-expanded` (открыто ли окно).
+- `src/App.tsx`: кнопка убрана из шапки; `AssistantLauncher` рендерится вне `<main>` при
+  `canAssistant` (director/breeder); подсказка шага «Намерение» больше не говорит «в шапке».
+- `src/ui/styles.css`: `.assistant-fab` — fixed right/bottom 16px, z-index 19 (ниже окна
+  `.assistant-overlay` — 20); `.app` нижний отступ 64→96px (в мобильном 48→96px), чтобы
+  кнопка не перекрывала контент.
+- `src/ui/AssistantWindow.tsx`: docstring обновлён.
+- Тест: `src/ui/assistantLauncher.test.tsx` — `.assistant-fab`, `aria-expanded` false/true.
+
+**Верификация.** yarn type-check OK; yarn vitest run — 44 файла / 257 тестов passed;
+yarn build OK.
+
+**Задачи.** UX-28 → review.
+
+## 2026-12-22 — ML-09: тип запроса ассистента — эскалация на in-browser zero-shot
+
+**Контекст.** Фидбек по демо: «модель классификации… это я не подключил» — zero-shot
+(transformers.js, `public/models/intent/`) использовался только для возражений
+(`classifyObjectionEscalated`); тип запроса ассистента (`classifyMessage`) был на
+T0-эвристиках без эскалации.
+
+**Доработки.**
+- `src/ml/assistant.ts`: `MESSAGE_INTENT_LABELS` (закрытый набор фраз: намерение /
+  толкование / помощь), `classifyMessageEscalated` (T0 → zero-shot при fallback →
+  порог `MIN_MODEL_SCORE` + абстенция `ABSTAIN_LABEL` → T0-fallback),
+  `respondWithModel` (async-ветка; `respond` = T0, общий dispatcher `replyForMessageIntent`).
+- `src/ui/AssistantChat.tsx`: `send` → `respondWithModel(text, context, getZeroShotPipeline())`
+  (модель загружена — эскалация; не загружена — T0).
+- Тесты: `assistant.test.ts` (+5): T0 не вызывает модель; fallback → модель → intent;
+  null → T0-fallback; низкая уверенность → T0; respondWithModel.
+
+**Верификация.** yarn type-check OK; yarn vitest run — 44 файла / 262 теста passed;
+yarn build OK; node scripts/ml-smoke.mjs — 4/4 golden.
+
+**Задачи.** ML-09 → review.
+
+## 2026-12-22 — UX-29: намерение агронома — явный ввод в интерфейсе «Подбора»
+
+**Контекст.** Фидбек по демо: «Есть ещё вторая ветка — это подбор. Там агроном через ассистент
+указывает своё намерение. Надо ставить намерение агронома и здесь в интерфейсе». Шаг
+«Намерение агронома» показывал лишь подсказку «нажмите Ассистент».
+
+**Доработки.**
+- `src/ui/intentForm.ts` (новый): `resolveIntentInput(text, profile, pipeline)` — тот же
+  контракт, что у ассистента (`respondWithModel` → тип запроса + `matchIntention` →
+  `evaluateDirection` при полной паре признак×регион); второго парсера нет.
+- `src/ui/IntentForm.tsx` (новый): форма — поле `aria-label="Намерение агронома"` + кнопка
+  «Разобрать намерение»; вывод ответа (`aria-live`) и `DirectionCard` при полной паре.
+- `src/App.tsx`: на шаге `intent` вместо панели-подсказки — `<IntentForm profile={profile} />`
+  под `RequireSection ASSISTANT`.
+- `src/ui/styles.css`: `.intent-form__reply`.
+- Тесты: `src/ui/intentForm.test.tsx` (4) — форма; результат совпадает с `replyForIntent`
+  (T006 × ЮГ, конфликт, карточка); неполное намерение — без карточки; fallback T0.
+
+**Верификация.** yarn type-check OK; yarn vitest run — 45 файлов / 266 тестов passed;
+yarn build OK.
+
+**Задачи.** UX-29 → review.
+
+## 2026-12-22 — RS-1: маломощные центры — только выполнимые эксперименты
+
+**Контекст.** У селекционного центра с дефицитом делянок (Сибирь-Агро, 120 свободных,
+минимум 200 у T011) «Подбор» по умолчанию показывал стену из 22 карточек «Отложено» с
+условием возврата — ни одного выполнимого. RS-1 меняет дефолт: показываем только
+выполнимые (влезающие в мощности), а невыполнимые помечаем причиной «не имеет смысла»
+и скрываем из списка по умолчанию.
+
+**Декомпозиция (TaskHub, RICE).** RS-1 (35) → RS-1.1 движок (180), RS-1.2 UI (120),
+RS-1.3 тесты с метриками (120), RS-1.4 документация (90).
+
+**Доработки.**
+- `src/engine/ranking.ts`: причина `defer` → «не имеет смысла: не влезает в мощности
+  (нужно X делянок, свободно Y)»; `capacity.deficit` сохранён (G2).
+- `src/engine/scenarios.ts`: `infeasibleReason(evaluation)` (причина «не имеет смысла»
+  для `defer`, иначе `null`); `finalLabel`/`recommendationLabel` для `defer` → «не имеет смысла».
+- `src/engine/reason.ts`: `decisionReason` ветка `defer` → «Не имеет смысла: … не влезает
+  в мощности (нужно X, свободно Y, дефицит N)».
+- `src/ui/discoverFilters.ts`: `defaultDiscoverFilters(hasCapacityDeficit)` — при дефиците
+  статус-фильтр `recommend` (выполнимые).
+- `src/ui/DiscoverView.tsx`: дефолтный фильтр выполнимых; статус-опция `defer` →
+  «Не имеет смысла»; empty-state с числом (мин. потребность при свободных).
+- `src/ui/DirectionCard.tsx`: `STATUS_LABEL.defer` → «Не имеет смысла».
+
+**Метрики / жёсткие гейты (TDD).**
+- G1: 100% `defer` несут причину «не имеет смысла»; G2: `capacity.deficit = нужно − свободно`;
+  G3: дефолт-фильтр при дефиците отдаёт только `recommend`; G4: регресса M1/M2 нет.
+- M1: `recommended` 0 у Сибири / >0 у АгроГен; M2: min 200 > 120; M4: числа причины совпадают
+  с `capacity`; M5: `filterDirections(defaultDiscoverFilters(true))` ⇒ все `recommend`.
+- Тесты: `scenarios.test.ts` (+7), `reason.test.ts` (defer), `discoverFilters.test.ts` (+3),
+  `discoverView.test.tsx` (новый, empty-state).
+
+**Верификация.** yarn type-check OK; yarn vitest run — 45 файлов (+1 skip) / 276 тестов passed;
+yarn build OK (node 24.22.0). Красные до имплементации: 9 падений в 4 файлах.
+
+**Правки по метрикам.** (1) пустой «Подбор» Сибири объяснён числом, а не пустотой;
+(2) дефицит не теряется (журнал/`returnCondition`); (3) RS-2 (корректировка числа делянок)
+становится блокером пользы малого клиента — поднять приоритет.
+
+**Задачи.** RS-1 + RS-1.1…RS-1.4 → review.

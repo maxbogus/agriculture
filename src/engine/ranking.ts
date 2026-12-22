@@ -154,7 +154,7 @@ export function evaluateDirection(
     } else if (enforceCapacity && !capacity.fits) {
       status = 'defer';
       reasons.push(
-        `дефицит ${capacity.deficit} делянок (нужно ${capacity.required}, свободно ${capacity.free})`,
+        `не имеет смысла: не влезает в мощности (нужно ${capacity.required} делянок, свободно ${capacity.free})`,
       );
     } else if (inWork && !capacity.fits) {
       notes.push(`занято: ${trait.plotsPerCycle} делянок`);

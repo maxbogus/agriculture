@@ -33,7 +33,7 @@ describe('UX-8 — блок «Почему такое решение»', () => {
     expect(decisionReason(p03.evaluation)).toBe('Отклонено: эффект −0,89 (потеря потенциала)');
   });
 
-  it('defer: дефицит и параметры из evaluation (Сибирь, T020×ЗСБ)', () => {
+  it('defer: «не имеет смысла» и параметры из evaluation (Сибирь, T020×ЗСБ)', () => {
     const discover = discoverDirections(getProfile('Сибирь'));
     const t020 = discover.deferred.find(
       (item) => item.traitId === 'T020' && item.regionCode === 'ЗСБ',
@@ -41,8 +41,8 @@ describe('UX-8 — блок «Почему такое решение»', () => {
     expect(t020).toBeDefined();
     if (!t020) return;
     const text = decisionReason(t020);
-    expect(text.startsWith('Отложено:')).toBe(true);
-    expect(text).toContain('дефицит 90 делянок (нужно 210, свободно 120)');
+    expect(text.startsWith('Не имеет смысла:')).toBe(true);
+    expect(text).toContain('не влезает в мощности (нужно 210, свободно 120, дефицит 90)');
   });
 });
 
