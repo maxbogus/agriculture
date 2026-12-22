@@ -1,5 +1,5 @@
 erDiagram
-    %% Источник: docs/reqs.md §5/§7 (local-first; без tenant/USER).
+    %% Источник: docs/reqs.md §5/§7/§8/§19 (local-first; company-изоляция; RBAC USER/SESSION/AUDIT).
     PROFILE ||--o{ ORDER : owns
     PROFILE ||--o{ DECISION : makes
     TRAIT_CATALOG ||--o{ TRAIT_REGION_EFFECT : has
@@ -10,6 +10,7 @@ erDiagram
     ORDER }o--|| TRAIT_CATALOG : references
     PROFILE {
         string name
+        string company
         number free_plots
         number free_budget_mln
         number planning_horizon_years
@@ -17,6 +18,7 @@ erDiagram
     }
     ORDER {
         string order_id
+        string company
         string trait_id
         string region_code
         string status
