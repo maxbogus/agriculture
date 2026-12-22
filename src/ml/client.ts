@@ -71,10 +71,16 @@ export async function loadInBrowserMl(): Promise<MlAvailability> {
   }
   try {
     const transformers = await import('@huggingface/transformers');
+    // ML-12: веса — только со своего origin и только локально. Без allowLocalModels
+    // transformers.js считает обе опции выключенными и падает
+    // («both local and remote models are disabled»).
     transformers.env.allowRemoteModels = false;
-    transformers.env.localModelPath = `${import.meta.env.BASE_URL}models`;
+    transformers.env.allowLocalModels = true;
+    transformers.env.localModelPath = `${import.meta.env.BASE_URL}models/`;
+    transformers.env.useBrowserCache = true;
     const pipe = await transformers.pipeline('zero-shot-classification', MODEL_ID, {
       dtype: 'q8',
+      local_files_only: true,
     });
     zeroShotPipeline = pipe as unknown as ZeroShotPipeline;
     return { tier: decision.tier, available: true, note: 'модель загружена в браузере' };

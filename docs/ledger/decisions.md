@@ -672,3 +672,85 @@ yarn build OK (node 24.22.0). Красные до имплементации: 9 
 становится блокером пользы малого клиента — поднять приоритет.
 
 **Задачи.** RS-1 + RS-1.1…RS-1.4 → review.
+
+## 2026-12-22 — ML-12: модель в браузере — allowLocalModels + веса со статикой
+
+**Контекст.** При нажатии «Загрузить ML-модель» — ошибка transformers.js: «both
+local and remote models are disabled. Fix by setting env.allowLocalModels or
+env.allowRemoteModels to true». `client.ts` ставил `allowRemoteModels=false`, но не
+`allowLocalModels=true`; плюс `deploy.yml` не звал `ml-fetch` → веса не попадали в
+`dist/` и не выкладывались со статикой (как в thefeelingsdiary).
+
+**Доработки.**
+- `src/ml/client.ts`: `env.allowLocalModels = true`, `allowRemoteModels = false`,
+  `localModelPath = ${BASE_URL}models/`, `useBrowserCache = true`;
+  `pipeline(..., { dtype:'q8', local_files_only:true })`.
+- `.github/workflows/deploy.yml`: шаг `make ml-fetch` до `yarn build` → Vite копирует
+  `public/models/` в `dist/models/` (веса едут со статикой).
+- Тесты: `client.test.ts` (+1, mock transformers: флаги и аргументы pipeline);
+  `deployModel.test.ts` (новый: deploy.yml зовёт ml-fetch до сборки).
+
+**Верификация.** yarn type-check OK; yarn vitest run — 49 файлов / 290 тестов passed;
+yarn build OK.
+
+**Риск.** mDeBERTa q8 ~338 МБ на GitHub Pages (лимит файла/сайта). При отказе — сменить
+модель на лёгкую.
+
+**Задачи.** ML-12 → review.
+
+## 2026-12-22 — UX-30: граф кнопок ассистента, FSM и дедупликация
+
+**Контекст.** Кнопки ассистента задваивались: на шаге «Намерение» инлайн-форма (UX-29)
++ окно ассистента в режиме intent; подсказки чата дублировались; при смене контекста
+окно сохраняло старую карточку/историю; входы не были перечислены как единый граф.
+
+**Доработки.**
+- `src/ui/assistantActions.ts` (новый): `assistantEntryPoints(state)` — массив входов с
+  дедупом по id (шаг intent → только `intent-inline`; иначе → только `assistant-fab`;
+  роль без ASSISTANT → []); `uniqueButtons` — дедуп подсказок.
+- `src/ui/assistantState.ts` (новый): FSM `closed | open{mode, contextKey}`, reducer
+  toggle/close/context; `assistantContextKey`.
+- `src/App.tsx`: `useReducer(assistantReducer)` вместо boolean; `assistantEntryPoints`
+  для FAB/окна (на шаге intent FAB/окно скрыты и закрываются); `AssistantWindow
+  key={contextKey}` (сброс matched/истории при смене контекста); закрытие при смене
+  пользователя/роли.
+- `src/ui/AssistantChat.tsx`: подсказки/предложения через `uniqueButtons` (нет
+  одинаковых кнопок, дедуп между рядами).
+- Тесты: `assistantActions.test.ts` (матрица состояний, G1), `assistantState.test.ts`
+  (переходы FSM).
+
+**Метрики.** G1: ≤1 вход намерения в любом состоянии; ровно 1 вход для ролей с
+ASSISTANT; дедуп подсказок; сброс состояния по смене контекста.
+
+**Верификация.** yarn type-check OK; yarn vitest run — 49 файлов / 290 тестов passed;
+yarn build OK.
+
+**Задачи.** UX-30 + UX-30.1…UX-30.4 → review.
+
+## 2026-12-22 — RS-2: корректировка числа делянок (исследование, ADR-7)
+
+**Контекст.** После RS-1 «Подбор» малого центра (Сибирь-Агро, 120 свободных) пуст:
+минимум T011=200, дефицит 80. Гипотеза: делянок не хватает «чуть-чуть» — можно ли
+скорректировать требуемое число делянок?
+
+**Вывод.** Пересборка портфеля/приоритеты/отказы не помогают (портфель Сибири пуст,
+200 > 120). Снижение возможно как конструируемое допущение для моногенных/олигогенных
+признаков с известными маркерами (маркер-опосредованная преселекция); для
+полигенных/без маркеров снижения нет.
+
+**Формула.** `adjusted = max(50, round(base × k))`, `k = clamp(h²−0.4, 0.25, 1)`
+(моногенный) / `clamp(h²−0.2, 0.5, 1)` (олигогенный) при `markersKnown`, иначе `1`.
+
+**Пример 110→120.** T011 (моногенный, h²=0.95): 200 → ×0.55 = 110 ≤ 120 → влезает.
+T020 (олигогенный, h²=0.9): 210 → ×0.7 = 147 > 120 → нет.
+
+**Доработки.**
+- `src/engine/plotAdjustment.ts` (новый): `plotReductionFactor`, `adjustPlots`,
+  `MIN_ADJUSTED_PLOTS=50`.
+- `src/engine/plotAdjustment.test.ts` (новый): 4 теста (110→120, 147, factor=1, порог).
+- `docs/rs-2-plot-adjustment.md` (новый): ADR-исследование; ADR-7 в `docs/reqs.md §16`.
+
+**Верификация.** yarn type-check OK; yarn vitest run — 49 файлов / 290 тестов passed;
+yarn build OK.
+
+**Задачи.** RS-2 + RS-2.1, RS-2.2 → review.

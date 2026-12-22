@@ -3,6 +3,7 @@ import { respondWithModel } from '@/ml/assistant';
 import type { AssistantContext } from '@/ml/assistant';
 import { getZeroShotPipeline } from '@/ml/client';
 import type { IntentionMatch } from '@/ml/rules';
+import { uniqueButtons } from './assistantActions';
 
 interface ChatLine {
   role: 'user' | 'bot';
@@ -36,6 +37,11 @@ export function AssistantChat({
   const [messages, setMessages] = useState<ChatLine[]>([{ role: 'bot', text: intro }]);
   const [input, setInput] = useState('');
   const [suggestions, setSuggestions] = useState<string[]>([]);
+  // UX-30: подсказки-кнопки — уникальные по тексту (без одинаковых кнопок).
+  const hintButtons = uniqueButtons([generalSuggestion, contextualSuggestion]);
+  const suggestionButtons = uniqueButtons(suggestions).filter(
+    (label) => !hintButtons.includes(label),
+  );
 
   const send = (raw: string) => {
     const text = raw.trim();
@@ -60,27 +66,22 @@ export function AssistantChat({
           </li>
         ))}
       </ul>
-      {suggestions.length > 0 && (
+      {suggestionButtons.length > 0 && (
         <div className="row chat__suggestions">
-          {suggestions.map((suggestion) => (
-            <button key={suggestion} type="button" onClick={() => send(suggestion)}>
-              {suggestion}
+          {suggestionButtons.map((label) => (
+            <button key={label} type="button" onClick={() => send(label)}>
+              {label}
             </button>
           ))}
         </div>
       )}
-      {(generalSuggestion || contextualSuggestion) && (
+      {hintButtons.length > 0 && (
         <div className="row chat__hints">
-          {generalSuggestion && (
-            <button type="button" onClick={() => send(generalSuggestion)}>
-              {generalSuggestion}
+          {hintButtons.map((label) => (
+            <button key={label} type="button" onClick={() => send(label)}>
+              {label}
             </button>
-          )}
-          {contextualSuggestion && (
-            <button type="button" onClick={() => send(contextualSuggestion)}>
-              {contextualSuggestion}
-            </button>
-          )}
+          ))}
         </div>
       )}
       <form

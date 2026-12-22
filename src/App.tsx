@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
 import { canAccess, SECTIONS } from '@/auth/permissions';
 import type { CompanyKey } from '@/auth/schema';
@@ -22,7 +22,13 @@ import { listDecisions, loadDecision, saveDecision } from '@/storage/journalStor
 import { AccessMatrixPanel } from '@/ui/AccessMatrixPanel';
 import { AssistantLauncher } from '@/ui/AssistantLauncher';
 import { AssistantWindow } from '@/ui/AssistantWindow';
+import { assistantEntryPoints } from '@/ui/assistantActions';
 import { GENERAL_HINT, assistantWindowConfig } from '@/ui/assistantWindow';
+import {
+  INITIAL_ASSISTANT_STATE,
+  assistantContextKey,
+  assistantReducer,
+} from '@/ui/assistantState';
 import { AuditLogPanel } from '@/ui/AuditLogPanel';
 import { AuthPanel } from '@/ui/AuthPanel';
 import { DataDefectsPanel } from '@/ui/DataDefectsPanel';
@@ -53,7 +59,7 @@ export default function App() {
   const [tab, setTab] = useState<AppTabId>('cjm');
   const [view, setView] = useState<ViewKey>('portfolio');
   const [stepId, setStepId] = useState<JourneyStepId>('prioritize');
-  const [assistantOpen, setAssistantOpen] = useState(false);
+  const [assistantState, dispatchAssistant] = useReducer(assistantReducer, INITIAL_ASSISTANT_STATE);
   const [ml, setMl] = useState<MlAvailability>(() => detectMlTier());
   const [mlLoading, setMlLoading] = useState(false);
   const [mlError, setMlError] = useState<string | null>(null);
@@ -288,13 +294,6 @@ export default function App() {
     void recordAudit('export', 'сводка менеджера (Markdown)');
   }, [company, economics, defects, dependencies, recordAudit]);
 
-  if (user === null) {
-    if (!landingDone) {
-      return <LandingScreen onDone={() => setLandingDone(true)} />;
-    }
-    return <AuthPanel />;
-  }
-
   const canPortfolio = role !== null && canAccess(role, SECTIONS.PORTFOLIO);
   const canDiscover = role !== null && canAccess(role, SECTIONS.DISCOVER);
   const effectiveView: ViewKey | null =
@@ -310,7 +309,6 @@ export default function App() {
           ? 'portfolio'
           : null;
   const canLoadMl = role !== null && canAccess(role, SECTIONS.ML_LOAD);
-  const canAssistant = role !== null && canAccess(role, SECTIONS.ASSISTANT);
   const showMoney = role !== null && canAccess(role, SECTIONS.ECONOMICS);
   const canSummaryExport = role !== null && canAccess(role, SECTIONS.SUMMARY_EXPORT);
 
@@ -323,6 +321,45 @@ export default function App() {
   const activeStepLabel = journeySteps.find((step) => step.id === activeStepId)?.label ?? '';
   // Ассистент один; окно задаёт режим, подпись и вопрос-подсказку.
   const assistantConfig = assistantWindowConfig(effectiveTab, effectiveView, activeStepId);
+
+  // UX-30: граф входов (дедуп) + контекст окна для FSM.
+  const assistantContext = assistantContextKey({
+    tab: effectiveTab,
+    view: effectiveView,
+    step: activeStepId,
+  });
+  const assistantEntry = assistantEntryPoints({
+    tab: effectiveTab,
+    view: effectiveView,
+    step: activeStepId,
+    role,
+  });
+  const showAssistantFab = assistantEntry.some((action) => action.location === 'fab');
+  const assistantUserKey =
+    user === null ? 'anon' : `${user.company}:${user.displayName}:${role ?? ''}`;
+
+  // UX-30: смена окна обновляет контекст FSM (сброс содержимого по key);
+  // на шаге с инлайн-формой (FAB скрыт) окно закрывается; смена пользователя — закрывает.
+  useEffect(() => {
+    dispatchAssistant({
+      type: 'context',
+      mode: assistantConfig.mode,
+      contextKey: assistantContext,
+    });
+  }, [assistantConfig.mode, assistantContext]);
+  useEffect(() => {
+    if (!showAssistantFab) dispatchAssistant({ type: 'close' });
+  }, [showAssistantFab]);
+  useEffect(() => {
+    dispatchAssistant({ type: 'close' });
+  }, [assistantUserKey]);
+
+  if (user === null) {
+    if (!landingDone) {
+      return <LandingScreen onDone={() => setLandingDone(true)} />;
+    }
+    return <AuthPanel />;
+  }
 
   return (
     <div className="app">
@@ -384,8 +421,9 @@ export default function App() {
         ))}
       </nav>
 
-      {assistantOpen && canAssistant && (
+      {assistantState.status === 'open' && showAssistantFab && (
         <AssistantWindow
+          key={assistantState.contextKey}
           profile={profile}
           mode={assistantConfig.mode}
           context={{ decision: activeDecision, regions: discoverResult.regions }}
@@ -393,7 +431,7 @@ export default function App() {
           contextLabel={assistantConfig.contextLabel}
           generalHint={GENERAL_HINT}
           contextualHint={assistantConfig.contextualHint}
-          onClose={() => setAssistantOpen(false)}
+          onClose={() => dispatchAssistant({ type: 'close' })}
         />
       )}
 
@@ -540,10 +578,16 @@ export default function App() {
       )}
       </main>
 
-      {canAssistant && (
+      {showAssistantFab && (
         <AssistantLauncher
-          open={assistantOpen}
-          onToggle={() => setAssistantOpen((open) => !open)}
+          open={assistantState.status === 'open'}
+          onToggle={() =>
+            dispatchAssistant({
+              type: 'toggle',
+              mode: assistantConfig.mode,
+              contextKey: assistantContext,
+            })
+          }
         />
       )}
     </div>

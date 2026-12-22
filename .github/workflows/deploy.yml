@@ -43,6 +43,9 @@ jobs:
       - name: Test
         run: yarn test
 
+      - name: Fetch ML model
+        run: make ml-fetch
+
       - name: Build
         run: VITE_BASE_PATH=/agriculture/ yarn build
 
