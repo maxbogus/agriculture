@@ -7,5 +7,7 @@ export * from './ranking';
 export * from './scenarios';
 export * from './journal';
 export * from './economics';
+export * from './unitEconomics';
+export * from './unitEconomicsScenarios';
 export * from './dataDefects';
 export * from './dependencies';
